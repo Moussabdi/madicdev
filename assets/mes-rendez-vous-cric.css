@@ -1,3 +1,7 @@
+@layer madicTarget2222 {
+:root[data-madic-theme="dark"] body[data-page] > header.madic-client-header #madicHeroLanguage button[aria-pressed="false"] {background:#1F2937!important;color:#F1F5F9!important;border-color:#334155!important;box-shadow:none!important;background-image:none!important;}
+.madic-app-content .madic-rdv-calendar .madic-rdv-day {flex:1 1 100%!important;width:100%!important;max-width:100%!important;background:var(--madic-surface)!important;border:1px solid var(--madic-border)!important;box-shadow:none!important;}
+}
 @layer madicFlatSections0844 {
  :root {--madic-bg:#F1F5F9;--madic-surface:#FFFFFF;--madic-sidebar:#142740;--madic-text:#18324F;--madic-text-muted:#52647A;--madic-border:#DCE4EE;--madic-accent:#287C98;}
 :root[data-madic-theme="dark"] {--madic-bg:#111827;--madic-surface:#1F2937;--madic-sidebar:#0F172A;--madic-text:#F1F5F9;--madic-text-muted:#AAB8CA;--madic-border:#334155;}

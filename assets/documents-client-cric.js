@@ -3755,6 +3755,7 @@ for (const [buttonId, contentId, hintId, openText] of [
       account.querySelector(".madic-client-account-label").textContent = en
         ? "My space"
         : "Mon espace";
+      drawer.querySelector(".madic-side-brand small").textContent = en ? "Client space" : "Espace client";
       drawer.querySelector(".madic-side-brand strong").textContent = en
         ? "MADIC PORTAL"
         : "MADIC PORTAIL";

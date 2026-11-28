@@ -1,3 +1,6 @@
+@layer madicTarget2222 {
+:root[data-madic-theme="dark"] body[data-page] > header.madic-client-header #madicHeroLanguage button[aria-pressed="false"] {background:#1F2937!important;color:#F1F5F9!important;border-color:#334155!important;box-shadow:none!important;background-image:none!important;}
+}
 @layer madicTarget0833 {
 :root[data-madic-theme=dark] .madic-app-content .madic-client-messages-history {background:#111827!important;color:#F1F5F9!important;border:1px solid #334155!important;}
 :root[data-madic-theme=dark] .madic-app-content .madic-client-messages-list button {background:#1F2937!important;color:#F1F5F9!important;border:1px solid #334155!important;}
