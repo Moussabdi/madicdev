@@ -1,3 +1,15 @@
+@layer madicMessagingLightFix {
+:root:not([data-madic-theme="dark"]) .madic-app-content .madic-message-attachments {background:#FFFFFF!important;color:#18324F!important;border-color:#DCE4EE!important;box-shadow:none!important;}
+:root:not([data-madic-theme="dark"]) .madic-message-attachments .madic-attachment-item {background:#F1F5F9!important;border-color:#DCE4EE!important;box-shadow:none!important;}
+:root:not([data-madic-theme="dark"]) .madic-message-attachments :is(h3,.madic-attachment-filename) {color:#18324F!important;}
+:root:not([data-madic-theme="dark"]) .madic-message-attachments :is(.madic-attachment-count,.madic-attachment-meta,.madic-attachment-size) {color:#52647A!important;opacity:1!important;}
+:root:not([data-madic-theme="dark"]) .madic-message-attachments .madic-attachment-icon {background:#DCE4EE!important;color:#18324F!important;}
+:root:not([data-madic-theme="dark"]) .madic-message-attachments .madic-attachment-actions button {background:#FFFFFF!important;color:#18324F!important;border:1px solid #DCE4EE!important;box-shadow:none!important;}
+:root:not([data-madic-theme="dark"]) .madic-message-attachments .madic-attachment-actions button:hover {background:#F1F5F9!important;}
+:root:not([data-madic-theme="dark"]) #clientMsgSendForm > button {background:#287C98!important;color:#FFFFFF!important;border:1px solid #287C98!important;box-shadow:none!important;background-image:none!important;min-height:42px;}
+:root:not([data-madic-theme="dark"]) #clientMsgSendForm > button:focus-visible {outline:2px solid #18324F;outline-offset:2px;}
+:root:not([data-madic-theme="dark"]) #clientMsgSendForm > button:disabled {opacity:.6;}
+}
 @layer madicTarget2222 {
 :root[data-madic-theme="dark"] body[data-page] > header.madic-client-header #madicHeroLanguage button[aria-pressed="false"] {background:#1F2937!important;color:#F1F5F9!important;border-color:#334155!important;box-shadow:none!important;background-image:none!important;}
 }
