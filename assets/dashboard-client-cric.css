@@ -1,3 +1,6 @@
+@layer madicRequestedContrast2328 {
+:root:not([data-madic-theme="dark"]) .madic-app-content a.madic-ghost-action[href="mes-contrats.html"], :root:not([data-madic-theme="dark"]) .madic-app-content a.madic-ghost-action[href="mes-contrats.html"] span {color:#FFFFFF!important;}
+}
 @layer madicReferenceFit {
 #madicClientDrawer {box-sizing:border-box!important;gap:4px!important;}
 #madicClientDrawer .madic-side-bottom {display:none!important;}

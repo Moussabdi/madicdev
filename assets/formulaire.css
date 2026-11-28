@@ -1,3 +1,10 @@
+@layer madicRequestedContrast2328 {
+:root:not([data-madic-theme="dark"]) #page-formulaire .declaration_importante .form-notice__content :is(strong,span) {color:#18324F!important;}
+:root:not([data-madic-theme="dark"]) #page-formulaire .declaration_importante .form-notice__content p {color:#52647A!important;}
+:root:not([data-madic-theme="dark"]) #page-formulaire .madic-steps {background:#FFFFFF!important;color:#18324F!important;border-color:#DCE4EE!important;box-shadow:none!important;}
+:root:not([data-madic-theme="dark"]) #page-formulaire .madic-steps :is(#madic-step-label,#madic-step-count,#madic-step-prev) {color:#18324F!important;}
+:root:not([data-madic-theme="dark"]) #page-formulaire #madic-step-prev {background:#FFFFFF!important;border-color:#DCE4EE!important;}
+}
 @layer madicFormSurface {
 #page-formulaire fieldset, #page-formulaire fieldset legend {
  background:var(--madic-surface)!important; color:var(--madic-text)!important; border-color:var(--madic-border)!important; box-shadow:none!important;

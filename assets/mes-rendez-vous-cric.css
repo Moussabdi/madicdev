@@ -1,3 +1,9 @@
+@layer madicRequestedContrast2328 {
+:root:not([data-madic-theme="dark"]) .madic-app-content .madic-rdv-hero {background:#FFFFFF!important;background-image:none!important;border-color:#DCE4EE!important;box-shadow:none!important;color:#18324F!important;}
+:root:not([data-madic-theme="dark"]) .madic-app-content .madic-rdv-hero h1 {color:#18324F!important;}
+:root:not([data-madic-theme="dark"]) .madic-app-content .madic-rdv-hero p {color:#52647A!important;}
+:root:not([data-madic-theme="dark"]) .madic-app-content button.secondary.madic-rdv-slot-button {background:#eaf3fa!important;color:#126a99!important;border-color:#b7cbe2!important;box-shadow:none!important;}
+}
 @layer madicTarget2222 {
 :root[data-madic-theme="dark"] body[data-page] > header.madic-client-header #madicHeroLanguage button[aria-pressed="false"] {background:#1F2937!important;color:#F1F5F9!important;border-color:#334155!important;box-shadow:none!important;background-image:none!important;}
 .madic-app-content .madic-rdv-calendar .madic-rdv-day {flex:1 1 100%!important;width:100%!important;max-width:100%!important;background:var(--madic-surface)!important;border:1px solid var(--madic-border)!important;box-shadow:none!important;}
