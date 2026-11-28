@@ -1,3 +1,14 @@
+@layer madicFormSurface {
+#page-formulaire fieldset, #page-formulaire fieldset legend {
+ background:var(--madic-surface)!important; color:var(--madic-text)!important; border-color:var(--madic-border)!important; box-shadow:none!important;
+}
+#page-formulaire fieldset :is(label,p,strong,legend,h2,h3,h4), #page-formulaire .madic-signature-place > label {color:var(--madic-text)!important;}
+#page-formulaire fieldset :is(small,.madic-signature-help), #page-formulaire .madic-signature-help {color:var(--madic-text-muted)!important;}
+#page-formulaire :is(input:not([type=submit]):not([type=button]):not([type=checkbox]):not([type=radio]),select,textarea,option) {background:var(--madic-surface)!important;color:var(--madic-text)!important;border-color:var(--madic-border)!important;}
+#page-formulaire :is(input,textarea)::placeholder {color:var(--madic-text-muted)!important;}
+#page-formulaire :is(.info_importante,.declaration_importante) {background:var(--madic-surface)!important;color:var(--madic-text)!important;}
+#page-formulaire :is(input,select,textarea):disabled {opacity:1!important;color:var(--madic-text-muted)!important;}
+}
 @layer madicTarget2222 {
 :root[data-madic-theme="dark"] body[data-page] > header.madic-client-header #madicHeroLanguage button[aria-pressed="false"] {background:#1F2937!important;color:#F1F5F9!important;border-color:#334155!important;box-shadow:none!important;background-image:none!important;}
 }
