@@ -430,8 +430,8 @@ textarea {
 }
 body:has(> .madic8-skip)
   :where(button, a, input, select, textarea, [tabindex]):focus-visible {
-  outline: 3px solid #7ee6f2;
-  outline-offset: 3px;
+  outline: 2px solid var(--madic-accent);
+  outline-offset: 2px;
 }
 body:has(> .madic8-skip) :where(img, svg, video, iframe) {
   max-width: 100%;
@@ -472,10 +472,6 @@ body[data-page="cric-invitation"] {
   display: flex;
   flex-direction: column;
 }
-body[data-page="cric-invitation"] > main {
-  flex: 1;
-  width: 100%;
-}
 body[data-page="cric-invitation"] .madic-invitation-header {
   flex-wrap: wrap;
 }
@@ -499,13 +495,6 @@ body[data-page="cric-invitation"] .password-toggle:hover {
   color: #a5b7cc;
 }
 @media (max-width: 620px) {
-  body[data-page="cric-invitation"] > main {
-    margin-block: 24px;
-    padding-inline: 16px;
-  }
-  body[data-page="cric-invitation"] .auth {
-    margin-block: 16px;
-  }
   body[data-page="cric-invitation"] .madic-lang-switch {
     padding-inline: 0;
   }
@@ -806,3 +795,9 @@ body > main .auth-content .password-toggle { background: transparent; color: var
 body > main .auth-content .invitation-help { color: var(--madic-text-muted); }
 body > main .auth-content [hidden] { display: none !important; }
 body > footer.madic-footer .madic-footer-sources, body > footer.madic-footer .madic-footer-sources p { color: var(--madic-text-muted); border-color: var(--madic-border); }
+
+/* Dimensions identiques a inscription.css. */
+body > #madic8-main { width: calc(100% - 48px); max-width: 1180px; min-width: 0; margin: 28px auto; padding: 0; }
+@media (max-width: 760px) {
+  body > #madic8-main { width: calc(100% - 28px); margin: 14px auto; padding: 0; }
+}
