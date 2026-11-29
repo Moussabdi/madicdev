@@ -310,3 +310,15 @@ footer.madic-footer nav { padding:8px 0 0; margin:0; max-width:none; }
 .madic-benefits { margin-bottom:32px; }
 .madic-offer { flex-wrap:wrap; }
 @media(max-width:650px){ .madic-public {padding:0 16px 40px;} .madic-workspace {padding:44px 0 28px;} .madic-audiences {grid-template-columns:1fr;gap:20px;} .madic-lead {font-size:16px;} }
+
+.madic-registration a.madic-action {display:inline-flex;align-items:center;font-weight:750;color:var(--madic-text);}
+.madic-registration a:hover {border-color:var(--madic-accent);}
+.madic-benefits h3 {margin:0 0 10px;font-size:17px;}
+.madic-benefits p {font-size:14px;margin:0;}
+@media(min-width:651px) and (max-width:900px){.madic-benefits{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+/* Public footer: theme-aware colors, scoped to this page. */
+footer.madic-footer {background:var(--madic-surface);color:var(--madic-text);border-top:1px solid var(--madic-border);}
+footer.madic-footer .madic-footer-right a {white-space:normal;overflow-wrap:normal;}
+footer.madic-footer a:hover {text-decoration:underline;}
+footer.madic-footer a:focus-visible {outline:2px solid var(--madic-accent);}

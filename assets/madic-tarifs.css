@@ -749,3 +749,12 @@ footer.madic-footer nav { padding:8px 0 0; margin:0; max-width:none; }
 @media(max-width:650px){.plans,.calc {grid-template-columns:minmax(0,1fr);} .calc {padding:18px;gap:16px;} .entry {padding:40px 16px !important;} .transparency-row {grid-template-columns:minmax(0,1fr);} }
 
 .workspace-hero {display:block; padding:48px 0 36px;} .workspace-copy h1 {color:var(--madic-text);max-width:1000px;} .workspace-intro {max-width:780px;font-size:18px;} .workspace-kicker {color:var(--madic-text-muted);} .hero-primary,.hero-secondary {border-radius:8px;} @media(max-width:650px){.workspace-hero{padding:12px 0 28px;} .workspace-intro{font-size:16px;}}
+
+.story-strip p {font-size:14px;}
+@media(min-width:651px) and (max-width:900px){.story-strip{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+/* Public footer: theme-aware colors, scoped to this page. */
+footer.madic-footer {background:var(--madic-surface);color:var(--madic-text);border-top:1px solid var(--madic-border);}
+footer.madic-footer .madic-footer-right a {white-space:normal;overflow-wrap:normal;}
+footer.madic-footer a:hover {text-decoration:underline;}
+footer.madic-footer a:focus-visible {outline:2px solid var(--madic-accent);}
