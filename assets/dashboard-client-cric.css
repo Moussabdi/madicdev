@@ -1,3 +1,10 @@
+@layer madicDashboardCardFix {
+body[data-page] .madic-welcome-shell .madic-hero-actions a.madic-ghost-action {background:#287C98!important;color:#FFFFFF!important;border:1px solid #287C98!important;box-shadow:none!important;opacity:1!important;}
+body[data-page] .madic-welcome-shell .madic-hero-actions a.madic-ghost-action * {color:#FFFFFF!important;opacity:1!important;}
+body[data-page] .madic-app-content .madic-feature-card .madic-card-icon {background:transparent!important;border:0!important;box-shadow:none!important;color:#18324F!important;width:24px!important;height:24px!important;padding:0!important;}
+:root[data-madic-theme="dark"] body[data-page] .madic-app-content .madic-feature-card .madic-card-icon {color:#FFFFFF!important;}
+body[data-page] .madic-feature-card .madic-card-icon svg {width:24px!important;height:24px!important;background:transparent!important;color:inherit!important;stroke:currentColor!important;fill:none!important;box-shadow:none!important;}
+}
 @layer madicRequestedContrast2328 {
 :root:not([data-madic-theme="dark"]) .madic-app-content a.madic-ghost-action[href="mes-contrats.html"], :root:not([data-madic-theme="dark"]) .madic-app-content a.madic-ghost-action[href="mes-contrats.html"] span {color:#FFFFFF!important;}
 }
