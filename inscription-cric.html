@@ -1,348 +1,196 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="fr-CA">
-  <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width,initial-scale=1" name="viewport" />
-    <meta name="referrer" content="no-referrer" />
-    <meta content="noindex,nofollow" name="robots" />
-    <link href="img/favicon.png" rel="icon" />
-    <link href="assets/madic-footer.css" rel="stylesheet" />
-    <link href="assets/inscription-cric.css" rel="stylesheet" />
-    <title
-      data-en="RCIC Registration | MADIC Portal"
-      data-fr="Inscription CRIC | MADIC Portail"
-    >
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="no-referrer" name="referrer"/>
+<meta content="noindex,nofollow" name="robots"/>
+<link href="img/favicon.png" rel="icon"/>
+
+<link href="assets/inscription-cric.css" rel="stylesheet"/>
+<title data-en="RCIC Registration | MADIC PORTAL" data-fr="Inscription CRIC | MADIC PORTAIL">
       Inscription CRIC | MADIC Portail
     </title>
-  </head>
-  <body class="madic-unified-auth" data-page="cric-signup">
-    <header>
-      <a class="brand" href="connexion-cric.html"
-        >MADI<span>C</span>
-        <small data-i18n="signup.cric.brand">Portail</small></a
-      >
-      <nav class="toplinks">
-        <a data-i18n="signup.cric.nav" href="connexion-cric.html"
-          >Connexion CRIC</a
-        >
-      </nav>
-      <div aria-label="Language / Langue" class="madic-lang-switch">
-        <button aria-pressed="true" data-lang="fr" type="button">FR</button
-        ><button aria-pressed="false" data-lang="en" type="button">EN</button>
-      </div>
-    </header>
-    <main>
-      <section class="auth panel">
-        <div class="eyebrow" data-i18n="signup.cric.eyebrow">
+</head>
+<body class="madic-unified-auth" data-page="cric-signup">
+<header>
+<a class="brand" href="connexion-cric.html">MADI<span>C
+</span>
+
+<small data-i18n="signup.cric.brand">Portail</small></a>
+<nav class="toplinks">
+<a data-i18n="signup.cric.nav" href="connexion-cric.html">Connexion CRIC</a>
+</nav>
+<div aria-label="Language / Langue" class="madic-lang-switch">
+<button aria-pressed="true" data-lang="fr" type="button">FR</button><button aria-pressed="false" data-lang="en" type="button">EN</button>
+</div>
+<select aria-label="Apparence" class="auth-theme"><option data-auth-en="System" data-auth-fr="Système" value="system">Système</option><option data-auth-en="Light" data-auth-fr="Clair" value="light">Clair</option><option data-auth-en="Dark" data-auth-fr="Sombre" value="dark">Sombre</option></select></header>
+<main><aside class="auth-intro"><img alt="MADIC" src="img/logo-madic.svg"/><h2 data-auth-en="MADIC PORTAL" data-auth-fr="MADIC PORTAIL">MADIC PORTAIL</h2><p data-auth-en="Your digital Canadian immigration portal." data-auth-fr="Votre espace numérique en immigration canadienne.">Votre espace numérique en immigration canadienne.</p><ul><li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"></path>
+
+</svg>
+<span data-auth-en="Secure access" data-auth-fr="Accès sécurisé">Accès sécurisé
+</span>
+</li><li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"></path>
+
+</svg>
+<span data-auth-en="Cases and documents" data-auth-fr="Dossiers et documents">Dossiers et documents
+</span>
+</li><li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"></path>
+
+</svg>
+<span data-auth-en="Professional and client portal" data-auth-fr="Espace professionnel et client">Espace professionnel et client
+</span>
+</li></ul></aside><div class="auth-content">
+<section class="auth panel">
+<div class="eyebrow" data-i18n="signup.cric.eyebrow">
           ESPACE PROFESSIONNEL
         </div>
-        <h1 data-i18n="signup.cric.heading">Demande d’accès CRIC</h1>
-        <p class="muted" data-i18n="signup.cric.description">
+<h1 data-i18n="signup.cric.heading">Demande d’accès CRIC</h1>
+<p class="muted" data-i18n="signup.cric.description">
           Vérifiez votre permis, puis enregistrez vos coordonnées
           professionnelles pour l’examen de votre demande par MADIC.
         </p>
-        <form id="cricSignup">
-          <div id="cricVerifyStep">
-            <label data-i18n="signup.cric.name" for="cricName"
-              >Nom complet</label
-            ><input autocomplete="name" id="cricName" required="" />
-            <label data-i18n="signup.cric.license" for="cricLicense"
-              >Numéro de permis CRIC</label
-            ><input id="cricLicense" placeholder="R123456" required="" />
-            <p class="muted">
-              <span data-i18n="signup.cric.verifyintro"
-                >Vérification du nom, du numéro et du statut professionnel dans
-                le</span
-              >
-              <a
-                data-i18n="signup.cric.register"
-                href="https://registre.college-ic.ca/Public-Register-FR/RCIC_Search.aspx"
-                rel="noopener noreferrer"
-                target="_blank"
-                >registre officiel du CCIC</a
-              >.
+<form id="cricSignup">
+<div id="cricVerifyStep">
+<label data-i18n="signup.cric.name" for="cricName">Nom complet</label><input autocomplete="name" id="cricName" required=""/>
+<label data-i18n="signup.cric.license" for="cricLicense">Numéro de permis CRIC</label><input id="cricLicense" placeholder="R123456" required=""/>
+<p class="muted">
+<span data-i18n="signup.cric.verifyintro">Vérification du nom, du numéro et du statut professionnel dans
+                le
+</span>
+
+<a data-i18n="signup.cric.register" href="https://registre.college-ic.ca/Public-Register-FR/RCIC_Search.aspx" rel="noopener noreferrer" target="_blank">registre officiel du CCIC</a>.
             </p>
-            <button
-              data-i18n="signup.cric.verify"
-              id="cricVerify"
-              type="button"
-            >
+<button data-i18n="signup.cric.verify" id="cricVerify" type="button">
               Vérifier mon permis CRIC
             </button>
-          </div>
-          <button
-            class="secondary"
-            data-i18n="signup.cric.status"
-            hidden=""
-            id="cricCheckStatus"
-            type="button"
-          >
+</div>
+<button class="secondary" data-i18n="signup.cric.status" hidden="" id="cricCheckStatus" type="button">
             Vérifier le statut de ma demande
           </button>
-        </form>
-        <p id="cricMessage" role="status"></p>
-        <section id="cricContactStep" aria-labelledby="cricContactTitle" hidden>
-          <h2
-            id="cricContactTitle"
-            data-i18n="signup.cric.contact.title"
-            tabindex="-1"
-          >
+</form>
+<p id="cricMessage" role="status"></p>
+<section aria-labelledby="cricContactTitle" hidden="" id="cricContactStep">
+<h2 data-i18n="signup.cric.contact.title" id="cricContactTitle" tabindex="-1">
             Information sur votre demande CRIC
           </h2>
-          <p data-i18n="signup.cric.contact.verified">
+<p data-i18n="signup.cric.contact.verified">
             Permis vérifié dans le registre officiel CCIC. La demande est
             enregistrée pour examen administratif MADIC. Aucun compte n’a été
             créé.
           </p>
-          <form id="cricContactForm">
-            <fieldset id="cricContactFields">
-              <legend data-i18n="signup.cric.contact.legend">
+<form id="cricContactForm">
+<fieldset id="cricContactFields">
+<legend data-i18n="signup.cric.contact.legend">
                 Coordonnées professionnelles
               </legend>
-              <label
-                for="cricContactEmail"
-                data-i18n="signup.cric.contact.email"
-                >Courriel professionnel</label
-              >
-              <input
-                id="cricContactEmail"
-                type="email"
-                autocomplete="work email"
-                maxlength="254"
-                required
-              />
-              <label
-                for="cricContactPhone"
-                data-i18n="signup.cric.contact.phone"
-                >Numéro de téléphone</label
-              >
-              <input
-                id="cricContactPhone"
-                type="tel"
-                autocomplete="work tel"
-                maxlength="48"
-                required
-              />
-              <label
-                for="cricContactAddress"
-                data-i18n="signup.cric.contact.address"
-                >Adresse professionnelle</label
-              >
-              <textarea
-                id="cricContactAddress"
-                autocomplete="work street-address"
-                rows="3"
-                minlength="5"
-                maxlength="500"
-                required
-              ></textarea>
-              <button type="submit" data-i18n="signup.cric.contact.save">
+<label data-i18n="signup.cric.contact.email" for="cricContactEmail">Courriel professionnel</label>
+<input autocomplete="work email" id="cricContactEmail" maxlength="254" required="" type="email"/>
+<label data-i18n="signup.cric.contact.phone" for="cricContactPhone">Numéro de téléphone</label>
+<input autocomplete="work tel" id="cricContactPhone" maxlength="48" required="" type="tel"/>
+<label data-i18n="signup.cric.contact.address" for="cricContactAddress">Adresse professionnelle</label>
+<textarea autocomplete="work street-address" id="cricContactAddress" maxlength="500" minlength="5" required="" rows="3"></textarea>
+<button data-i18n="signup.cric.contact.save" type="submit">
                 Enregistrer mes coordonnées
               </button>
-            </fieldset>
-          </form>
-          <p id="cricContactStatus" role="status"></p>
-        </section>
-      </section>
-      <section class="auth panel" id="cricOnboarding" hidden>
-        <h1
-          data-fr="Poursuivre l’inscription CRIC"
-          data-en="Continue RCIC registration"
-        >
+</fieldset>
+</form>
+<p id="cricContactStatus" role="status"></p>
+</section>
+</section>
+<section class="auth panel" hidden="" id="cricOnboarding">
+<h1 data-en="Continue RCIC registration" data-fr="Poursuivre l’inscription CRIC">
           Poursuivre l’inscription CRIC
         </h1>
-        <p
-          data-fr="Utilisez le courriel qui a reçu l’invitation MADIC."
-          data-en="Use the email address that received the MADIC invitation."
-        >
+<p data-en="Use the email address that received the MADIC invitation." data-fr="Utilisez le courriel qui a reçu l’invitation MADIC.">
           Utilisez le courriel qui a reçu l’invitation MADIC.
         </p>
-        <form id="cricOnboardingAuth">
-          <label
-            for="onboardEmail"
-            data-fr="Courriel professionnel"
-            data-en="Professional email"
-            >Courriel professionnel</label
-          >
-          <input id="onboardEmail" type="email" autocomplete="email" required />
-          <label for="onboardPassword" data-fr="Mot de passe" data-en="Password"
-            >Mot de passe</label
-          >
-          <input
-            id="onboardPassword"
-            type="password"
-            autocomplete="current-password"
-            required
-          />
-          <button
-            type="submit"
-            value="signin"
-            data-fr="Se connecter"
-            data-en="Sign in"
-          >
+<form id="cricOnboardingAuth">
+<label data-en="Professional email" data-fr="Courriel professionnel" for="onboardEmail">Courriel professionnel</label>
+<input autocomplete="email" id="onboardEmail" required="" type="email"/>
+<label data-en="Password" data-fr="Mot de passe" for="onboardPassword">Mot de passe</label>
+<div class="auth-password"><input autocomplete="current-password" id="onboardPassword" required="" type="password"/><div class="madic-password-toggle-row"><button aria-controls="onboardPassword" aria-label="Afficher le mot de passe" class="password-toggle" id="auth-onboard-toggle" type="button"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle>
+
+</svg>
+</button></div></div>
+<button data-en="Sign in" data-fr="Se connecter" type="submit" value="signin">
             Se connecter
           </button>
-          <button
-            type="submit"
-            value="signup"
-            class="secondary"
-            data-fr="Créer mon compte"
-            data-en="Create my account"
-          >
+<button class="secondary" data-en="Create my account" data-fr="Créer mon compte" type="submit" value="signup">
             Créer mon compte
           </button>
-        </form>
-        <button
-          id="cricOnboardingResume"
-          type="button"
-          class="secondary"
-          hidden
-          data-fr="Continuer"
-          data-en="Continue"
-        >
+</form>
+<button class="secondary" data-en="Continue" data-fr="Continuer" hidden="" id="cricOnboardingResume" type="button">
           Continuer
         </button>
-        <button
-          id="cricOnboardingSwitch"
-          type="button"
-          class="secondary"
-          hidden
-          data-fr="Changer de compte"
-          data-en="Switch account"
-        >
+<button class="secondary" data-en="Switch account" data-fr="Changer de compte" hidden="" id="cricOnboardingSwitch" type="button">
           Changer de compte
         </button>
-        <form id="cricOnboardingDocument" hidden>
-          <h2
-            data-fr="Pièce d’identité avec photo"
-            data-en="Photo identification"
-          >
+<form hidden="" id="cricOnboardingDocument">
+<h2 data-en="Photo identification" data-fr="Pièce d’identité avec photo">
             Pièce d’identité avec photo
           </h2>
-          <p
-            data-fr="Une seule pièce lisible, autre qu’une carte d’assurance maladie. L’administration MADIC la consulte pour vérifier votre identité."
-            data-en="Submit one legible document other than a health card. The MADIC administrator reviews it to confirm your identity."
-          >
+<p data-en="Submit one legible document other than a health card. The MADIC administrator reviews it to confirm your identity." data-fr="Une seule pièce lisible, autre qu’une carte d’assurance maladie. L’administration MADIC la consulte pour vérifier votre identité.">
             Une seule pièce lisible, autre qu’une carte d’assurance maladie.
             L’administration MADIC la consulte pour vérifier votre identité.
           </p>
-          <label
-            for="onboardType"
-            data-fr="Type de document"
-            data-en="Document type"
-            >Type de document</label
-          >
-          <select id="onboardType" required>
-            <option value="passport" data-fr="Passeport" data-en="Passport">
+<label data-en="Document type" data-fr="Type de document" for="onboardType">Type de document</label>
+<select id="onboardType" required="">
+<option data-en="Passport" data-fr="Passeport" value="passport">
               Passeport
             </option>
-            <option
-              value="driver_licence"
-              data-fr="Permis de conduire"
-              data-en="Driver’s licence"
-            >
+<option data-en="Driver’s licence" data-fr="Permis de conduire" value="driver_licence">
               Permis de conduire
             </option>
-            <option
-              value="photo_id"
-              data-fr="Autre pièce officielle avec photo"
-              data-en="Other government-issued photo ID"
-            >
+<option data-en="Other government-issued photo ID" data-fr="Autre pièce officielle avec photo" value="photo_id">
               Autre pièce officielle avec photo
             </option>
-          </select>
-          <label
-            for="onboardFile"
-            data-fr="Image de la pièce (JPG, PNG ou WebP, 8 Mo maximum)"
-            data-en="ID image (JPG, PNG or WebP, up to 8 MB)"
-            >Image de la pièce (JPG, PNG ou WebP, 8 Mo maximum)</label
-          >
-          <input
-            id="onboardFile"
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            required
-          />
-          <button
-            type="submit"
-            data-fr="Déposer pour examen"
-            data-en="Submit for review"
-          >
+</select>
+<label data-en="ID image (JPG, PNG or WebP, up to 8 MB)" data-fr="Image de la pièce (JPG, PNG ou WebP, 8 Mo maximum)" for="onboardFile">Image de la pièce (JPG, PNG ou WebP, 8 Mo maximum)</label>
+<input accept="image/jpeg,image/png,image/webp" id="onboardFile" required="" type="file"/>
+<button data-en="Submit for review" data-fr="Déposer pour examen" type="submit">
             Déposer pour examen
           </button>
-        </form>
-        <p id="cricOnboardingStatus" role="status"></p>
-      </section>
-    </main>
-    <footer aria-label="Pied de page MADIC / MADIC footer" class="madic-footer">
-      <div class="madic-footer-inner">
-        <div class="madic-footer-brand">
-          <div class="madic-footer-brandline">
-            <img
-              alt="Logo MADIC"
-              class="madic-footer-logo"
-              height="43"
-              src="img/logo-madic.svg"
-              width="43"
-            />
-            <div>
-              <div class="madic-footer-name">MADIC</div>
-              <div
-                class="madic-footer-subtitle"
-                data-en="MAD Immigration Canadienne"
-                data-fr="MAD Immigration Canadienne"
-              >
+</form>
+<p id="cricOnboardingStatus" role="status"></p>
+</section>
+</div></main>
+<footer aria-label="Pied de page MADIC / MADIC footer" class="madic-footer">
+<div class="madic-footer-inner">
+<div class="madic-footer-brand">
+<div class="madic-footer-brandline">
+<img alt="Logo MADIC" class="madic-footer-logo" height="43" src="img/logo-madic.svg" width="43"/>
+<div>
+<div class="madic-footer-name">MADIC</div>
+<div class="madic-footer-subtitle" data-en="MAD Immigration Canadienne" data-fr="MAD Immigration Canadienne">
                 MAD Immigration Canadienne
               </div>
-            </div>
-          </div>
-          <p
-            class="madic-footer-desc"
-            data-en="A digital platform for Canadian immigration professionals and their clients."
-            data-fr="Une plateforme numérique pour les professionnels de l'immigration canadienne et leurs clients."
-          >
+</div>
+</div>
+<p class="madic-footer-desc" data-en="A digital platform for Canadian immigration professionals and their clients." data-fr="Une plateforme numérique pour les professionnels de l'immigration canadienne et leurs clients.">
             Une plateforme numérique pour les professionnels de l'immigration
             canadienne et leurs clients.
           </p>
-        </div>
-        <nav aria-label="Liens du pied de page" class="madic-footer-right">
-          <a
-            aria-current="page"
-            data-en="Home"
-            data-fr="Accueil"
-            href="index.html"
-            >Accueil</a
-          >
-          <a
-            data-en="Privacy policy"
-            data-fr="Confidentialité"
-            href="politique-confidentialite.html"
-            >Confidentialité</a
-          >
-          <a
-            href="conditions-utilisation.html"
-            data-en="Terms of use"
-            data-fr="Conditions d'utilisation"
-            >Conditions d'utilisation</a
-          >
-          <span
-            class="madic-footer-unavailable"
-            data-en="Contact"
-            data-fr="Contact"
-            title="Page à venir / Page coming soon"
-            >Contact</span
-          >
-        </nav>
-      </div>
-      <div class="madic-footer-bottom">
+</div>
+<nav aria-label="Liens du pied de page" class="madic-footer-right">
+<a aria-current="page" data-en="Home" data-fr="Accueil" href="index.html">Accueil</a>
+<a data-en="Privacy policy" data-fr="Confidentialité" href="politique-confidentialite.html">Confidentialité</a>
+<a data-en="Terms of use" data-fr="Conditions d'utilisation" href="conditions-utilisation.html">Conditions d'utilisation</a>
+<span class="madic-footer-unavailable" data-en="Contact" data-fr="Contact" title="Page à venir / Page coming soon">Contact
+</span>
+
+</nav>
+</div>
+<div class="madic-footer-bottom">
         © 2026 MAD Immigration Canadienne (MADIC) Inc.
-        <span data-en="All rights reserved." data-fr="Tous droits réservés."
-          >Tous droits réservés.</span
-        >
-      </div>
-    </footer>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-    <script src="assets/config.js"></script>
-    <script defer src="assets/inscription-cric.js"></script>
-  </body>
+        <span data-en="All rights reserved." data-fr="Tous droits réservés.">Tous droits réservés.
+</span>
+
+</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/config.js"></script>
+<script defer="" src="assets/inscription-cric.js"></script>
+</body>
 </html>

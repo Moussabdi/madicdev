@@ -562,7 +562,7 @@
     "client.login.se_connecter": { fr: "Se connecter", en: "Sign in" },
     "client.login.acc_s_cric": { fr: "Accès CRIC", en: "RCIC access" },
     "client.login.mon_espace": { fr: "Mon espace", en: "My portal" },
-    "client.login.connexion": { fr: "Connexion", en: "Login" },
+    "client.login.connexion": { fr: "Connexion", en: "Sign in" },
     "client.login.courriel": { fr: "Courriel", en: "Email" },
     "cric.login.mad_immigration_canadienne_portail_client_s_curis": {
       fr: "© MAD Immigration Canadienne · Portail client sécurisé",
@@ -591,7 +591,7 @@
     "cric.login.mot_de_passe": { fr: "Mot de passe", en: "Password" },
     "cric.login.se_connecter": { fr: "Se connecter", en: "Sign in" },
     "cric.login.inscription": { fr: "Inscription", en: "Register" },
-    "cric.login.connexion": { fr: "Connexion", en: "Login" },
+    "cric.login.connexion": { fr: "Connexion", en: "Sign in" },
     "cric.login.courriel": { fr: "Courriel", en: "Email" },
     "common.password.show": { fr: "Afficher", en: "Show" },
     "common.password.hide": { fr: "Masquer", en: "Hide" },
@@ -987,4 +987,53 @@
     });
   });
   run(fillSession);
+})();
+
+(function () {
+  "use strict";
+  function apply(lang) {
+    lang = lang === "en" ? "en" : "fr";
+    document
+      .querySelectorAll(".madic-footer [data-fr][data-en]")
+      .forEach(function (el) {
+        el.textContent = el.getAttribute("data-" + lang);
+        if (el.hasAttribute("data-href-" + lang)) {
+          el.setAttribute("href", el.getAttribute("data-href-" + lang));
+        }
+      });
+  }
+  var lang = "fr";
+  try {
+    lang =
+      new URLSearchParams(location.search).get("lang") ||
+      localStorage.getItem("madic-lang") ||
+      "fr";
+  } catch (e) {}
+  apply(document.documentElement.lang.toLowerCase().startsWith("en") ? "en" : "fr");
+  // Keep footer labels and destination URLs in sync with the page language.
+  var observer = new MutationObserver(function () {
+    apply(
+      document.documentElement.lang.toLowerCase().startsWith("en")
+        ? "en"
+        : "fr",
+    );
+  });
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"],
+  });
+  window.addEventListener("storage", function (e) {
+    if (e.key === "madic-lang") apply(e.newValue);
+  });
+})();
+
+
+(function(){
+ const root=document.documentElement, select=document.querySelector('.auth-theme'), media=matchMedia('(prefers-color-scheme: dark)');
+ let theme='system'; try {theme=localStorage.getItem('madic-admin-theme')||'system';}catch(e){} if(!['system','light','dark'].includes(theme))theme='system';
+ function appearance(){root.dataset.authTheme=theme==='system'?(media.matches?'dark':'light'):theme;select.value=theme;}
+ select.addEventListener('change',()=>{theme=select.value;try{localStorage.setItem('madic-admin-theme',theme);}catch(e){}appearance();}); media.addEventListener('change',appearance);appearance();
+ function translate(){const lang=root.lang.startsWith('en')?'en':'fr';document.querySelectorAll('[data-auth-fr][data-auth-en]').forEach(el=>el.textContent=el.getAttribute('data-auth-'+lang));select.setAttribute('aria-label',lang==='en'?'Appearance':'Apparence');document.querySelectorAll('title[data-fr][data-en]').forEach(el=>document.title=el.getAttribute('data-'+lang));}
+ new MutationObserver(translate).observe(root,{attributes:true,attributeFilter:['lang']});translate();
+ const input=document.getElementById('onboardPassword'),button=document.getElementById('auth-onboard-toggle');if(input&&button){function label(){const en=root.lang.startsWith('en'),visible=input.type==='text';button.setAttribute('aria-pressed',String(visible));button.setAttribute('aria-label',en?(visible?'Hide password':'Show password'):(visible?'Masquer le mot de passe':'Afficher le mot de passe'));}button.addEventListener('click',()=>{input.type=input.type==='password'?'text':'password';label();});new MutationObserver(label).observe(root,{attributes:true,attributeFilter:['lang']});label();}
 })();
