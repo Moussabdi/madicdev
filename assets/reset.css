@@ -299,10 +299,151 @@ footer.madic-footer {
   font-size: 0.78rem;
 }
 
-@media (max-width:600px){.madic-footer-inner{display:block}.madic-footer-right{justify-content:flex-start;gap:14px;margin-top:23px}.madic-footer-bottom{margin-top:23px}}
+@media (max-width: 600px) {
+  .madic-footer-inner {
+    display: block;
+  }
+  .madic-footer-right {
+    justify-content: flex-start;
+    gap: 14px;
+    margin-top: 23px;
+  }
+  .madic-footer-bottom {
+    margin-top: 23px;
+  }
+}
 
-.madic-footer,.madic-footer *{box-sizing:border-box}.madic-footer{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}.madic-footer a:focus-visible{outline:3px solid #efb544;outline-offset:3px}
-
+.madic-footer,
+.madic-footer * {
+  box-sizing: border-box;
+}
+.madic-footer {
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  text-align: left;
+}
+.madic-footer a:focus-visible {
+  outline: 3px solid #efb544;
+  outline-offset: 3px;
+}
 
 /* Page reset: public authentication screen, aligned with dashboard */
-html,body{min-height:100%;}body.madic-unified-auth{background:#eef3f9!important;color:#143453!important;min-height:100vh;display:flex;flex-direction:column;margin:0}body.madic-unified-auth>header.madic-reset-header{width:100%;min-height:78px;padding:12px clamp(20px,3vw,34px);margin:0;background:#fff;border:0;border-bottom:1px solid #dbe6f0;border-radius:0;box-shadow:none;display:flex;align-items:center;justify-content:space-between;gap:16px}body.madic-unified-auth .madic-reset-header .brand{color:#153b5b}body.madic-unified-auth .madic-reset-header .brand span{color:#2798bf}body.madic-unified-auth .madic-reset-header .toplinks{display:flex;align-items:center;gap:16px;flex-wrap:wrap}body.madic-unified-auth .madic-reset-header a{color:#143453;text-decoration:none}body.madic-unified-auth>main{flex:1 0 auto;width:100%;max-width:1120px;margin:0 auto;padding:36px 20px 56px}body.madic-unified-auth .auth.panel{max-width:520px;margin:25px auto;background:#fff;color:#143453;border:1px solid #dbe6f0;box-shadow:0 8px 28px #153a5b12}body.madic-unified-auth .auth.panel :is(h1,label){color:#143453}body.madic-unified-auth .auth.panel input{background:#fff;color:#143453;border:1px solid #b9ccdf}body.madic-unified-auth footer.madic-footer{width:100%;background:#e8f3fb;color:#26445f;border-top:1px solid #cddfeb}body.madic-unified-auth .madic-footer :is(.madic-footer-name,.madic-footer-subtitle,.madic-footer-desc,.madic-footer-right a,.madic-footer-unavailable,.madic-footer-bottom){color:#26445f}body.madic-unified-auth .madic-footer-bottom{border-top-color:#cadce9}.madic-lang-controls{display:flex;gap:5px}.madic-lang-controls button{padding:7px 11px;border-radius:8px;border:1px solid #b8d4e6;background:#eef8fc;color:#143453;cursor:pointer}.madic-lang-controls button[aria-pressed="true"]{background:#217fa8;color:#fff;border-color:#217fa8}@media(max-width:700px){body.madic-unified-auth>header.madic-reset-header{flex-wrap:wrap}body.madic-unified-auth .madic-reset-header .toplinks{gap:10px}body.madic-unified-auth>main{padding:22px 15px 40px}}
+html,
+body {
+  min-height: 100%;
+}
+body.madic-unified-auth {
+  background: #eef3f9 !important;
+  color: #143453 !important;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+body.madic-unified-auth > header.madic-reset-header {
+  width: 100%;
+  min-height: 78px;
+  padding: 12px clamp(20px, 3vw, 34px);
+  margin: 0;
+  background: #fff;
+  border: 0;
+  border-bottom: 1px solid #dbe6f0;
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+body.madic-unified-auth .madic-reset-header .brand {
+  color: #153b5b;
+}
+body.madic-unified-auth .madic-reset-header .brand span {
+  color: #2798bf;
+}
+body.madic-unified-auth .madic-reset-header .toplinks {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+body.madic-unified-auth .madic-reset-header a {
+  color: #143453;
+  text-decoration: none;
+}
+body.madic-unified-auth > main {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 36px 20px 56px;
+}
+body.madic-unified-auth .auth.panel {
+  max-width: 520px;
+  margin: 25px auto;
+  background: #fff;
+  color: #143453;
+  border: 1px solid #dbe6f0;
+  box-shadow: 0 8px 28px #153a5b12;
+}
+body.madic-unified-auth .auth.panel :is(h1, label) {
+  color: #143453;
+}
+body.madic-unified-auth .auth.panel input {
+  background: #fff;
+  color: #143453;
+  border: 1px solid #b9ccdf;
+}
+body.madic-unified-auth footer.madic-footer {
+  width: 100%;
+  background: #e8f3fb;
+  color: #26445f;
+  border-top: 1px solid #cddfeb;
+}
+body.madic-unified-auth
+  .madic-footer
+  :is(
+    .madic-footer-name,
+    .madic-footer-subtitle,
+    .madic-footer-desc,
+    .madic-footer-right a,
+    .madic-footer-unavailable,
+    .madic-footer-bottom
+  ) {
+  color: #26445f;
+}
+body.madic-unified-auth .madic-footer-bottom {
+  border-top-color: #cadce9;
+}
+.madic-lang-controls {
+  display: flex;
+  gap: 5px;
+}
+.madic-lang-controls button {
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1px solid #b8d4e6;
+  background: #eef8fc;
+  color: #143453;
+  cursor: pointer;
+}
+.madic-lang-controls button[aria-pressed="true"] {
+  background: #217fa8;
+  color: #fff;
+  border-color: #217fa8;
+}
+@media (max-width: 700px) {
+  body.madic-unified-auth > header.madic-reset-header {
+    flex-wrap: wrap;
+  }
+  body.madic-unified-auth .madic-reset-header .toplinks {
+    gap: 10px;
+  }
+  body.madic-unified-auth > main {
+    padding: 22px 15px 40px;
+  }
+}

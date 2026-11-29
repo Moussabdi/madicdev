@@ -1,79 +1,429 @@
 @layer madicProvNav {
-#madicPhoneDrawer #madicThemeOptions:popover-open {position:fixed!important;inset:auto!important;left:var(--madic-popup-x)!important;top:var(--madic-popup-y)!important;margin:0!important;transform:none!important;translate:none!important;width:156px!important;box-sizing:border-box!important;}
+  #madicPhoneDrawer #madicThemeOptions:popover-open {
+    position: fixed !important;
+    inset: auto !important;
+    left: var(--madic-popup-x) !important;
+    top: var(--madic-popup-y) !important;
+    margin: 0 !important;
+    transform: none !important;
+    translate: none !important;
+    width: 156px !important;
+    box-sizing: border-box !important;
+  }
 
-#madicPhoneDrawer .madic-display-tools,#madicPhoneDrawer .madic-collapse {display:flex!important;visibility:visible!important;}
-body.madic-sidebar-compact #madicPhoneDrawer :is(nav a > span,.madic-unified-brand > span:not(.madic-unified-monogram),.madic-collapse span){display:none!important;}
-@media(max-width:900px){
-html body.madic-unified #madicPhoneDrawer {position:fixed!important;inset:0 auto 0 0!important;z-index:10002!important;transform:translateX(-105%)!important;visibility:hidden!important;width:min(280px,85vw)!important;}
-html body.madic-unified.madic-phone-open #madicPhoneDrawer {transform:none!important;visibility:visible!important;}
-html body.madic-unified.madic-sidebar-compact #madicPhoneDrawer {width:76px!important;min-width:76px!important;max-width:76px!important;}
-html body.madic-unified .madic-phone-shade {display:none!important;}
-html body.madic-unified.madic-phone-open:not(.madic-sidebar-compact) .madic-phone-shade {display:block!important;position:fixed!important;inset:0!important;z-index:10001!important;background:rgba(15,23,42,.6)!important;}
-html body.madic-unified .madic-unified-layout {transform:none!important;filter:none!important;contain:none!important;}
-}}
-@layer madicDesktopAppearance {
-@media(min-width:901px){
-html body.madic-sidebar-compact #madicPhoneDrawer #madicThemeOptions:popover-open {
-position:fixed!important; inset:auto!important; left:var(--madic-popup-x)!important; top:var(--madic-popup-y)!important; margin:0!important; width:156px!important; min-width:0!important; max-width:calc(100vw - 90px)!important; max-height:calc(100dvh - 16px)!important; overflow-y:auto!important; box-sizing:border-box!important;
+  #madicPhoneDrawer .madic-display-tools,
+  #madicPhoneDrawer .madic-collapse {
+    display: flex !important;
+    visibility: visible !important;
+  }
+  body.madic-sidebar-compact
+    #madicPhoneDrawer
+    :is(
+      nav a > span,
+      .madic-unified-brand > span:not(.madic-unified-monogram),
+      .madic-collapse span
+    ) {
+    display: none !important;
+  }
+  @media (max-width: 900px) {
+    html body.madic-unified #madicPhoneDrawer {
+      position: fixed !important;
+      inset: 0 auto 0 0 !important;
+      z-index: 10002 !important;
+      transform: translateX(-105%) !important;
+      visibility: hidden !important;
+      width: min(280px, 85vw) !important;
+    }
+    html body.madic-unified.madic-phone-open #madicPhoneDrawer {
+      transform: none !important;
+      visibility: visible !important;
+    }
+    html body.madic-unified.madic-sidebar-compact #madicPhoneDrawer {
+      width: 76px !important;
+      min-width: 76px !important;
+      max-width: 76px !important;
+    }
+    html body.madic-unified .madic-phone-shade {
+      display: none !important;
+    }
+    html
+      body.madic-unified.madic-phone-open:not(.madic-sidebar-compact)
+      .madic-phone-shade {
+      display: block !important;
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 10001 !important;
+      background: rgba(15, 23, 42, 0.6) !important;
+    }
+    html body.madic-unified .madic-unified-layout {
+      transform: none !important;
+      filter: none !important;
+      contain: none !important;
+    }
+  }
 }
-#madicThemeOptions::backdrop {background:transparent!important;pointer-events:none!important;}
-}}
+@layer madicDesktopAppearance {
+  @media (min-width: 901px) {
+    html
+      body.madic-sidebar-compact
+      #madicPhoneDrawer
+      #madicThemeOptions:popover-open {
+      position: fixed !important;
+      inset: auto !important;
+      left: var(--madic-popup-x) !important;
+      top: var(--madic-popup-y) !important;
+      margin: 0 !important;
+      width: 156px !important;
+      min-width: 0 !important;
+      max-width: calc(100vw - 90px) !important;
+      max-height: calc(100dvh - 16px) !important;
+      overflow-y: auto !important;
+      box-sizing: border-box !important;
+    }
+    #madicThemeOptions::backdrop {
+      background: transparent !important;
+      pointer-events: none !important;
+    }
+  }
+}
 
 /* MADIC: compact mobile drawer, fit all controls within viewport. */
 @layer madicMobileFit {
-@media(max-width:900px){
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer {box-sizing:border-box !important; height:100dvh !important; max-height:100dvh !important; min-height:0 !important; overflow:hidden !important; scrollbar-width:none !important; padding:4px 8px !important; gap:0 !important; display:flex !important; flex-direction:column !important; justify-content:flex-start !important; align-items:center !important;} 
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer::-webkit-scrollbar {display:none !important;} 
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer > .madic-phone-close {position:static !important; flex:0 0 32px !important; width:40px !important; height:32px !important; min-height:0 !important; margin:0 !important; padding:0 !important; align-self:center !important;} 
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer > .madic-unified-brand {flex:0 0 auto !important; height:clamp(30px,7dvh,54px) !important; min-height:0 !important; margin:0 !important; padding:0 !important; width:100% !important; align-items:center !important; justify-content:center !important;} 
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer .madic-unified-monogram {width:32px !important; height:32px !important; min-height:0 !important; margin:0 !important; padding:0 !important;} 
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer > .madic-cric-new-nav {display:flex !important; flex:1 1 0 !important; min-height:0 !important; height:auto !important; max-height:none !important; width:100% !important; margin:0 !important; padding:0 !important; gap:0 !important; justify-content:space-evenly !important; overflow:hidden !important;} 
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer > .madic-cric-new-nav > a {flex:1 1 0 !important; min-height:0 !important; height:auto !important; max-height:52px !important; margin:0 !important; padding:0 !important; width:100% !important; align-items:center !important; justify-content:center !important;} 
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer > .madic-cric-new-nav > .madic-nav-divider {flex:0 0 1px !important; height:1px !important; min-height:0 !important; margin:2px 0 !important; padding:0 !important; width:100% !important;} 
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer > .madic-unified-foot {display:none !important;} 
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer > .madic-display-tools {flex:0 0 auto !important; margin:0 !important; padding:2px 0 !important; gap:3px !important; width:100% !important; min-height:0 !important; flex-direction:column !important; align-items:center !important;} 
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer .madic-display-tools :is(.madic-collapse,.madic-theme-trigger) {height:clamp(26px,6dvh,40px) !important; min-height:0 !important; width:40px !important; padding:0 !important; margin:0 !important;} 
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer .madic-theme-control {margin:0 !important; padding:0 !important;} 
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer .madic-cric-new-nav > a svg {width:clamp(16px,3.5dvh,22px) !important; height:clamp(16px,3.5dvh,22px) !important; flex:none !important;} 
-}}
+  @media (max-width: 900px) {
+    html
+      body.madic-unified[data-page="quebec"].madic-sidebar-compact
+      #madicPhoneDrawer {
+      box-sizing: border-box !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+      scrollbar-width: none !important;
+      padding: 4px 8px !important;
+      gap: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-start !important;
+      align-items: center !important;
+    }
+    html
+      body.madic-unified[data-page="quebec"].madic-sidebar-compact
+      #madicPhoneDrawer::-webkit-scrollbar {
+      display: none !important;
+    }
+    html
+      body.madic-unified[data-page="quebec"].madic-sidebar-compact
+      #madicPhoneDrawer
+      > .madic-phone-close {
+      position: static !important;
+      flex: 0 0 32px !important;
+      width: 40px !important;
+      height: 32px !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      align-self: center !important;
+    }
+    html
+      body.madic-unified[data-page="quebec"].madic-sidebar-compact
+      #madicPhoneDrawer
+      > .madic-unified-brand {
+      flex: 0 0 auto !important;
+      height: clamp(30px, 7dvh, 54px) !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100% !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    html
+      body.madic-unified[data-page="quebec"].madic-sidebar-compact
+      #madicPhoneDrawer
+      .madic-unified-monogram {
+      width: 32px !important;
+      height: 32px !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    html
+      body.madic-unified[data-page="quebec"].madic-sidebar-compact
+      #madicPhoneDrawer
+      > .madic-cric-new-nav {
+      display: flex !important;
+      flex: 1 1 0 !important;
+      min-height: 0 !important;
+      height: auto !important;
+      max-height: none !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      gap: 0 !important;
+      justify-content: space-evenly !important;
+      overflow: hidden !important;
+    }
+    html
+      body.madic-unified[data-page="quebec"].madic-sidebar-compact
+      #madicPhoneDrawer
+      > .madic-cric-new-nav
+      > a {
+      flex: 1 1 0 !important;
+      min-height: 0 !important;
+      height: auto !important;
+      max-height: 52px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100% !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    html
+      body.madic-unified[data-page="quebec"].madic-sidebar-compact
+      #madicPhoneDrawer
+      > .madic-cric-new-nav
+      > .madic-nav-divider {
+      flex: 0 0 1px !important;
+      height: 1px !important;
+      min-height: 0 !important;
+      margin: 2px 0 !important;
+      padding: 0 !important;
+      width: 100% !important;
+    }
+    html
+      body.madic-unified[data-page="quebec"].madic-sidebar-compact
+      #madicPhoneDrawer
+      > .madic-unified-foot {
+      display: none !important;
+    }
+    html
+      body.madic-unified[data-page="quebec"].madic-sidebar-compact
+      #madicPhoneDrawer
+      > .madic-display-tools {
+      flex: 0 0 auto !important;
+      margin: 0 !important;
+      padding: 2px 0 !important;
+      gap: 3px !important;
+      width: 100% !important;
+      min-height: 0 !important;
+      flex-direction: column !important;
+      align-items: center !important;
+    }
+    html
+      body.madic-unified[data-page="quebec"].madic-sidebar-compact
+      #madicPhoneDrawer
+      .madic-display-tools
+      :is(.madic-collapse, .madic-theme-trigger) {
+      height: clamp(26px, 6dvh, 40px) !important;
+      min-height: 0 !important;
+      width: 40px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    html
+      body.madic-unified[data-page="quebec"].madic-sidebar-compact
+      #madicPhoneDrawer
+      .madic-theme-control {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    html
+      body.madic-unified[data-page="quebec"].madic-sidebar-compact
+      #madicPhoneDrawer
+      .madic-cric-new-nav
+      > a
+      svg {
+      width: clamp(16px, 3.5dvh, 22px) !important;
+      height: clamp(16px, 3.5dvh, 22px) !important;
+      flex: none !important;
+    }
+  }
+}
 @layer madicCompactAppearance {
-@media (max-width:900px) {
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer #madicThemeOptions:popover-open {
- position:fixed!important; inset:auto!important; left:var(--madic-popup-x)!important; top:var(--madic-popup-y)!important;
- margin:0!important; width:156px!important; min-width:0!important; max-width:calc(100vw - 90px)!important;
- max-height:calc(100dvh - 16px)!important; overflow-y:auto!important; box-sizing:border-box!important;
-}
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer #madicThemeOptions::backdrop {background:transparent!important;pointer-events:none!important;}
-}
+  @media (max-width: 900px) {
+    html
+      body.madic-unified[data-page="quebec"].madic-sidebar-compact
+      #madicPhoneDrawer
+      #madicThemeOptions:popover-open {
+      position: fixed !important;
+      inset: auto !important;
+      left: var(--madic-popup-x) !important;
+      top: var(--madic-popup-y) !important;
+      margin: 0 !important;
+      width: 156px !important;
+      min-width: 0 !important;
+      max-width: calc(100vw - 90px) !important;
+      max-height: calc(100dvh - 16px) !important;
+      overflow-y: auto !important;
+      box-sizing: border-box !important;
+    }
+    html
+      body.madic-unified[data-page="quebec"].madic-sidebar-compact
+      #madicPhoneDrawer
+      #madicThemeOptions::backdrop {
+      background: transparent !important;
+      pointer-events: none !important;
+    }
+  }
 }
 @layer madicProvincialCorrections {
-body.madic-unified[data-page="quebec"] {--madic-bg:inherit!important;--madic-surface:inherit!important;--madic-sidebar:inherit!important;--madic-text:inherit!important;--madic-text-muted:inherit!important;--madic-border:inherit!important;--madic-accent:inherit!important;}
+  body.madic-unified[data-page="quebec"] {
+    --madic-bg: inherit !important;
+    --madic-surface: inherit !important;
+    --madic-sidebar: inherit !important;
+    --madic-text: inherit !important;
+    --madic-text-muted: inherit !important;
+    --madic-border: inherit !important;
+    --madic-accent: inherit !important;
+  }
 
-:root[data-madic-theme="dark"] body.madic-unified[data-page="quebec"] .madic-provincial-head {background:var(--madic-surface)!important;color:var(--madic-text)!important;border-color:var(--madic-border)!important;box-shadow:none!important;}
-:root[data-madic-theme="dark"] body.madic-unified[data-page="quebec"] .madic-provincial-head :is(h1,p) {color:var(--madic-text)!important;}
-body.madic-unified[data-page="quebec"] .madic-header-profile-menu > :is(a,button.madic-header-signout):not([hidden]) {display:block!important;width:100%!important;text-align:left!important;padding:10px 12px!important;margin:0!important;font-size:13px!important;font-weight:600!important;line-height:1.4!important;color:var(--madic-text)!important;background:transparent!important;border:0!important;box-shadow:none!important;opacity:1!important;}
-body.madic-unified[data-page="quebec"] .madic-header-profile-menu > :is(a,button):hover {background:var(--madic-accent)!important;color:white!important;}
-body.madic-unified[data-page="quebec"] .madic-top-notification {border:0!important;box-shadow:none!important;background:transparent!important;color:var(--madic-text)!important;}
-body.madic-unified[data-page="quebec"] .madic-top-notification > span:not(.madic-top-notification-count) {border:0!important;box-shadow:none!important;background:transparent!important;color:inherit!important;}
-body.madic-unified[data-page="quebec"] footer.madic-footer, body.madic-unified[data-page="quebec"] footer.madic-footer :is(.madic-footer-inner,.madic-footer-bottom) {background:var(--madic-surface)!important;border-color:var(--madic-border)!important;color:var(--madic-text-muted)!important;}
-body.madic-unified[data-page="quebec"] footer.madic-footer :is(.madic-footer-name,a) {color:var(--madic-text)!important;}
-body.madic-unified[data-page="quebec"] footer.madic-footer :is(.madic-footer-subtitle,.madic-footer-desc,.madic-footer-unavailable) {color:var(--madic-text-muted)!important;}
-:root[data-madic-theme="dark"] body.madic-unified[data-page="quebec"] main :is(.notice,.progress-note,.panel.sources) {background:var(--madic-surface)!important;color:var(--madic-text)!important;border:1px solid var(--madic-border)!important;box-shadow:none!important;}
-:root[data-madic-theme="dark"] body.madic-unified[data-page="quebec"] main :is(.notice,.progress-note,.panel.sources) :is(p,strong,b,h2,a,li) {color:var(--madic-text)!important;}
-:root[data-madic-theme="dark"] body.madic-unified[data-page="quebec"] main .panel.sources a {text-decoration:underline!important;}
+  :root[data-madic-theme="dark"]
+    body.madic-unified[data-page="quebec"]
+    .madic-provincial-head {
+    background: var(--madic-surface) !important;
+    color: var(--madic-text) !important;
+    border-color: var(--madic-border) !important;
+    box-shadow: none !important;
+  }
+  :root[data-madic-theme="dark"]
+    body.madic-unified[data-page="quebec"]
+    .madic-provincial-head
+    :is(h1, p) {
+    color: var(--madic-text) !important;
+  }
+  body.madic-unified[data-page="quebec"]
+    .madic-header-profile-menu
+    > :is(a, button.madic-header-signout):not([hidden]) {
+    display: block !important;
+    width: 100% !important;
+    text-align: left !important;
+    padding: 10px 12px !important;
+    margin: 0 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    color: var(--madic-text) !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+  }
+  body.madic-unified[data-page="quebec"]
+    .madic-header-profile-menu
+    > :is(a, button):hover {
+    background: var(--madic-accent) !important;
+    color: white !important;
+  }
+  body.madic-unified[data-page="quebec"] .madic-top-notification {
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    color: var(--madic-text) !important;
+  }
+  body.madic-unified[data-page="quebec"]
+    .madic-top-notification
+    > span:not(.madic-top-notification-count) {
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    color: inherit !important;
+  }
+  body.madic-unified[data-page="quebec"] footer.madic-footer,
+  body.madic-unified[data-page="quebec"]
+    footer.madic-footer
+    :is(.madic-footer-inner, .madic-footer-bottom) {
+    background: var(--madic-surface) !important;
+    border-color: var(--madic-border) !important;
+    color: var(--madic-text-muted) !important;
+  }
+  body.madic-unified[data-page="quebec"]
+    footer.madic-footer
+    :is(.madic-footer-name, a) {
+    color: var(--madic-text) !important;
+  }
+  body.madic-unified[data-page="quebec"]
+    footer.madic-footer
+    :is(.madic-footer-subtitle, .madic-footer-desc, .madic-footer-unavailable) {
+    color: var(--madic-text-muted) !important;
+  }
+  :root[data-madic-theme="dark"]
+    body.madic-unified[data-page="quebec"]
+    main
+    :is(.notice, .progress-note, .panel.sources) {
+    background: var(--madic-surface) !important;
+    color: var(--madic-text) !important;
+    border: 1px solid var(--madic-border) !important;
+    box-shadow: none !important;
+  }
+  :root[data-madic-theme="dark"]
+    body.madic-unified[data-page="quebec"]
+    main
+    :is(.notice, .progress-note, .panel.sources)
+    :is(p, strong, b, h2, a, li) {
+    color: var(--madic-text) !important;
+  }
+  :root[data-madic-theme="dark"]
+    body.madic-unified[data-page="quebec"]
+    main
+    .panel.sources
+    a {
+    text-decoration: underline !important;
+  }
 }
-@layer madicPalette {#madicPhoneDrawer nav :is(a,summary){background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:white!important;}
-#madicPhoneDrawer nav :is(a,summary):is(.active,.is-active,[aria-current="page"],[aria-selected="true"]){background:var(--madic-accent)!important;}
-#madicPhoneDrawer nav :is(a,summary)::before,
-#madicPhoneDrawer nav :is(a,summary)::after{content:none!important;}
-#madicPhoneDrawer nav :is(a,summary) :is(span,svg){background:transparent!important;box-shadow:none!important;color:inherit!important;}
-#madicPhoneDrawer #madicThemeOptions{background:var(--madic-sidebar)!important;z-index:9999!important;}
-#madicPhoneDrawer #madicThemeOptions[hidden]{display:none!important;}
-#madicPhoneDrawer #madicThemeOptions button{background:transparent!important;color:white!important;border-color:var(--madic-border)!important;box-shadow:none!important;}
-#madicPhoneDrawer #madicThemeOptions button[aria-pressed="true"]{background:var(--madic-accent)!important;}
-@media(min-width:901px){body.madic-sidebar-compact #madicPhoneDrawer:has(#madicThemeOptions:not([hidden])){overflow:visible!important;}
-body.madic-sidebar-compact #madicThemeOptions{left:0!important;right:auto!important;}}}
-:root{
+@layer madicPalette {
+  #madicPhoneDrawer nav :is(a, summary) {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: white !important;
+  }
+  #madicPhoneDrawer
+    nav
+    :is(a, summary):is(
+      .active,
+      .is-active,
+      [aria-current="page"],
+      [aria-selected="true"]
+    ) {
+    background: var(--madic-accent) !important;
+  }
+  #madicPhoneDrawer nav :is(a, summary)::before,
+  #madicPhoneDrawer nav :is(a, summary)::after {
+    content: none !important;
+  }
+  #madicPhoneDrawer nav :is(a, summary) :is(span, svg) {
+    background: transparent !important;
+    box-shadow: none !important;
+    color: inherit !important;
+  }
+  #madicPhoneDrawer #madicThemeOptions {
+    background: var(--madic-sidebar) !important;
+    z-index: 9999 !important;
+  }
+  #madicPhoneDrawer #madicThemeOptions[hidden] {
+    display: none !important;
+  }
+  #madicPhoneDrawer #madicThemeOptions button {
+    background: transparent !important;
+    color: white !important;
+    border-color: var(--madic-border) !important;
+    box-shadow: none !important;
+  }
+  #madicPhoneDrawer #madicThemeOptions button[aria-pressed="true"] {
+    background: var(--madic-accent) !important;
+  }
+  @media (min-width: 901px) {
+    body.madic-sidebar-compact
+      #madicPhoneDrawer:has(#madicThemeOptions:not([hidden])) {
+      overflow: visible !important;
+    }
+    body.madic-sidebar-compact #madicThemeOptions {
+      left: 0 !important;
+      right: auto !important;
+    }
+  }
+}
+:root {
   font-family:
     Inter,
     system-ui,
@@ -83,78 +433,81 @@ body.madic-sidebar-compact #madicThemeOptions{left:0!important;right:auto!import
   color: #e9f1ff;
   background: #07101f;
 }
-*{
+* {
   box-sizing: border-box;
 }
-body{
+body {
   margin: 0;
   min-height: 100vh;
-  background:
-    var(--madic-surface);
+  background: var(--madic-surface);
 }
-.brand{
+.brand {
   font-size: 1.5rem;
   font-weight: 800;
   color: white;
   letter-spacing: 0.05em;
 }
-.brand span{
+.brand span {
   color: #48d5ec;
 }
-.toplinks{
+.toplinks {
   display: flex;
   gap: 18px;
   align-items: center;
 }
-@media (max-width: 620px) {.toplinks{
+@media (max-width: 620px) {
+  .toplinks {
     gap: 8px;
     font-size: 0.85rem;
-  }}
-body.madic-unified .madic-unified-layout{
+  }
+}
+body.madic-unified .madic-unified-layout {
   display: grid;
 
   min-height: 100vh;
   width: 100%;
 }
-body.madic-unified .madic-unified-content{
+body.madic-unified .madic-unified-content {
   min-width: 0;
   max-width: 100%;
   padding: 22px 32px 48px;
   box-sizing: border-box;
 }
-body.madic-unified .madic-unified-layout > header{
+body.madic-unified .madic-unified-layout > header {
   border-radius: 13px;
   background: #10283b;
   border: 1px solid #28465a;
   padding: 14px 20px;
   margin-bottom: 22px;
 }
-@media (max-width: 850px) {body.madic-unified .madic-unified-layout{
+@media (max-width: 850px) {
+  body.madic-unified .madic-unified-layout {
   }
-body.madic-unified .madic-unified-content{
+  body.madic-unified .madic-unified-content {
     padding: 15px;
-  }}
-body.madic-unified:not([data-page="quebec"]) .madic-unified-content{
+  }
+}
+body.madic-unified:not([data-page="quebec"]) .madic-unified-content {
   background: #f1f6fc;
   color: #143453;
   padding: 20px clamp(15px, 2.5vw, 36px) 48px;
 }
-body.madic-unified:not([data-page="quebec"])
-  .madic-unified-layout
-  > header{
+body.madic-unified:not([data-page="quebec"]) .madic-unified-layout > header {
   background: #fff;
   border: 1px solid #dbe7f2;
   border-radius: 12px;
   box-shadow: 0 4px 14px #153a5b0a;
   color: #173b5c;
 }
-@media (max-width: 850px) {body.madic-unified:not([data-page="quebec"]) .madic-unified-content{
+@media (max-width: 850px) {
+  body.madic-unified:not([data-page="quebec"]) .madic-unified-content {
     padding: 15px;
-  }}
-body.madic-unified .madic-unified-layout{
+  }
+}
+body.madic-unified .madic-unified-layout {
   grid-template-columns: 244px minmax(0, 1fr);
 }
-body.madic-unified .madic-unified-sidebar{
+body.madic-unified .madic-unified-sidebar {
   background: var(--madic-surface);
   border-right: 1px solid #244867;
   padding: 22px 14px;
@@ -168,7 +521,7 @@ body.madic-unified .madic-unified-sidebar{
   overflow-y: auto;
   z-index: 3;
 }
-body.madic-unified .madic-unified-brand{
+body.madic-unified .madic-unified-brand {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -176,7 +529,7 @@ body.madic-unified .madic-unified-brand{
   border-bottom: 1px solid #ffffff25;
   color: #f2fbff;
 }
-body.madic-unified .madic-unified-monogram{
+body.madic-unified .madic-unified-monogram {
   display: grid;
   place-items: center;
   width: 53px;
@@ -185,36 +538,36 @@ body.madic-unified .madic-unified-monogram{
   background: transparent;
   border-radius: 0;
 }
-body.madic-unified .madic-unified-monogram img{
+body.madic-unified .madic-unified-monogram img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
-body.madic-unified .madic-unified-brand strong{
+body.madic-unified .madic-unified-brand strong {
   display: block;
   font-size: 14px;
   letter-spacing: 0.02em;
   color: #f2fbff;
 }
-body.madic-unified .madic-unified-brand small{
+body.madic-unified .madic-unified-brand small {
   display: block;
   color: #d5e9f6;
   font-size: 11px;
   margin-top: 5px;
 }
-body.madic-unified .madic-unified-caption{
+body.madic-unified .madic-unified-caption {
   font-size: 10px;
   color: #a7c9db;
   letter-spacing: 0.18em;
   margin: 5px 12px -12px;
 }
-body.madic-unified .madic-unified-sidebar nav{
+body.madic-unified .madic-unified-sidebar nav {
   display: flex;
   flex-direction: column;
   gap: 5px;
 }
-body.madic-unified .madic-unified-sidebar nav a{
+body.madic-unified .madic-unified-sidebar nav a {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -231,14 +584,14 @@ body.madic-unified .madic-unified-sidebar nav a{
     background 0.16s ease,
     transform 0.16s ease;
 }
-body.madic-unified .madic-unified-sidebar nav a span{
+body.madic-unified .madic-unified-sidebar nav a span {
   display: grid;
   place-items: center;
   flex: 0 0 23px;
   width: 23px;
   text-align: center;
 }
-body.madic-unified .madic-unified-sidebar nav .madic-heroicon{
+body.madic-unified .madic-unified-sidebar nav .madic-heroicon {
   display: block;
   width: 21px;
   height: 21px;
@@ -246,16 +599,16 @@ body.madic-unified .madic-unified-sidebar nav .madic-heroicon{
   filter: brightness(0) invert(1);
   opacity: 0.85;
 }
-body.madic-unified .madic-unified-sidebar nav a.madic-v2-group-start{
+body.madic-unified .madic-unified-sidebar nav a.madic-v2-group-start {
   margin-top: 12px;
   border-top: 1px solid #294a61;
   padding-top: 15px;
 }
-body.madic-unified .madic-unified-sidebar nav a:hover{
+body.madic-unified .madic-unified-sidebar nav a:hover {
   background: #194e70;
   transform: translateX(2px);
 }
-body.madic-unified .madic-unified-sidebar nav a[aria-current="page"]{
+body.madic-unified .madic-unified-sidebar nav a[aria-current="page"] {
   background: #1a6482;
   color: #fff !important;
   border: 1px solid #62cbd5;
@@ -263,11 +616,11 @@ body.madic-unified .madic-unified-sidebar nav a[aria-current="page"]{
     inset 3px 0 #81e7e5,
     0 4px 14px #001c3038;
 }
-body.madic-unified .madic-unified-sidebar nav a:focus-visible{
+body.madic-unified .madic-unified-sidebar nav a:focus-visible {
   outline: 3px solid #70e4e5;
   outline-offset: 2px;
 }
-body.madic-unified .madic-unified-foot{
+body.madic-unified .madic-unified-foot {
   margin-top: auto;
   border: 1px solid #35638b;
   border-radius: 12px;
@@ -276,39 +629,44 @@ body.madic-unified .madic-unified-foot{
   color: #dceefe;
   font-size: 11px;
 }
-@media (max-width: 850px) {body.madic-unified .madic-unified-layout{
+@media (max-width: 850px) {
+  body.madic-unified .madic-unified-layout {
     grid-template-columns: minmax(0, 1fr);
   }
-body.madic-unified .madic-unified-sidebar{
+  body.madic-unified .madic-unified-sidebar {
     position: relative;
     height: auto;
     padding: 13px;
     gap: 10px;
   }
-body.madic-unified .madic-unified-sidebar nav{
+  body.madic-unified .madic-unified-sidebar nav {
     flex-direction: row;
     overflow-x: auto;
     gap: 7px;
     padding-bottom: 5px;
   }
-body.madic-unified .madic-unified-sidebar nav a{
+  body.madic-unified .madic-unified-sidebar nav a {
     white-space: nowrap;
     min-height: 36px;
   }
-body.madic-unified .madic-unified-sidebar nav a:hover{
+  body.madic-unified .madic-unified-sidebar nav a:hover {
     transform: none;
   }
-body.madic-unified .madic-unified-caption,
-body.madic-unified .madic-unified-foot{
+  body.madic-unified .madic-unified-caption,
+  body.madic-unified .madic-unified-foot {
     display: none;
-  }}
-@media (prefers-reduced-motion: reduce) {body.madic-unified .madic-unified-sidebar nav a{
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.madic-unified .madic-unified-sidebar nav a {
     transition: none;
-  }}
-@media (min-width: 851px) {body.madic-unified .madic-unified-layout{
+  }
+}
+@media (min-width: 851px) {
+  body.madic-unified .madic-unified-layout {
     grid-template-columns: 244px minmax(0, 1fr) !important;
   }
-body.madic-unified .madic-unified-sidebar{
+  body.madic-unified .madic-unified-sidebar {
     width: 244px !important;
     min-width: 244px !important;
     position: sticky !important;
@@ -318,30 +676,31 @@ body.madic-unified .madic-unified-sidebar{
     gap: 19px !important;
     box-sizing: border-box !important;
   }
-body.madic-unified .madic-unified-sidebar nav{
+  body.madic-unified .madic-unified-sidebar nav {
     gap: 5px !important;
   }
-body.madic-unified .madic-unified-sidebar nav a{
+  body.madic-unified .madic-unified-sidebar nav a {
     min-height: 43px !important;
     padding: 10px 12px !important;
     font-size: 0.83rem !important;
     line-height: 1.25 !important;
   }
-body.madic-unified .madic-unified-brand{
+  body.madic-unified .madic-unified-brand {
     padding: 7px 7px 18px !important;
     gap: 10px !important;
   }
-body.madic-unified .madic-unified-monogram{
+  body.madic-unified .madic-unified-monogram {
     width: 53px !important;
     height: 53px !important;
     flex: 0 0 53px !important;
   }
-body.madic-unified .madic-unified-foot{
+  body.madic-unified .madic-unified-foot {
     margin-top: auto !important;
-  }}
+  }
+}
 body.madic-unified:not([data-page="quebec"])
   .madic-unified-layout
-  > header.madic-cric-standard-header{
+  > header.madic-cric-standard-header {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -355,38 +714,38 @@ body.madic-unified:not([data-page="quebec"])
   margin-bottom: 22px !important;
   color: #123553 !important;
 }
-body.madic-unified .madic-cric-standard-header .brand{
+body.madic-unified .madic-cric-standard-header .brand {
   font-size: 22px !important;
   font-weight: 800 !important;
   text-decoration: none !important;
   color: #102d4c !important;
   white-space: nowrap;
 }
-body.madic-unified .madic-cric-standard-header .brand span{
+body.madic-unified .madic-cric-standard-header .brand span {
   color: #50bfdf !important;
 }
-body.madic-unified .madic-cric-standard-header .brand small{
+body.madic-unified .madic-cric-standard-header .brand small {
   font-size: 0.75em !important;
   color: #21618d !important;
 }
-body.madic-unified .madic-cric-standard-header .toplinks{
+body.madic-unified .madic-cric-standard-header .toplinks {
   display: flex !important;
   align-items: center !important;
   justify-content: flex-end !important;
   gap: 12px !important;
   flex-wrap: wrap;
 }
-body.madic-unified .madic-cric-standard-header .toplinks > a{
+body.madic-unified .madic-cric-standard-header .toplinks > a {
   font-weight: 700 !important;
   text-decoration: none !important;
   color: #123553 !important;
 }
-body.madic-unified .madic-cric-standard-header .madic-lang-controls{
+body.madic-unified .madic-cric-standard-header .madic-lang-controls {
   display: flex !important;
   align-items: center !important;
   gap: 5px !important;
 }
-body.madic-unified .madic-cric-standard-header .madic-lang-controls button{
+body.madic-unified .madic-cric-standard-header .madic-lang-controls button {
   min-width: 44px !important;
   min-height: 39px !important;
   padding: 8px 11px !important;
@@ -401,17 +760,19 @@ body.madic-unified .madic-cric-standard-header .madic-lang-controls button{
 body.madic-unified
   .madic-cric-standard-header
   .madic-lang-controls
-  button[data-lang="fr"]{
+  button[data-lang="fr"] {
   background: #389ec0 !important;
   color: #fff !important;
 }
-@media (max-width: 850px) {body.madic-unified .madic-cric-standard-header{
+@media (max-width: 850px) {
+  body.madic-unified .madic-cric-standard-header {
     flex-wrap: wrap !important;
   }
-body.madic-unified .madic-cric-standard-header .brand{
+  body.madic-unified .madic-cric-standard-header .brand {
     font-size: 18px !important;
-  }}
-body.madic-unified .madic-unified-sidebar nav svg{
+  }
+}
+body.madic-unified .madic-unified-sidebar nav svg {
   width: 19px;
   height: 19px;
   flex-shrink: 0;
@@ -421,22 +782,24 @@ body.madic-unified .madic-unified-sidebar nav svg{
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-@media print {body.madic-unified .madic-unified-sidebar{
+@media print {
+  body.madic-unified .madic-unified-sidebar {
     display: none !important;
   }
-body.madic-unified .madic-unified-layout{
+  body.madic-unified .madic-unified-layout {
     display: block;
   }
-body.madic-unified .madic-unified-content{
+  body.madic-unified .madic-unified-content {
     padding: 0 !important;
-  }}
-.madic-lang-controls{
+  }
+}
+.madic-lang-controls {
   display: inline-flex;
   align-items: center;
   gap: 12px;
   margin-left: 18px;
 }
-.madic-lang-controls button{
+.madic-lang-controls button {
   min-width: 44px;
   padding: 8px 12px;
   border-radius: 8px;
@@ -448,37 +811,41 @@ body.madic-unified .madic-unified-content{
     sans-serif;
   cursor: pointer;
 }
-.madic-lang-controls button[aria-pressed="true"]{
+.madic-lang-controls button[aria-pressed="true"] {
   background: #59cbd7;
   color: #072332;
   border-color: #59cbd7;
 }
-.madic-lang-controls button:focus-visible{
+.madic-lang-controls button:focus-visible {
   outline: 2px solid #8df3f2;
   outline-offset: 3px;
 }
-@media (max-width: 650px) {.madic-lang-controls{
+@media (max-width: 650px) {
+  .madic-lang-controls {
     margin-left: 0;
     gap: 10px;
     flex-wrap: wrap;
-  }}
-body.madic-unified[data-page="quebec"] .madic-unified-content{
+  }
+}
+body.madic-unified[data-page="quebec"] .madic-unified-content {
   padding: 20px clamp(14px, 2.3vw, 34px) 45px;
 }
-body.madic-unified[data-page="quebec"] .madic-unified-layout > header{
+body.madic-unified[data-page="quebec"] .madic-unified-layout > header {
   background: #102a41;
   border: 1px solid #31526b;
   border-radius: 14px;
   box-shadow: 0 8px 24px #00000018;
 }
-@media (max-width: 850px) {body.madic-unified[data-page="quebec"] .madic-unified-content{
+@media (max-width: 850px) {
+  body.madic-unified[data-page="quebec"] .madic-unified-content {
     padding: 14px;
-  }}
-body.madic-unified[data-page="quebec"] .madic-unified-content{
+  }
+}
+body.madic-unified[data-page="quebec"] .madic-unified-content {
   padding: 0 22px 45px;
   background: #f2f6fc;
 }
-body.madic-unified[data-page="quebec"] .madic-unified-layout > header{
+body.madic-unified[data-page="quebec"] .madic-unified-layout > header {
   background: #fff;
   border: 0;
   border-bottom: 1px solid #dce6f1;
@@ -492,10 +859,7 @@ body.madic-unified[data-page="quebec"] .madic-unified-layout > header{
   justify-content: space-between;
   gap: 16px;
 }
-body.madic-unified[data-page="quebec"]
-  .madic-unified-layout
-  > header
-  .brand{
+body.madic-unified[data-page="quebec"] .madic-unified-layout > header .brand {
   color: #122a50 !important;
   font-weight: 800;
   letter-spacing: 0.015em;
@@ -506,21 +870,21 @@ body.madic-unified[data-page="quebec"]
   .madic-unified-layout
   > header
   .brand
-  small{
+  small {
   color: #155d87;
   font-size: 0.8em;
 }
-body.madic-unified[data-page="quebec"] .toplinks{
+body.madic-unified[data-page="quebec"] .toplinks {
   display: flex;
   align-items: center;
   gap: 14px;
 }
-body.madic-unified[data-page="quebec"] .toplinks > a{
+body.madic-unified[data-page="quebec"] .toplinks > a {
   color: #183759 !important;
   text-decoration: none;
   font-weight: 700;
 }
-body.madic-unified[data-page="quebec"] .madic-top-notification{
+body.madic-unified[data-page="quebec"] .madic-top-notification {
   display: grid;
   place-items: center;
   width: 34px;
@@ -530,12 +894,12 @@ body.madic-unified[data-page="quebec"] .madic-top-notification{
   font-size: 1.3rem;
   order: 2;
 }
-body.madic-unified[data-page="quebec"] .madic-lang-controls{
+body.madic-unified[data-page="quebec"] .madic-lang-controls {
   display: flex;
   gap: 5px;
   align-items: center;
 }
-body.madic-unified[data-page="quebec"] .madic-lang-controls button{
+body.madic-unified[data-page="quebec"] .madic-lang-controls button {
   border-radius: 9px;
   background: #e5f1fa !important;
   color: #15415e !important;
@@ -543,33 +907,33 @@ body.madic-unified[data-page="quebec"] .madic-lang-controls button{
 }
 body.madic-unified[data-page="quebec"]
   .madic-lang-controls
-  button[aria-pressed="true"]{
+  button[aria-pressed="true"] {
   background: #1b9fc0 !important;
   color: #fff !important;
 }
-@media (max-width: 720px) {body.madic-unified[data-page="quebec"]
-    .madic-unified-layout
-    > header{
+@media (max-width: 720px) {
+  body.madic-unified[data-page="quebec"] .madic-unified-layout > header {
     padding: 12px 14px;
     flex-wrap: wrap;
-  }}
-body.madic-unified[data-page="quebec"] .madic-top-notification{
+  }
+}
+body.madic-unified[data-page="quebec"] .madic-top-notification {
   font-size: 1rem;
 }
-@media (max-width: 600px) {body.madic-unified[data-page="quebec"] .madic-unified-content{
+@media (max-width: 600px) {
+  body.madic-unified[data-page="quebec"] .madic-unified-content {
     padding: 0 12px 30px;
   }
-body.madic-unified[data-page="quebec"]
-    .madic-unified-layout
-    > header{
+  body.madic-unified[data-page="quebec"] .madic-unified-layout > header {
     margin: 0 -12px 14px;
-  }}
-body.madic-unified[data-page="quebec"] .madic-top-notification{
+  }
+}
+body.madic-unified[data-page="quebec"] .madic-top-notification {
   position: relative;
   flex-shrink: 0;
 }
 body.madic-unified[data-page="quebec"]
-  .madic-top-notification-count:not([hidden]){
+  .madic-top-notification-count:not([hidden]) {
   position: absolute;
   right: -7px;
   top: -7px;
@@ -585,26 +949,26 @@ body.madic-unified[data-page="quebec"]
   font-weight: 800;
   line-height: 1;
 }
-@media (max-width: 480px) {body.madic-unified[data-page="quebec"] .toplinks{
+@media (max-width: 480px) {
+  body.madic-unified[data-page="quebec"] .toplinks {
     gap: 8px;
   }
-body.madic-unified[data-page="quebec"] .madic-lang-controls button{
+  body.madic-unified[data-page="quebec"] .madic-lang-controls button {
     min-width: 35px;
     padding: 7px;
-  }}
-body.madic-unified[data-page="quebec"]
-  .madic-top-notification
-  .madic-heroicon{
+  }
+}
+body.madic-unified[data-page="quebec"] .madic-top-notification .madic-heroicon {
   width: 21px;
   height: 21px;
 }
-body.madic-unified[data-page="quebec"] .madic-unified-layout{
+body.madic-unified[data-page="quebec"] .madic-unified-layout {
 }
-body.madic-unified[data-page="quebec"] .madic-unified-content{
+body.madic-unified[data-page="quebec"] .madic-unified-content {
   background: var(--cric-canvas);
   padding: 0 clamp(15px, 2.4vw, 38px) 48px;
 }
-body.madic-unified[data-page="quebec"] .madic-unified-layout > header{
+body.madic-unified[data-page="quebec"] .madic-unified-layout > header {
   position: relative;
   background: #fff;
   border-bottom: 1px solid var(--cric-stroke);
@@ -613,54 +977,58 @@ body.madic-unified[data-page="quebec"] .madic-unified-layout > header{
   margin: 0 calc(-1 * clamp(15px, 2.4vw, 38px)) 22px;
   box-shadow: 0 3px 16px #12304c0a;
 }
-@media (max-width: 850px) {body.madic-unified[data-page="quebec"] .madic-unified-layout{
+@media (max-width: 850px) {
+  body.madic-unified[data-page="quebec"] .madic-unified-layout {
   }
-body.madic-unified[data-page="quebec"] .madic-unified-content{
+  body.madic-unified[data-page="quebec"] .madic-unified-content {
     padding: 0 15px 32px;
   }
-body.madic-unified[data-page="quebec"]
-    .madic-unified-layout
-    > header{
+  body.madic-unified[data-page="quebec"] .madic-unified-layout > header {
     margin: 0 -15px 17px;
-  }}
-@media (max-width: 620px) {body.madic-unified[data-page="quebec"]
-    .madic-unified-layout
-    > header{
+  }
+}
+@media (max-width: 620px) {
+  body.madic-unified[data-page="quebec"] .madic-unified-layout > header {
     gap: 10px;
   }
-body.madic-unified[data-page="quebec"] .toplinks{
+  body.madic-unified[data-page="quebec"] .toplinks {
     flex-wrap: wrap;
     justify-content: flex-end;
-  }}
-.madic-unified-content{
+  }
+}
+.madic-unified-content {
   min-width: 0;
   width: 100%;
   box-sizing: border-box;
 }
-.madic-unified-layout > header{
+.madic-unified-layout > header {
   box-sizing: border-box;
   width: 100%;
 }
-.madic-unified-layout > header{
+.madic-unified-layout > header {
   padding-left: max(20px, calc((100% - 1120px) / 2 + 20px));
   padding-right: max(20px, calc((100% - 1120px) / 2 + 20px));
 }
-@media (max-width: 768px) {.madic-unified-layout > header{
+@media (max-width: 768px) {
+  .madic-unified-layout > header {
     padding-left: 20px;
     padding-right: 20px;
-  }}
-@media (max-width: 480px) {.madic-unified-layout > header{
+  }
+}
+@media (max-width: 480px) {
+  .madic-unified-layout > header {
     padding-left: 16px;
     padding-right: 16px;
-  }}
-body.madic-unified[data-page="quebec"] .madic-unified-content{
+  }
+}
+body.madic-unified[data-page="quebec"] .madic-unified-content {
   padding: 0;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   background: #eef3f9;
 }
-body.madic-unified[data-page="quebec"] .madic-unified-layout > header{
+body.madic-unified[data-page="quebec"] .madic-unified-layout > header {
   width: 100%;
   min-height: 78px;
   margin: 0;
@@ -672,17 +1040,17 @@ body.madic-unified[data-page="quebec"] .madic-unified-layout > header{
   box-shadow: none;
   backdrop-filter: none;
 }
-@media (min-width: 801px) and (max-width: 1080px) {body.madic-unified[data-page="quebec"]
-    .madic-unified-layout
-    > header{
+@media (min-width: 801px) and (max-width: 1080px) {
+  body.madic-unified[data-page="quebec"] .madic-unified-layout > header {
     padding: 12px 18px !important;
-  }}
-@media (max-width: 800px) {body.madic-unified[data-page="quebec"]
-    .madic-unified-layout
-    > header{
+  }
+}
+@media (max-width: 800px) {
+  body.madic-unified[data-page="quebec"] .madic-unified-layout > header {
     padding: 18px 22px !important;
-  }}
-body.madic-unified[data-page="quebec"] .toplinks #cricLogout{
+  }
+}
+body.madic-unified[data-page="quebec"] .toplinks #cricLogout {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -698,23 +1066,23 @@ body.madic-unified[data-page="quebec"] .toplinks #cricLogout{
   cursor: pointer;
   white-space: nowrap;
 }
-body.madic-unified[data-page="quebec"] .toplinks #cricLogout:hover{
+body.madic-unified[data-page="quebec"] .toplinks #cricLogout:hover {
   text-decoration: underline;
 }
-body.madic-unified[data-page="quebec"]
-  .toplinks
-  #cricLogout:focus-visible{
+body.madic-unified[data-page="quebec"] .toplinks #cricLogout:focus-visible {
   outline: 2px solid #178cb4;
   outline-offset: 3px;
 }
-@media (max-width: 600px) {body.madic-unified[data-page="quebec"] .toplinks #cricLogout{
+@media (max-width: 600px) {
+  body.madic-unified[data-page="quebec"] .toplinks #cricLogout {
     font-size: 0.83rem;
-  }}
+  }
+}
 html
   body.madic-unified[data-page="quebec"]
   > .madic-unified-layout
   > .madic-unified-sidebar
-  > nav{
+  > nav {
   align-items: stretch;
   font-family:
     Inter,
@@ -729,7 +1097,7 @@ html
   > .madic-unified-sidebar
   > nav
   > a
-  > .madic-cric-menu-label{
+  > .madic-cric-menu-label {
   display: block !important;
   flex: 0 1 auto !important;
   width: auto !important;
@@ -738,7 +1106,7 @@ html
 html
   body.madic-unified[data-page="quebec"]
   > .madic-unified-layout
-  > header.madic-cric-standard-header{
+  > header.madic-cric-standard-header {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -767,7 +1135,7 @@ html
   body.madic-unified[data-page="quebec"]
   > .madic-unified-layout
   > header.madic-cric-standard-header
-  > .brand{
+  > .brand {
   display: block !important;
   flex: 0 0 auto;
   margin: 0 !important;
@@ -785,7 +1153,7 @@ html
   > .madic-unified-layout
   > header.madic-cric-standard-header
   > .brand
-  > span{
+  > span {
   color: #48d5ec !important;
 }
 html
@@ -793,7 +1161,7 @@ html
   > .madic-unified-layout
   > header.madic-cric-standard-header
   > .brand
-  > small{
+  > small {
   color: #155d87 !important;
   font-size: 0.8em !important;
   letter-spacing: inherit !important;
@@ -802,7 +1170,7 @@ html
   body.madic-unified[data-page="quebec"]
   > .madic-unified-layout
   > header.madic-cric-standard-header
-  > nav.toplinks{
+  > nav.toplinks {
   display: flex !important;
   align-items: center !important;
   justify-content: flex-end !important;
@@ -823,7 +1191,7 @@ html
   > .madic-unified-layout
   > header.madic-cric-standard-header
   > nav.toplinks
-  > button.madic-header-signout[id]{
+  > button.madic-header-signout[id] {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: flex-start !important;
@@ -845,7 +1213,7 @@ html
   > .madic-unified-layout
   > header.madic-cric-standard-header
   > nav.toplinks
-  > :is(a:not(.madic-top-notification), button.madic-header-signout[id]):hover{
+  > :is(a:not(.madic-top-notification), button.madic-header-signout[id]):hover {
   text-decoration: underline !important;
 }
 html
@@ -853,7 +1221,7 @@ html
   > .madic-unified-layout
   > header.madic-cric-standard-header
   > nav.toplinks
-  > .madic-lang-controls{
+  > .madic-lang-controls {
   display: inline-flex !important;
   align-items: center !important;
   gap: 5px !important;
@@ -870,7 +1238,7 @@ html
   > header.madic-cric-standard-header
   > nav.toplinks
   > .madic-lang-controls
-  > button[data-lang]{
+  > button[data-lang] {
   box-sizing: border-box;
   height: 36px !important;
   min-height: 36px !important;
@@ -893,7 +1261,7 @@ html
   > header.madic-cric-standard-header
   > nav.toplinks
   > .madic-lang-controls
-  > button[data-lang][aria-pressed="true"]{
+  > button[data-lang][aria-pressed="true"] {
   background: #1683a1 !important;
   color: #fff !important;
 }
@@ -902,7 +1270,7 @@ html
   > .madic-unified-layout
   > header.madic-cric-standard-header
   > nav.toplinks
-  > .madic-top-notification{
+  > .madic-top-notification {
   position: relative !important;
   display: inline-grid !important;
   place-items: center;
@@ -926,7 +1294,7 @@ html
   > header.madic-cric-standard-header
   > nav.toplinks
   > .madic-top-notification
-  > span:first-child{
+  > span:first-child {
   display: grid;
   place-items: center;
 }
@@ -936,7 +1304,7 @@ html
   > header.madic-cric-standard-header
   > nav.toplinks
   > .madic-top-notification
-  svg{
+  svg {
   display: block;
   width: 20px !important;
   height: 20px !important;
@@ -946,7 +1314,7 @@ html
   > .madic-unified-layout
   > header.madic-cric-standard-header
   > nav.toplinks
-  .madic-top-notification-count:not([hidden]){
+  .madic-top-notification-count:not([hidden]) {
   position: absolute;
   right: -6px;
   top: -6px;
@@ -968,7 +1336,7 @@ html
   > .madic-unified-layout
   > header.madic-cric-standard-header
   > nav.toplinks
-  .madic-top-notification-count[hidden]{
+  .madic-top-notification-count[hidden] {
   display: none !important;
 }
 html
@@ -976,23 +1344,26 @@ html
   > .madic-unified-layout
   > header.madic-cric-standard-header
   > nav.toplinks
-  :is(a, button):focus-visible{
+  :is(a, button):focus-visible {
   outline: 2px solid #178cb4;
   outline-offset: 2px;
 }
-@media screen and (max-width: 1080px) {html
+@media screen and (max-width: 1080px) {
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
-    > header.madic-cric-standard-header{
+    > header.madic-cric-standard-header {
     padding-inline: 18px !important;
-  }}
-@media screen and (max-width: 850px) {html body.madic-unified[data-page="quebec"] > .madic-unified-layout{
+  }
+}
+@media screen and (max-width: 850px) {
+  html body.madic-unified[data-page="quebec"] > .madic-unified-layout {
     grid-template-columns: minmax(0, 1fr) !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
-    > .madic-unified-sidebar{
+    > .madic-unified-sidebar {
     position: relative !important;
     inset: auto !important;
     display: flex !important;
@@ -1006,50 +1377,50 @@ html
     gap: 10px !important;
     border-right: 0 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
     > .madic-unified-sidebar
-    > .madic-unified-brand{
+    > .madic-unified-brand {
     display: flex !important;
     align-items: center !important;
     gap: 10px !important;
     padding: 4px 6px 14px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
     > .madic-unified-sidebar
-    .madic-unified-monogram{
+    .madic-unified-monogram {
     display: grid !important;
     place-items: center;
     width: 53px !important;
     height: 53px !important;
     flex: 0 0 53px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
     > .madic-unified-sidebar
     .madic-unified-monogram
-    img{
+    img {
     display: block;
     width: 100% !important;
     height: 100% !important;
     object-fit: contain;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
     > .madic-unified-sidebar
-    > :is(.madic-unified-caption, .madic-unified-foot){
+    > :is(.madic-unified-caption, .madic-unified-foot) {
     display: none !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
     > .madic-unified-sidebar
-    > nav{
+    > nav {
     display: flex !important;
     flex-flow: row nowrap !important;
     align-items: center !important;
@@ -1065,12 +1436,12 @@ html
     overflow-y: hidden;
     scroll-behavior: auto;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
     > .madic-unified-sidebar
     > nav
-    > a{
+    > a {
     display: flex !important;
     align-items: center !important;
     justify-content: flex-start !important;
@@ -1093,85 +1464,89 @@ html
     text-decoration: none !important;
     transform: none !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
     > .madic-unified-sidebar
     > nav
-    > a[aria-current="page"]{
+    > a[aria-current="page"] {
     border-color: #62cbd5 !important;
     background: #1a6482 !important;
     color: #fff !important;
     box-shadow: inset 3px 0 #81e7e5;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
     > .madic-unified-sidebar
     > nav
     > a
-    > span:first-child{
+    > span:first-child {
     display: grid !important;
     place-items: center;
     width: 22px !important;
     flex: 0 0 22px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
     > .madic-unified-sidebar
     > nav
-    .madic-heroicon{
+    .madic-heroicon {
     display: block;
     width: 20px !important;
     height: 20px !important;
     object-fit: contain;
-  }}
-@media screen and (max-width: 650px) {html
+  }
+}
+@media screen and (max-width: 650px) {
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
-    > header.madic-cric-standard-header{
+    > header.madic-cric-standard-header {
     flex-direction: column !important;
     align-items: flex-start !important;
     justify-content: center !important;
     padding: 14px 16px !important;
     gap: 8px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
     > header.madic-cric-standard-header
-    > nav.toplinks{
+    > nav.toplinks {
     width: 100%;
     justify-content: flex-start !important;
-  }}
-@media screen and (min-width: 851px) {html body.madic-unified[data-page="quebec"] > .madic-unified-layout{
+  }
+}
+@media screen and (min-width: 851px) {
+  html body.madic-unified[data-page="quebec"] > .madic-unified-layout {
     grid-template-columns: 244px minmax(0, 1fr) !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
-    > .madic-unified-sidebar{
+    > .madic-unified-sidebar {
     box-sizing: border-box;
     width: 244px !important;
     min-width: 244px !important;
     padding: 22px 14px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
     > .madic-unified-sidebar
-    > nav{
+    > nav {
     display: flex !important;
     flex-flow: column nowrap !important;
     gap: 5px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
     > .madic-unified-sidebar
     > nav
-    > a{
+    > a {
     align-items: center !important;
     min-height: 43px !important;
     padding: 10px 12px !important;
@@ -1181,43 +1556,45 @@ html
       -apple-system,
       "Segoe UI",
       sans-serif !important;
-  }}
-@media screen {html body.madic-unified[data-page="quebec"] > .madic-unified-layout{
+  }
+}
+@media screen {
+  html body.madic-unified[data-page="quebec"] > .madic-unified-layout {
     display: grid !important;
     grid-template-rows: auto minmax(0, 1fr);
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
-    > .madic-unified-content{
+    > .madic-unified-content {
     min-height: 0;
-  }}
-@media screen and (min-width: 851px) {html
-    body.madic-unified[data-page="quebec"]
-    > .madic-unified-layout
-    > header{
+  }
+}
+@media screen and (min-width: 851px) {
+  html body.madic-unified[data-page="quebec"] > .madic-unified-layout > header {
     grid-area: 1 / 2;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
-    > .madic-unified-sidebar{
+    > .madic-unified-sidebar {
     grid-area: 1 / 1 / 3 / 2;
     align-self: start;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
-    > .madic-unified-content{
+    > .madic-unified-content {
     grid-area: 2 / 2;
-  }}
+  }
+}
 html
   body.madic-unified[data-page="quebec"]
   > .madic-unified-layout
   > .madic-unified-sidebar
   > nav
   > a
-  > span:first-child{
+  > span:first-child {
   width: 20px !important;
   flex: 0 0 20px !important;
 }
@@ -1226,20 +1603,21 @@ html
   > .madic-unified-layout
   > .madic-unified-sidebar
   > nav
-  .madic-nav-icon{
+  .madic-nav-icon {
   display: block;
   width: 20px;
   height: 20px;
   color: #77d6d0;
 }
-@media screen and (max-width: 850px) {html body.madic-unified[data-page="quebec"] > .madic-unified-layout{
+@media screen and (max-width: 850px) {
+  html body.madic-unified[data-page="quebec"] > .madic-unified-layout {
     grid-template-columns: minmax(0, 1fr) !important;
     grid-template-rows: auto auto minmax(0, 1fr);
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
-    > header.madic-cric-standard-header{
+    > header.madic-cric-standard-header {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: start !important;
@@ -1248,29 +1626,29 @@ html
     padding: 12px 16px !important;
     gap: 8px 10px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
     > header.madic-cric-standard-header
-    > .brand{
+    > .brand {
     min-width: 0;
     align-self: start;
     font-size: clamp(16px, 4.8vw, 24px) !important;
     letter-spacing: 0.045em !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
     > header.madic-cric-standard-header
     > .brand
-    > small{
+    > small {
     color: #a5b9d0 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
     > header.madic-cric-standard-header
-    > nav.toplinks{
+    > nav.toplinks {
     display: grid !important;
     grid-template-columns: auto auto;
     justify-content: end !important;
@@ -1280,38 +1658,38 @@ html
     font-size: clamp(12px, 2.65vw, 14px) !important;
     reading-flow: grid-rows;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
     > header.madic-cric-standard-header
     > nav.toplinks
-    > :is(a:not(.madic-top-notification), button.madic-header-signout[id]){
+    > :is(a:not(.madic-top-notification), button.madic-header-signout[id]) {
     min-height: 30px !important;
     font-weight: 400 !important;
     grid-row: 1;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
     > header.madic-cric-standard-header
     > nav.toplinks
-    > .madic-top-notification{
+    > .madic-top-notification {
     grid-area: 2 / 1;
     width: 40px !important;
     height: 40px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
     > header.madic-cric-standard-header
     > nav.toplinks
-    > .madic-lang-controls{
+    > .madic-lang-controls {
     grid-area: 2 / 2;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
-    > .madic-unified-sidebar{
+    > .madic-unified-sidebar {
     width: auto !important;
     max-width: none !important;
     margin: 12px 16px 0 !important;
@@ -1321,40 +1699,40 @@ html
     border-radius: 0 !important;
     background: var(--madic-surface) !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
     > .madic-unified-sidebar
-    > .madic-unified-brand{
+    > .madic-unified-brand {
     gap: 11px !important;
     padding: 17px 7px 12px !important;
     border-bottom-color: #2b4656;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
     > .madic-unified-sidebar
-    .madic-unified-monogram{
+    .madic-unified-monogram {
     width: 39px !important;
     height: 39px !important;
     flex-basis: 39px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
     > .madic-unified-sidebar
-    > nav{
+    > nav {
     margin-top: 10px !important;
     padding: 12px 0 0 !important;
     gap: 5px !important;
     scrollbar-width: thin;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
     > .madic-unified-sidebar
     > nav
-    > a{
+    > a {
     height: auto !important;
     min-height: 38px !important;
     padding: 9px 12px !important;
@@ -1365,25 +1743,28 @@ html
       system-ui,
       sans-serif !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
     > .madic-unified-sidebar
     > nav
-    > a[aria-current="page"]{
+    > a[aria-current="page"] {
     border-inline-start: 3px solid #62cbd5 !important;
-  }}
-@media screen and (max-width: 360px) {html
+  }
+}
+@media screen and (max-width: 360px) {
+  html
     body.madic-unified[data-page="quebec"]
     > .madic-unified-layout
-    > header.madic-cric-standard-header{
+    > header.madic-cric-standard-header {
     padding-inline: 12px !important;
-  }}
-html body.madic-unified[data-page="quebec"] .madic-unified-layout{
+  }
+}
+html body.madic-unified[data-page="quebec"] .madic-unified-layout {
   background: var(--madic-bg) !important;
   min-height: 100vh !important;
 }
-html body.madic-unified[data-page="quebec"] .madic-unified-sidebar{
+html body.madic-unified[data-page="quebec"] .madic-unified-sidebar {
   background: var(--madic-surface) !important;
   color: #fff !important;
   border-right: 0 !important;
@@ -1392,7 +1773,7 @@ html body.madic-unified[data-page="quebec"] .madic-unified-sidebar{
 html
   body.madic-unified[data-page="quebec"]
   .madic-unified-sidebar
-  .madic-unified-brand{
+  .madic-unified-brand {
   border-bottom: 0 !important;
   padding-top: 24px !important;
   padding-bottom: 23px !important;
@@ -1401,7 +1782,7 @@ html
   body.madic-unified[data-page="quebec"]
   .madic-unified-sidebar
   .madic-unified-brand
-  strong{
+  strong {
   color: #fff !important;
   font-size: 1.08rem !important;
   letter-spacing: 0.01em !important;
@@ -1410,23 +1791,19 @@ html
   body.madic-unified[data-page="quebec"]
   .madic-unified-sidebar
   .madic-unified-brand
-  small{
+  small {
   color: #c9d9ef !important;
 }
 html
   body.madic-unified[data-page="quebec"]
   .madic-unified-sidebar
-  .madic-unified-caption{
+  .madic-unified-caption {
   font-size: 0.67rem !important;
   letter-spacing: 0.13em !important;
   color: #8caed1 !important;
   padding-left: 18px !important;
 }
-html
-  body.madic-unified[data-page="quebec"]
-  .madic-unified-sidebar
-  nav
-  > a{
+html body.madic-unified[data-page="quebec"] .madic-unified-sidebar nav > a {
   border-radius: 11px !important;
   margin: 2px 12px !important;
   color: #eef7ff !important;
@@ -1438,45 +1815,41 @@ html
   body.madic-unified[data-page="quebec"]
   .madic-unified-sidebar
   nav
-  > a:hover{
+  > a:hover {
   background: #ffffff19 !important;
 }
 html
   body.madic-unified[data-page="quebec"]
   .madic-unified-sidebar
   nav
-  > a[aria-current="page"]{
+  > a[aria-current="page"] {
   background: var(--madic-surface) !important;
   color: #fff !important;
   border: 0 !important;
   box-shadow: 0 5px 15px #001e3455 !important;
 }
-html
-  body.madic-unified[data-page="quebec"]
-  .madic-cric-standard-header{
+html body.madic-unified[data-page="quebec"] .madic-cric-standard-header {
   background: #fff !important;
   border-bottom: 1px solid #e0e8f4 !important;
   box-shadow: 0 2px 12px #12284d08 !important;
 }
-html
-  body.madic-unified[data-page="quebec"]
-  .madic-cric-standard-header
-  .brand{
+html body.madic-unified[data-page="quebec"] .madic-cric-standard-header .brand {
   font-weight: 800 !important;
   letter-spacing: -0.035em !important;
 }
-html body.madic-unified[data-page="quebec"] .madic-unified-content{
+html body.madic-unified[data-page="quebec"] .madic-unified-content {
   background: transparent !important;
   min-width: 0 !important;
 }
-@media (min-width: 901px) {html body.madic-unified[data-page="quebec"] .madic-unified-layout{
+@media (min-width: 901px) {
+  html body.madic-unified[data-page="quebec"] .madic-unified-layout {
     grid-template-columns: 260px minmax(0, 1fr) !important;
     grid-template-rows: 72px minmax(0, 1fr) !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
-    > .madic-unified-sidebar{
+    > .madic-unified-sidebar {
     grid-column: 1 !important;
     grid-row: 1 / -1 !important;
     position: sticky !important;
@@ -1487,31 +1860,32 @@ html
     max-width: 260px !important;
     padding: 18px 14px 25px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
-    > header.madic-cric-standard-header{
+    > header.madic-cric-standard-header {
     grid-column: 2 !important;
     grid-row: 1 !important;
     position: sticky !important;
     top: 0 !important;
     z-index: 10 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
-    > .madic-unified-content{
+    > .madic-unified-content {
     grid-column: 2 !important;
     grid-row: 2 !important;
-  }}
-html body.madic-unified[data-page="quebec"] .madic-unified-sidebar{
+  }
+}
+html body.madic-unified[data-page="quebec"] .madic-unified-sidebar {
   background: var(--madic-surface) !important;
   gap: 0 !important;
 }
 html
   body.madic-unified[data-page="quebec"]
   .madic-unified-sidebar
-  > .madic-unified-brand{
+  > .madic-unified-brand {
   padding: 5px 2px 28px !important;
   gap: 12px !important;
   margin: 0 0 12px !important;
@@ -1520,7 +1894,7 @@ html
   body.madic-unified[data-page="quebec"]
   .madic-unified-sidebar
   .madic-unified-brand
-  strong{
+  strong {
   font-size: 16px !important;
   line-height: 1.2 !important;
 }
@@ -1528,16 +1902,16 @@ html
   body.madic-unified[data-page="quebec"]
   .madic-unified-sidebar
   .madic-unified-brand
-  small{
+  small {
   font-size: 12px !important;
 }
 html
   body.madic-unified[data-page="quebec"]
   .madic-unified-sidebar
-  .madic-unified-foot{
+  .madic-unified-foot {
   display: none !important;
 }
-html body.madic-unified[data-page="quebec"] .madic-cric-new-nav{
+html body.madic-unified[data-page="quebec"] .madic-cric-new-nav {
   display: flex !important;
   flex-direction: column !important;
   gap: 3px !important;
@@ -1545,7 +1919,7 @@ html body.madic-unified[data-page="quebec"] .madic-cric-new-nav{
   padding: 0 !important;
   overflow-y: auto !important;
 }
-html body.madic-unified[data-page="quebec"] .madic-cric-new-nav > a{
+html body.madic-unified[data-page="quebec"] .madic-cric-new-nav > a {
   display: flex !important;
   align-items: center !important;
   gap: 16px !important;
@@ -1565,21 +1939,18 @@ html body.madic-unified[data-page="quebec"] .madic-cric-new-nav > a{
 html
   body.madic-unified[data-page="quebec"]
   .madic-cric-new-nav
-  > a[aria-current="page"]{
+  > a[aria-current="page"] {
   background: var(--madic-surface) !important;
   color: #fff !important;
   box-shadow: 0 5px 16px #001a3560 !important;
 }
-html
-  body.madic-unified[data-page="quebec"]
-  .madic-cric-new-nav
-  > a:hover{
+html body.madic-unified[data-page="quebec"] .madic-cric-new-nav > a:hover {
   background: #ffffff18 !important;
 }
 html
   body.madic-unified[data-page="quebec"]
   .madic-cric-new-nav
-  .madic-nav-icon{
+  .madic-nav-icon {
   width: 23px !important;
   height: 23px !important;
   flex: 0 0 23px !important;
@@ -1589,7 +1960,7 @@ html
   body.madic-unified[data-page="quebec"]
   .madic-nav-tools
   > summary
-  > .madic-nav-icon:last-child{
+  > .madic-nav-icon:last-child {
   margin-left: auto;
   width: 16px !important;
   height: 16px !important;
@@ -1600,15 +1971,15 @@ html
   body.madic-unified[data-page="quebec"]
   .madic-nav-tools[open]
   > summary
-  > .madic-nav-icon:last-child{
+  > .madic-nav-icon:last-child {
   transform: rotate(90deg);
 }
-html body.madic-unified[data-page="quebec"] .madic-nav-submenu{
+html body.madic-unified[data-page="quebec"] .madic-nav-submenu {
   padding: 3px 0 8px 28px;
   display: grid;
   gap: 3px;
 }
-html body.madic-unified[data-page="quebec"] .madic-nav-submenu > a{
+html body.madic-unified[data-page="quebec"] .madic-nav-submenu > a {
   display: flex;
   align-items: center;
   gap: 9px;
@@ -1618,17 +1989,12 @@ html body.madic-unified[data-page="quebec"] .madic-nav-submenu > a{
   font-size: 12px;
   border-radius: 8px;
 }
-html
-  body.madic-unified[data-page="quebec"]
-  .madic-nav-submenu
-  .madic-nav-icon{
+html body.madic-unified[data-page="quebec"] .madic-nav-submenu .madic-nav-icon {
   width: 16px !important;
   height: 16px !important;
   flex-basis: 16px !important;
 }
-html
-  body.madic-unified[data-page="quebec"]
-  header.madic-cric-standard-header{
+html body.madic-unified[data-page="quebec"] header.madic-cric-standard-header {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -1643,25 +2009,21 @@ html
   box-sizing: border-box !important;
 }
 html body.madic-unified[data-page="quebec"] .madic-header-title,
-html body.madic-unified[data-page="quebec"] .madic-header-right{
+html body.madic-unified[data-page="quebec"] .madic-header-right {
   display: flex;
   align-items: center;
   gap: 20px;
   min-width: 0;
 }
-html body.madic-unified[data-page="quebec"] .madic-header-title .brand{
+html body.madic-unified[data-page="quebec"] .madic-header-title .brand {
   font-size: 22px !important;
   color: #111932 !important;
   white-space: nowrap;
 }
-html
-  body.madic-unified[data-page="quebec"]
-  .madic-header-title
-  .brand
-  span{
+html body.madic-unified[data-page="quebec"] .madic-header-title .brand span {
   color: #2464f6 !important;
 }
-html body.madic-unified[data-page="quebec"] .madic-header-section{
+html body.madic-unified[data-page="quebec"] .madic-header-section {
   padding-left: 20px;
   border-left: 1px solid #b8c8de;
   color: #121b35;
@@ -1669,12 +2031,12 @@ html body.madic-unified[data-page="quebec"] .madic-header-section{
   font-size: 13px;
   white-space: nowrap;
 }
-html body.madic-unified[data-page="quebec"] .madic-header-right{
+html body.madic-unified[data-page="quebec"] .madic-header-right {
   margin-left: auto;
   justify-content: flex-end;
   gap: 14px;
 }
-html body.madic-unified[data-page="quebec"] .madic-header-search{
+html body.madic-unified[data-page="quebec"] .madic-header-search {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -1687,7 +2049,7 @@ html body.madic-unified[data-page="quebec"] .madic-header-search{
   height: 41px;
   margin: 0;
 }
-html body.madic-unified[data-page="quebec"] .madic-header-search svg{
+html body.madic-unified[data-page="quebec"] .madic-header-search svg {
   width: 19px;
   height: 19px;
   flex: 0 0 19px;
@@ -1695,7 +2057,7 @@ html body.madic-unified[data-page="quebec"] .madic-header-search svg{
   stroke: #20395f;
   stroke-width: 2;
 }
-html body.madic-unified[data-page="quebec"] .madic-header-search input{
+html body.madic-unified[data-page="quebec"] .madic-header-search input {
   border: 0 !important;
   box-shadow: none !important;
   outline: none !important;
@@ -1707,10 +2069,7 @@ html body.madic-unified[data-page="quebec"] .madic-header-search input{
   padding: 0 !important;
   height: 36px !important;
 }
-html
-  body.madic-unified[data-page="quebec"]
-  .madic-header-search
-  button{
+html body.madic-unified[data-page="quebec"] .madic-header-search button {
   border: 0;
   background: transparent;
   color: #087b98;
@@ -1721,20 +2080,17 @@ html
 html
   body.madic-unified[data-page="quebec"]
   .madic-cric-standard-header
-  .toplinks{
+  .toplinks {
   display: flex !important;
   align-items: center !important;
   gap: 12px !important;
   flex-wrap: nowrap !important;
 }
-html body.madic-unified[data-page="quebec"] .madic-header-profile{
+html body.madic-unified[data-page="quebec"] .madic-header-profile {
   position: relative;
   min-width: 0;
 }
-html
-  body.madic-unified[data-page="quebec"]
-  .madic-header-profile
-  > summary{
+html body.madic-unified[data-page="quebec"] .madic-header-profile > summary {
   display: flex;
   align-items: center;
   gap: 9px;
@@ -1747,12 +2103,10 @@ html
 html
   body.madic-unified[data-page="quebec"]
   .madic-header-profile
-  > summary::-webkit-details-marker{
+  > summary::-webkit-details-marker {
   display: none;
 }
-html
-  body.madic-unified[data-page="quebec"]
-  .madic-header-profile-avatar{
+html body.madic-unified[data-page="quebec"] .madic-header-profile-avatar {
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -1763,28 +2117,22 @@ html
   font-size: 11px;
   font-weight: 800;
 }
-html body.madic-unified[data-page="quebec"] .madic-header-profile-copy{
+html body.madic-unified[data-page="quebec"] .madic-header-profile-copy {
   display: grid;
   gap: 2px;
   max-width: 165px;
 }
-html
-  body.madic-unified[data-page="quebec"]
-  .madic-header-profile-copy
-  strong{
+html body.madic-unified[data-page="quebec"] .madic-header-profile-copy strong {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 12px;
 }
-html
-  body.madic-unified[data-page="quebec"]
-  .madic-header-profile-copy
-  small{
+html body.madic-unified[data-page="quebec"] .madic-header-profile-copy small {
   color: #536b8c;
   font-size: 11px;
 }
-html body.madic-unified[data-page="quebec"] .madic-header-profile-menu{
+html body.madic-unified[data-page="quebec"] .madic-header-profile-menu {
   position: absolute;
   right: 0;
   top: calc(100% + 13px);
@@ -1798,14 +2146,11 @@ html body.madic-unified[data-page="quebec"] .madic-header-profile-menu{
   display: grid;
   gap: 3px;
 }
+html body.madic-unified[data-page="quebec"] .madic-header-profile-menu > a,
 html
   body.madic-unified[data-page="quebec"]
   .madic-header-profile-menu
-  > a,
-html
-  body.madic-unified[data-page="quebec"]
-  .madic-header-profile-menu
-  > button{
+  > button {
   display: block !important;
   background: transparent !important;
   color: #172c4a !important;
@@ -1820,53 +2165,53 @@ html
 html
   body.madic-unified[data-page="quebec"]
   .madic-header-profile-menu
-  > *:hover{
+  > *:hover {
   background: #eef5fb !important;
 }
-@media (max-width: 1250px) {html body.madic-unified[data-page="quebec"] .madic-header-search{
+@media (max-width: 1250px) {
+  html body.madic-unified[data-page="quebec"] .madic-header-search {
     width: 220px;
   }
-html body.madic-unified[data-page="quebec"] .madic-header-section{
+  html body.madic-unified[data-page="quebec"] .madic-header-section {
     display: none;
-  }}
-@media (max-width: 900px) {html body.madic-unified[data-page="quebec"] .madic-header-search{
+  }
+}
+@media (max-width: 900px) {
+  html body.madic-unified[data-page="quebec"] .madic-header-search {
     width: 100%;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
-    header.madic-cric-standard-header{
+    header.madic-cric-standard-header {
     flex-wrap: wrap !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-header-right{
+  html body.madic-unified[data-page="quebec"] .madic-header-right {
     flex-wrap: wrap;
     width: 100%;
   }
-html body.madic-unified[data-page="quebec"] .madic-cric-new-nav{
+  html body.madic-unified[data-page="quebec"] .madic-cric-new-nav {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }}
-html
-  body.madic-unified[data-page="quebec"]
-  .madic-header-title
-  .brand
-  span{
+  }
+}
+html body.madic-unified[data-page="quebec"] .madic-header-title .brand span {
   color: #36a9c9 !important;
 }
 html
   body.madic-unified[data-page="quebec"]
   .madic-unified-layout
-  > .madic-unified-sidebar{
+  > .madic-unified-sidebar {
   background: var(--madic-surface) !important;
 }
 html
   body.madic-unified[data-page="quebec"]
   .madic-unified-sidebar
   .madic-unified-brand
-  small{
+  small {
   font-size: 12px !important;
   color: #c8dce9 !important;
 }
-html body.madic-unified[data-page="quebec"] .madic-cric-new-nav > a{
+html body.madic-unified[data-page="quebec"] .madic-cric-new-nav > a {
   gap: 12px !important;
   min-height: 43px !important;
   padding: 10px 12px !important;
@@ -1878,7 +2223,7 @@ html body.madic-unified[data-page="quebec"] .madic-cric-new-nav > a{
 html
   body.madic-unified[data-page="quebec"]
   .madic-cric-new-nav
-  > a[aria-current="page"]{
+  > a[aria-current="page"] {
   background: #1a6482 !important;
   border-color: #62cbd5 !important;
   box-shadow: inset 3px 0 #81e7e5 !important;
@@ -1886,38 +2231,39 @@ html
 html
   body.madic-unified[data-page="quebec"]
   .madic-cric-new-nav
-  .madic-nav-icon{
+  .madic-nav-icon {
   width: 21px !important;
   height: 21px !important;
   flex-basis: 21px !important;
 }
-@media (min-width: 901px) and (max-width: 1300px) {html
+@media (min-width: 901px) and (max-width: 1300px) {
+  html
     body.madic-unified[data-page="quebec"]
-    header.madic-cric-standard-header{
+    header.madic-cric-standard-header {
     gap: 10px !important;
     padding-inline: 14px !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-header-right{
+  html body.madic-unified[data-page="quebec"] .madic-header-right {
     gap: 8px !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-header-search{
+  html body.madic-unified[data-page="quebec"] .madic-header-search {
     width: clamp(160px, 18vw, 260px) !important;
     min-width: 0 !important;
   }
-html
-    body.madic-unified[data-page="quebec"]
-    .madic-header-profile-copy{
+  html body.madic-unified[data-page="quebec"] .madic-header-profile-copy {
     max-width: 100px !important;
-  }}
-@media (max-width: 900px) {html body.madic-unified[data-page="quebec"] .madic-unified-layout{
+  }
+}
+@media (max-width: 900px) {
+  html body.madic-unified[data-page="quebec"] .madic-unified-layout {
     display: flex !important;
     flex-direction: column !important;
     min-width: 0 !important;
     width: 100% !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
-    header.madic-cric-standard-header{
+    header.madic-cric-standard-header {
     order: 0 !important;
     position: relative !important;
     top: auto !important;
@@ -1928,11 +2274,11 @@ html
     padding: 12px 15px !important;
     min-width: 0 !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-header-title{
+  html body.madic-unified[data-page="quebec"] .madic-header-title {
     width: 100% !important;
     min-width: 0 !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-header-right{
+  html body.madic-unified[data-page="quebec"] .madic-header-right {
     width: 100% !important;
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
@@ -1940,17 +2286,17 @@ html body.madic-unified[data-page="quebec"] .madic-header-right{
     margin: 0 !important;
     min-width: 0 !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-header-search{
+  html body.madic-unified[data-page="quebec"] .madic-header-search {
     grid-row: 1 !important;
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
     box-sizing: border-box !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-cric-standard-header
-    .toplinks{
+    .toplinks {
     grid-row: 2 !important;
     width: 100% !important;
     justify-content: flex-end !important;
@@ -1958,10 +2304,10 @@ html
     min-width: 0 !important;
     flex-wrap: wrap !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
-    > .madic-unified-sidebar{
+    > .madic-unified-sidebar {
     order: 1 !important;
     position: relative !important;
     top: auto !important;
@@ -1976,14 +2322,14 @@ html
     box-sizing: border-box !important;
     overflow: visible !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-sidebar
-    > .madic-unified-brand{
+    > .madic-unified-brand {
     padding: 0 0 10px !important;
     margin: 0 !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-cric-new-nav{
+  html body.madic-unified[data-page="quebec"] .madic-cric-new-nav {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 6px !important;
@@ -1991,7 +2337,7 @@ html body.madic-unified[data-page="quebec"] .madic-cric-new-nav{
     overflow: visible !important;
     max-height: none !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-cric-new-nav > a{
+  html body.madic-unified[data-page="quebec"] .madic-cric-new-nav > a {
     width: 100% !important;
     min-width: 0 !important;
     white-space: normal !important;
@@ -2000,47 +2346,45 @@ html body.madic-unified[data-page="quebec"] .madic-cric-new-nav > a{
     padding: 9px 10px !important;
     gap: 8px !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-nav-submenu{
+  html body.madic-unified[data-page="quebec"] .madic-nav-submenu {
     padding-left: 0 !important;
     min-width: 0 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
-    > .madic-unified-content{
+    > .madic-unified-content {
     order: 2 !important;
     grid-column: auto !important;
     grid-row: auto !important;
     min-width: 0 !important;
     width: 100% !important;
-  }}
-@media (max-width: 480px) {html
-    body.madic-unified[data-page="quebec"]
-    .madic-header-title
-    .brand{
+  }
+}
+@media (max-width: 480px) {
+  html body.madic-unified[data-page="quebec"] .madic-header-title .brand {
     font-size: 20px !important;
   }
-html
-    body.madic-unified[data-page="quebec"]
-    .madic-header-profile-copy{
+  html body.madic-unified[data-page="quebec"] .madic-header-profile-copy {
     max-width: 140px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-cric-standard-header
-    .toplinks{
+    .toplinks {
     justify-content: flex-start !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-cric-new-nav{
+  html body.madic-unified[data-page="quebec"] .madic-cric-new-nav {
     grid-template-columns: minmax(0, 1fr) !important;
-  }}
-html body.madic-unified[data-page="quebec"] .madic-unified-layout{
+  }
+}
+html body.madic-unified[data-page="quebec"] .madic-unified-layout {
   min-width: 0 !important;
 }
 html
   body.madic-unified[data-page="quebec"]
   .madic-unified-layout
-  > .madic-unified-sidebar{
+  > .madic-unified-sidebar {
   width: 244px !important;
   max-width: 244px !important;
   padding: 18px 13px !important;
@@ -2048,14 +2392,14 @@ html
 html
   body.madic-unified[data-page="quebec"]
   .madic-unified-sidebar
-  .madic-unified-brand{
+  .madic-unified-brand {
   padding: 8px 4px 18px !important;
   margin-bottom: 10px !important;
 }
-html body.madic-unified[data-page="quebec"] .madic-cric-new-nav{
+html body.madic-unified[data-page="quebec"] .madic-cric-new-nav {
   gap: 2px !important;
 }
-html body.madic-unified[data-page="quebec"] .madic-cric-new-nav > a{
+html body.madic-unified[data-page="quebec"] .madic-cric-new-nav > a {
   height: auto !important;
   min-height: 41px !important;
   padding: 8px 11px !important;
@@ -2067,15 +2411,12 @@ html body.madic-unified[data-page="quebec"] .madic-cric-new-nav > a{
 html
   body.madic-unified[data-page="quebec"]
   .madic-cric-new-nav
-  .madic-nav-icon{
+  .madic-nav-icon {
   width: 19px !important;
   height: 19px !important;
   flex-basis: 19px !important;
 }
-html
-  body.madic-unified[data-page="quebec"]
-  .madic-lang-controls
-  button{
+html body.madic-unified[data-page="quebec"] .madic-lang-controls button {
   background: #e8f3f9 !important;
   color: #14516d !important;
   border: 1px solid #b9d4e4 !important;
@@ -2083,30 +2424,31 @@ html
 html
   body.madic-unified[data-page="quebec"]
   .madic-lang-controls
-  button[aria-pressed="true"]{
+  button[aria-pressed="true"] {
   background: #258daf !important;
   color: #fff !important;
   border-color: #258daf !important;
 }
-@media (max-width: 900px) {html
+@media (max-width: 900px) {
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
-    > .madic-unified-sidebar{
+    > .madic-unified-sidebar {
     width: 100% !important;
     max-width: 100% !important;
     padding: 10px 14px !important;
     overflow: visible !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-sidebar
-    .madic-unified-brand{
+    .madic-unified-brand {
     display: inline-flex !important;
     align-items: center !important;
     margin: 0 !important;
     padding: 0 !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-cric-new-nav{
+  html body.madic-unified[data-page="quebec"] .madic-cric-new-nav {
     display: none !important;
     clear: both !important;
     width: 100% !important;
@@ -2116,89 +2458,84 @@ html body.madic-unified[data-page="quebec"] .madic-cric-new-nav{
     grid-template-columns: minmax(0, 1fr) !important;
     padding-top: 12px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-mobile-nav-open
-    .madic-cric-new-nav{
+    .madic-cric-new-nav {
     display: flex !important;
     flex-direction: column !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-cric-new-nav > a{
+  html body.madic-unified[data-page="quebec"] .madic-cric-new-nav > a {
     width: 100% !important;
     white-space: normal !important;
     min-height: 42px !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-header-right{
+  html body.madic-unified[data-page="quebec"] .madic-header-right {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) auto !important;
     align-items: center !important;
     gap: 10px !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-header-search{
+  html body.madic-unified[data-page="quebec"] .madic-header-search {
     grid-column: 1/-1 !important;
     grid-row: 1 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-cric-standard-header
-    .toplinks{
+    .toplinks {
     grid-column: 1 !important;
     grid-row: 2 !important;
     width: auto !important;
     justify-content: flex-start !important;
     flex-wrap: nowrap !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-header-profile{
+  html body.madic-unified[data-page="quebec"] .madic-header-profile {
     grid-column: 2 !important;
     grid-row: 2 !important;
     justify-self: end !important;
   }
-html
-    body.madic-unified[data-page="quebec"]
-    .madic-header-profile-copy{
+  html body.madic-unified[data-page="quebec"] .madic-header-profile-copy {
     max-width: 115px !important;
   }
-html
-    body.madic-unified[data-page="quebec"]
-    .madic-header-profile
-    > summary{
+  html body.madic-unified[data-page="quebec"] .madic-header-profile > summary {
     white-space: normal !important;
   }
-html
-    body.madic-unified[data-page="quebec"]
-    .madic-header-profile-menu{
+  html body.madic-unified[data-page="quebec"] .madic-header-profile-menu {
     right: 0 !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-unified-content{
+  html body.madic-unified[data-page="quebec"] .madic-unified-content {
     min-width: 0 !important;
     max-width: 100% !important;
     overflow-x: clip !important;
-  }}
-@media (max-width: 520px) {html body.madic-unified[data-page="quebec"] .madic-header-right{
+  }
+}
+@media (max-width: 520px) {
+  html body.madic-unified[data-page="quebec"] .madic-header-right {
     grid-template-columns: minmax(0, 1fr) !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-cric-standard-header
-    .toplinks{
+    .toplinks {
     grid-column: 1 !important;
     grid-row: 2 !important;
     justify-content: flex-start !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-header-profile{
+  html body.madic-unified[data-page="quebec"] .madic-header-profile {
     grid-column: 1 !important;
     grid-row: 3 !important;
     justify-self: start !important;
   }
-html
-    body.madic-unified[data-page="quebec"]
-    .madic-header-profile-copy{
+  html body.madic-unified[data-page="quebec"] .madic-header-profile-copy {
     max-width: none !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-header-search{
+  html body.madic-unified[data-page="quebec"] .madic-header-search {
     grid-column: 1 !important;
-  }}
-@media (min-width: 901px) {html body.madic-unified[data-page="quebec"] > .madic-unified-layout{
+  }
+}
+@media (min-width: 901px) {
+  html body.madic-unified[data-page="quebec"] > .madic-unified-layout {
     display: grid !important;
     grid-template-columns: 244px minmax(0, 1fr) !important;
     grid-template-rows: 72px minmax(0, 1fr) !important;
@@ -2207,10 +2544,10 @@ html body.madic-unified[data-page="quebec"] .madic-header-search{
     margin: 0 !important;
     gap: 0 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
-    > .madic-unified-sidebar{
+    > .madic-unified-sidebar {
     width: 244px !important;
     max-width: 244px !important;
     grid-column: 1 !important;
@@ -2218,35 +2555,36 @@ html
     margin: 0 !important;
     padding: 12px 13px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
-    > header.madic-cric-standard-header{
+    > header.madic-cric-standard-header {
     grid-column: 2 !important;
     grid-row: 1 !important;
     margin: 0 !important;
     width: 100% !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
-    > .madic-unified-content{
+    > .madic-unified-content {
     grid-column: 2 !important;
     grid-row: 2 !important;
     margin: 0 !important;
     min-width: 0 !important;
     width: 100% !important;
     max-width: 100% !important;
-  }}
+  }
+}
 html
   body.madic-unified[data-page="quebec"]
   .madic-unified-sidebar
-  > .madic-unified-brand{
+  > .madic-unified-brand {
   padding: 8px 3px 15px !important;
   margin: 0 0 10px !important;
   gap: 10px !important;
 }
-html body.madic-unified[data-page="quebec"] .madic-cric-new-nav{
+html body.madic-unified[data-page="quebec"] .madic-cric-new-nav {
   gap: 1px !important;
   padding: 0 !important;
   margin: 0 !important;
@@ -2256,7 +2594,7 @@ html
   body.madic-unified[data-page="quebec"]
   .madic-cric-new-nav
   .madic-nav-tools
-  > summary{
+  > summary {
   min-height: 38px !important;
   height: auto !important;
   padding: 8px 10px !important;
@@ -2269,7 +2607,7 @@ html
 html
   body.madic-unified[data-page="quebec"]
   .madic-cric-new-nav
-  .madic-nav-icon{
+  .madic-nav-icon {
   width: 18px !important;
   height: 18px !important;
   flex: 0 0 18px !important;
@@ -2281,7 +2619,7 @@ html[lang^="fr"]
 html[lang^="en"]
   body.madic-unified[data-page="quebec"]
   .madic-lang-controls
-  button[data-lang="fr"]{
+  button[data-lang="fr"] {
   background: #e8f3f9 !important;
   color: #14516d !important;
   border: 1px solid #b9d4e4 !important;
@@ -2295,114 +2633,117 @@ html[lang^="fr"]
 html[lang^="en"]
   body.madic-unified[data-page="quebec"]
   .madic-lang-controls
-  button[data-lang="en"]{
+  button[data-lang="en"] {
   background: #258daf !important;
   color: #fff !important;
   border: 1px solid #258daf !important;
   box-shadow: none !important;
   opacity: 1 !important;
 }
-html body.madic-unified[data-page="quebec"] .madic-unified-content{
+html body.madic-unified[data-page="quebec"] .madic-unified-content {
   box-sizing: border-box !important;
   min-width: 0 !important;
   max-width: 100% !important;
 }
-@media (max-width: 900px) {html body.madic-unified[data-page="quebec"] .madic-unified-layout{
+@media (max-width: 900px) {
+  html body.madic-unified[data-page="quebec"] .madic-unified-layout {
     display: flex !important;
     flex-direction: column !important;
     gap: 0 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
-    > .madic-unified-sidebar{
+    > .madic-unified-sidebar {
     width: 100% !important;
     max-width: 100% !important;
     margin: 0 !important;
     padding: 9px 14px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
-    > header.madic-cric-standard-header{
+    > header.madic-cric-standard-header {
     width: 100% !important;
     margin: 0 !important;
     box-sizing: border-box !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
-    > .madic-unified-content{
+    > .madic-unified-content {
     width: 100% !important;
     margin: 0 !important;
     box-sizing: border-box !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-cric-new-nav{
+  html body.madic-unified[data-page="quebec"] .madic-cric-new-nav {
     display: none !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-mobile-nav-open
-    .madic-cric-new-nav{
+    .madic-cric-new-nav {
     display: flex !important;
     flex-direction: column !important;
     max-height: 65vh !important;
     overflow-y: auto !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-header-right{
+  html body.madic-unified[data-page="quebec"] .madic-header-right {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) auto !important;
     gap: 8px !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-header-search{
+  html body.madic-unified[data-page="quebec"] .madic-header-search {
     grid-column: 1/-1 !important;
     grid-row: 1 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-cric-standard-header
-    .toplinks{
+    .toplinks {
     grid-column: 1 !important;
     grid-row: 2 !important;
     justify-content: flex-start !important;
     width: auto !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-header-profile{
+  html body.madic-unified[data-page="quebec"] .madic-header-profile {
     grid-column: 2 !important;
     grid-row: 2 !important;
     justify-self: end !important;
-  }}
-@media (max-width: 520px) {html body.madic-unified[data-page="quebec"] .madic-header-right{
+  }
+}
+@media (max-width: 520px) {
+  html body.madic-unified[data-page="quebec"] .madic-header-right {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-cric-standard-header
-    .toplinks{
+    .toplinks {
     grid-column: 1 !important;
     grid-row: 2 !important;
     white-space: nowrap !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-header-profile{
+  html body.madic-unified[data-page="quebec"] .madic-header-profile {
     grid-column: 2 !important;
     grid-row: 2 !important;
     justify-self: end !important;
     min-width: 0 !important;
   }
-html
-    body.madic-unified[data-page="quebec"]
-    .madic-header-profile-copy{
+  html body.madic-unified[data-page="quebec"] .madic-header-profile-copy {
     max-width: 110px !important;
-  }}
-@media (min-width: 851px) {html body.madic-unified[data-page="quebec"] .madic-unified-layout{
+  }
+}
+@media (min-width: 851px) {
+  html body.madic-unified[data-page="quebec"] .madic-unified-layout {
     display: grid !important;
     grid-template-columns: 244px minmax(0, 1fr) !important;
     grid-template-rows: 72px minmax(0, 1fr) !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
-    > .madic-unified-sidebar{
+    > .madic-unified-sidebar {
     grid-column: 1 !important;
     grid-row: 1 / -1 !important;
     position: sticky !important;
@@ -2416,43 +2757,41 @@ html
     overflow-x: hidden !important;
     overflow-y: auto !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
-    > header.madic-cric-standard-header{
+    > header.madic-cric-standard-header {
     grid-column: 2 !important;
     grid-row: 1 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
-    > .madic-unified-content{
+    > .madic-unified-content {
     grid-column: 2 !important;
     grid-row: 2 !important;
     min-width: 0 !important;
-  }}
-html body.madic-unified[data-page="quebec"] .madic-unified-sidebar{
+  }
+}
+html body.madic-unified[data-page="quebec"] .madic-unified-sidebar {
   background: var(--madic-surface) !important;
   border-right: 1px solid #244867 !important;
 }
-html body.madic-unified[data-page="quebec"] .madic-unified-brand{
+html body.madic-unified[data-page="quebec"] .madic-unified-brand {
   display: flex !important;
   align-items: center !important;
   gap: 10px !important;
   padding: 7px 7px 18px !important;
   margin: 0 !important;
 }
-html
-  body.madic-unified[data-page="quebec"]
-  .madic-unified-brand
-  strong{
+html body.madic-unified[data-page="quebec"] .madic-unified-brand strong {
   font-size: 14px !important;
   white-space: nowrap !important;
 }
-html body.madic-unified[data-page="quebec"] .madic-unified-brand small{
+html body.madic-unified[data-page="quebec"] .madic-unified-brand small {
   font-size: 11px !important;
 }
-html body.madic-unified[data-page="quebec"] .madic-cric-new-nav{
+html body.madic-unified[data-page="quebec"] .madic-cric-new-nav {
   display: flex !important;
   flex-direction: column !important;
   gap: 0 !important;
@@ -2466,7 +2805,7 @@ html
   body.madic-unified[data-page="quebec"]
   .madic-cric-new-nav
   > .madic-nav-tools
-  > summary{
+  > summary {
   display: flex !important;
   flex-direction: row !important;
   flex-wrap: nowrap !important;
@@ -2490,17 +2829,13 @@ html
   overflow: visible !important;
   text-overflow: clip !important;
 }
-html
-  body.madic-unified[data-page="quebec"]
-  .madic-cric-new-nav
-  > a
-  > span,
+html body.madic-unified[data-page="quebec"] .madic-cric-new-nav > a > span,
 html
   body.madic-unified[data-page="quebec"]
   .madic-cric-new-nav
   > .madic-nav-tools
   > summary
-  > span{
+  > span {
   display: block !important;
   flex: 1 1 auto !important;
   width: auto !important;
@@ -2515,7 +2850,7 @@ html
 html
   body.madic-unified[data-page="quebec"]
   .madic-cric-new-nav
-  .madic-nav-icon{
+  .madic-nav-icon {
   display: block !important;
   flex: 0 0 21px !important;
   width: 21px !important;
@@ -2526,7 +2861,7 @@ html
 html
   body.madic-unified[data-page="quebec"]
   .madic-cric-new-nav
-  > a[aria-current="page"]{
+  > a[aria-current="page"] {
   background: #1a6482 !important;
   border: 1px solid #62cbd5 !important;
   box-shadow: inset 3px 0 #81e7e5 !important;
@@ -2535,7 +2870,7 @@ html
 html
   body.madic-unified[data-page="quebec"]
   .madic-cric-new-nav
-  > .madic-nav-tools{
+  > .madic-nav-tools {
   width: 100% !important;
   min-width: 0 !important;
   margin: 0 !important;
@@ -2544,26 +2879,27 @@ html
 html
   body.madic-unified[data-page="quebec"]
   .madic-cric-new-nav
-  .madic-nav-divider{
+  .madic-nav-divider {
   width: 100% !important;
   height: 1px !important;
   min-height: 1px !important;
   margin: 8px 0 !important;
 }
-html body.madic-unified[data-page="quebec"] .madic-nav-submenu > a{
+html body.madic-unified[data-page="quebec"] .madic-nav-submenu > a {
   min-height: 37px !important;
   padding: 7px 9px !important;
   font-size: 12px !important;
   white-space: normal !important;
 }
-@media (max-width: 850px) {html body.madic-unified[data-page="quebec"] .madic-unified-layout{
+@media (max-width: 850px) {
+  html body.madic-unified[data-page="quebec"] .madic-unified-layout {
     display: flex !important;
     flex-direction: column !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
-    > .madic-unified-sidebar{
+    > .madic-unified-sidebar {
     position: relative !important;
     width: 100% !important;
     min-width: 0 !important;
@@ -2571,18 +2907,18 @@ html
     height: auto !important;
     padding: 12px 13px !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-cric-new-nav{
+  html body.madic-unified[data-page="quebec"] .madic-cric-new-nav {
     flex-direction: row !important;
     flex-wrap: nowrap !important;
     overflow-x: auto !important;
     overflow-y: hidden !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-cric-new-nav > a,
-html
+  html body.madic-unified[data-page="quebec"] .madic-cric-new-nav > a,
+  html
     body.madic-unified[data-page="quebec"]
     .madic-cric-new-nav
     > .madic-nav-tools
-    > summary{
+    > summary {
     flex: 0 0 auto !important;
     width: auto !important;
     max-width: none !important;
@@ -2590,17 +2926,18 @@ html
     min-height: 40px !important;
     padding: 8px 12px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-cric-new-nav
-    > .madic-nav-tools{
+    > .madic-nav-tools {
     flex: 0 0 auto !important;
     width: auto !important;
-  }}
+  }
+}
 html
   body.madic-unified[data-page="quebec"]
   .madic-unified-sidebar
-  .madic-cric-new-nav{
+  .madic-cric-new-nav {
   display: flex !important;
   flex-direction: column !important;
   flex-wrap: nowrap !important;
@@ -2626,7 +2963,7 @@ html
   .madic-unified-sidebar
   .madic-cric-new-nav
   > details
-  > summary{
+  > summary {
   display: flex !important;
   flex: 0 0 36px !important;
   flex-direction: row !important;
@@ -2647,26 +2984,19 @@ html
   font-size: 13px !important;
   text-align: left !important;
 }
-html
-  body.madic-unified[data-page="quebec"]
-  .madic-cric-new-nav
-  > details{
+html body.madic-unified[data-page="quebec"] .madic-cric-new-nav > details {
   flex: 0 0 auto !important;
   width: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
 }
-html
-  body.madic-unified[data-page="quebec"]
-  .madic-cric-new-nav
-  > a
-  > span,
+html body.madic-unified[data-page="quebec"] .madic-cric-new-nav > a > span,
 html
   body.madic-unified[data-page="quebec"]
   .madic-cric-new-nav
   > details
   > summary
-  > span{
+  > span {
   display: block !important;
   flex: 1 1 auto !important;
   width: auto !important;
@@ -2685,7 +3015,7 @@ html
   .madic-cric-new-nav
   > details
   > summary
-  > svg.madic-nav-icon:first-child{
+  > svg.madic-nav-icon:first-child {
   display: block !important;
   flex: 0 0 19px !important;
   width: 19px !important;
@@ -2699,7 +3029,7 @@ html
   .madic-cric-new-nav
   > details
   > summary
-  > svg.madic-nav-icon:last-child{
+  > svg.madic-nav-icon:last-child {
   flex: 0 0 14px !important;
   width: 14px !important;
   height: 14px !important;
@@ -2708,7 +3038,7 @@ html
 html
   body.madic-unified[data-page="quebec"]
   .madic-cric-new-nav
-  > .madic-nav-divider{
+  > .madic-nav-divider {
   flex: 0 0 1px !important;
   height: 1px !important;
   min-height: 1px !important;
@@ -2717,54 +3047,57 @@ html
 html
   body.madic-unified[data-page="quebec"]
   .madic-cric-new-nav
-  > a[aria-current="page"]{
+  > a[aria-current="page"] {
   background: #1a6482 !important;
   color: #fff !important;
   border: 1px solid #62cbd5 !important;
   border-left: 1px solid #62cbd5 !important;
   box-shadow: none !important;
 }
-@media (max-width: 900px) {html
+@media (max-width: 900px) {
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-sidebar
-    .madic-cric-new-nav{
+    .madic-cric-new-nav {
     display: none !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-sidebar.madic-mobile-nav-open
     .madic-cric-new-nav,
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-mobile-nav-open
-    .madic-cric-new-nav{
+    .madic-cric-new-nav {
     display: flex !important;
     flex-direction: column !important;
     flex-wrap: nowrap !important;
     overflow-x: hidden !important;
     overflow-y: auto !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-cric-new-nav > a,
-html
+  html body.madic-unified[data-page="quebec"] .madic-cric-new-nav > a,
+  html
     body.madic-unified[data-page="quebec"]
     .madic-cric-new-nav
     > details
-    > summary{
+    > summary {
     flex: 0 0 36px !important;
     width: 100% !important;
     min-width: 0 !important;
-  }}
+  }
+}
 html body.madic-unified[data-page="quebec"] .madic-phone-trigger,
 html body.madic-unified[data-page="quebec"] .madic-phone-close,
-html body.madic-unified[data-page="quebec"] .madic-phone-shade{
+html body.madic-unified[data-page="quebec"] .madic-phone-shade {
   display: none !important;
 }
-@media (max-width: 900px) {html body.madic-unified[data-page="quebec"] .madic-unified-layout{
+@media (max-width: 900px) {
+  html body.madic-unified[data-page="quebec"] .madic-unified-layout {
     display: block !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
-    header.madic-cric-standard-header{
+    header.madic-cric-standard-header {
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
@@ -2775,19 +3108,19 @@ html
     padding: 12px 16px !important;
     gap: 10px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     header.madic-cric-standard-header
-    .madic-header-title{
+    .madic-header-title {
     display: flex !important;
     width: 100% !important;
     gap: 12px !important;
     align-items: center !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     header.madic-cric-standard-header
-    .madic-header-right{
+    .madic-header-right {
     display: flex !important;
     flex-wrap: wrap !important;
     width: 100% !important;
@@ -2795,24 +3128,24 @@ html
     gap: 8px !important;
     justify-content: space-between !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     header.madic-cric-standard-header
-    .madic-header-search{
+    .madic-header-search {
     flex: 0 0 100% !important;
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     header.madic-cric-standard-header
     .madic-header-search
-    input{
+    input {
     min-width: 0 !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-phone-trigger,
-html body.madic-unified[data-page="quebec"] .madic-phone-close{
+  html body.madic-unified[data-page="quebec"] .madic-phone-trigger,
+  html body.madic-unified[data-page="quebec"] .madic-phone-close {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -2825,15 +3158,15 @@ html body.madic-unified[data-page="quebec"] .madic-phone-close{
     border: 0 !important;
     cursor: pointer !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-phone-close{
+  html body.madic-unified[data-page="quebec"] .madic-phone-close {
     align-self: flex-end !important;
     color: white !important;
     font-size: 32px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
-    > .madic-unified-sidebar#madicPhoneDrawer{
+    > .madic-unified-sidebar#madicPhoneDrawer {
     display: flex !important;
     position: fixed !important;
     inset: 0 auto 0 0 !important;
@@ -2857,17 +3190,17 @@ html
       transform 0.2s ease,
       visibility 0.2s;
   }
-html
+  html
     body.madic-unified[data-page="quebec"].madic-phone-open
     .madic-unified-layout
-    > .madic-unified-sidebar#madicPhoneDrawer{
+    > .madic-unified-sidebar#madicPhoneDrawer {
     transform: translateX(0);
     visibility: visible;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-sidebar#madicPhoneDrawer
-    .madic-cric-new-nav{
+    .madic-cric-new-nav {
     display: flex !important;
     flex-direction: column !important;
     flex-wrap: nowrap !important;
@@ -2878,17 +3211,17 @@ html
     gap: 4px !important;
     flex: 0 0 auto !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-sidebar#madicPhoneDrawer
     .madic-cric-new-nav
     > a,
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-sidebar#madicPhoneDrawer
     .madic-cric-new-nav
     > details
-    > summary{
+    > summary {
     width: 100% !important;
     min-width: 0 !important;
     min-height: 46px !important;
@@ -2897,46 +3230,50 @@ html
     flex: 0 0 auto !important;
     padding: 10px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-sidebar#madicPhoneDrawer
     .madic-nav-tools:not([open])
-    > .madic-nav-submenu{
+    > .madic-nav-submenu {
     display: none !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-sidebar#madicPhoneDrawer
     .madic-nav-tools[open]
-    > .madic-nav-submenu{
+    > .madic-nav-submenu {
     display: flex !important;
     flex-direction: column !important;
     position: static !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"].madic-phone-open
-    .madic-phone-shade:not([hidden]){
+    .madic-phone-shade:not([hidden]) {
     display: block !important;
     position: fixed !important;
     inset: 0 !important;
     background: #0009 !important;
     z-index: 10001 !important;
   }
-html body.madic-unified[data-page="quebec"].madic-phone-open{
+  html body.madic-unified[data-page="quebec"].madic-phone-open {
     overflow: hidden !important;
   }
-html body.madic-unified[data-page="quebec"] .madic-unified-content{
+  html body.madic-unified[data-page="quebec"] .madic-unified-content {
     min-width: 0 !important;
     width: 100% !important;
-  }}
-@media (prefers-reduced-motion: reduce) {html body.madic-unified[data-page="quebec"] #madicPhoneDrawer{
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body.madic-unified[data-page="quebec"] #madicPhoneDrawer {
     transition: none !important;
-  }}
-@media screen and (max-width: 900px) {html
+  }
+}
+@media screen and (max-width: 900px) {
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > header.madic-cric-standard-header
-    > .madic-header-title{
+    > .madic-header-title {
     display: flex !important;
     visibility: visible !important;
     opacity: 1 !important;
@@ -2949,12 +3286,12 @@ html body.madic-unified[data-page="quebec"] .madic-unified-content{
     clip-path: none !important;
     flex: 0 0 auto !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > header.madic-cric-standard-header
     > .madic-header-title
-    > .madic-phone-trigger{
+    > .madic-phone-trigger {
     display: inline-flex !important;
     visibility: visible !important;
     opacity: 1 !important;
@@ -2963,104 +3300,105 @@ html
     border-radius: 8px !important;
     flex: 0 0 44px !important;
   }
-html
-    body.madic-unified[data-page="quebec"]
-    .madic-header-title
-    > .brand{
+  html body.madic-unified[data-page="quebec"] .madic-header-title > .brand {
     display: inline-flex !important;
     visibility: visible !important;
     align-items: center;
     gap: 5px;
     color: #173451 !important;
   }
-html body.madic-unified[data-page="quebec"] #madicPhoneDrawer{
+  html body.madic-unified[data-page="quebec"] #madicPhoneDrawer {
     background: #edf4fb !important;
     color: #173451 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     #madicPhoneDrawer
-    .madic-phone-close{
+    .madic-phone-close {
     color: #173451 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     #madicPhoneDrawer
     nav
-    :is(a, summary){
+    :is(a, summary) {
     color: #173451 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     #madicPhoneDrawer
     nav
-    a[aria-current="page"]{
+    a[aria-current="page"] {
     background: #d5e7f8 !important;
     color: #173451 !important;
-  }}
-@media (max-width: 900px) {html
+  }
+}
+@media (max-width: 900px) {
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
-    > .madic-unified-sidebar#madicPhoneDrawer{
+    > .madic-unified-sidebar#madicPhoneDrawer {
     background: #102b49 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > .madic-unified-sidebar#madicPhoneDrawer
     .madic-phone-close,
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > .madic-unified-sidebar#madicPhoneDrawer
     nav
-    :is(a, summary, span, svg){
+    :is(a, summary, span, svg) {
     color: #fff !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > .madic-unified-sidebar#madicPhoneDrawer
     nav
     a[aria-current="page"],
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > .madic-unified-sidebar#madicPhoneDrawer
     nav
     a[aria-current="page"]
-    :is(span, svg){
+    :is(span, svg) {
     color: #173451 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > .madic-unified-sidebar#madicPhoneDrawer
     nav
     > details,
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > .madic-unified-sidebar#madicPhoneDrawer
     nav
     > details
     > summary,
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > .madic-unified-sidebar#madicPhoneDrawer
     nav
     .madic-nav-submenu
-    > a{
+    > a {
     width: 100% !important;
     max-width: none !important;
     margin: 0 !important;
     justify-content: flex-start !important;
-  }}
-@media (max-width: 900px) {html
+  }
+}
+@media (max-width: 900px) {
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
-    > header.madic-cric-standard-header{
+    > header.madic-cric-standard-header {
     display: grid !important;
     grid-template-columns: auto minmax(0, 1fr) auto !important;
     grid-template-rows: auto auto !important;
@@ -3075,11 +3413,11 @@ html
     overflow: visible !important;
     z-index: 30 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > header.madic-cric-standard-header
-    > .madic-header-title{
+    > .madic-header-title {
     grid-area: 1/1/2/2 !important;
     width: auto !important;
     min-width: 0 !important;
@@ -3087,18 +3425,18 @@ html
     margin: 0 !important;
     gap: 5px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > header.madic-cric-standard-header
-    > .madic-header-right{
+    > .madic-header-right {
     display: contents !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > header.madic-cric-standard-header
-    .madic-header-search{
+    .madic-header-search {
     grid-area: 2/1/3/4 !important;
     width: 100% !important;
     min-width: 0 !important;
@@ -3107,11 +3445,11 @@ html
     inset: auto !important;
     height: 42px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > header.madic-cric-standard-header
-    .toplinks{
+    .toplinks {
     grid-area: 1/2/2/3 !important;
     display: flex !important;
     justify-content: flex-end !important;
@@ -3122,11 +3460,11 @@ html
     margin: 0 !important;
     position: static !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > header.madic-cric-standard-header
-    .madic-header-profile{
+    .madic-header-profile {
     grid-area: 1/3/2/4 !important;
     display: block !important;
     position: relative !important;
@@ -3135,197 +3473,202 @@ html
     max-width: 180px !important;
     margin: 0 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > header.madic-cric-standard-header
     .madic-header-profile
-    > summary{
+    > summary {
     display: flex !important;
     align-items: center !important;
     gap: 4px !important;
     padding: 0 !important;
     min-width: 0 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > header.madic-cric-standard-header
-    .madic-header-profile-copy{
+    .madic-header-profile-copy {
     display: grid !important;
     min-width: 0 !important;
     max-width: 130px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > header.madic-cric-standard-header
-    .madic-header-profile-avatar{
+    .madic-header-profile-avatar {
     flex: 0 0 32px !important;
     width: 32px !important;
     height: 32px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > header.madic-cric-standard-header
-    .madic-header-profile-menu{
+    .madic-header-profile-menu {
     right: 0 !important;
     left: auto !important;
     top: 100% !important;
     z-index: 50 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > header.madic-cric-standard-header
     .madic-header-title
-    > .brand{
+    > .brand {
     font-size: clamp(12px, 2.7vw, 18px) !important;
     white-space: nowrap !important;
     gap: 3px !important;
     margin: 0 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > header.madic-cric-standard-header
     .madic-header-title
-    > .madic-phone-trigger{
+    > .madic-phone-trigger {
     width: 36px !important;
     min-width: 36px !important;
     height: 38px !important;
     flex: 0 0 36px !important;
     margin: 0 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > header.madic-cric-standard-header
-    .madic-lang-controls{
+    .madic-lang-controls {
     display: flex !important;
     gap: 3px !important;
     margin: 0 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > header.madic-cric-standard-header
     .madic-lang-controls
-    button{
+    button {
     width: 32px !important;
     min-width: 32px !important;
     height: 38px !important;
     padding: 0 !important;
     margin: 0 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > header.madic-cric-standard-header
-    .madic-top-notification{
+    .madic-top-notification {
     width: 28px !important;
     min-width: 28px !important;
     padding: 0 !important;
     margin: 0 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
-    > .madic-unified-content{
+    > .madic-unified-content {
     margin-top: 0 !important;
     padding-top: 12px !important;
     position: relative !important;
     inset: auto !important;
-  }}
-@media (max-width: 480px) {html
+  }
+}
+@media (max-width: 480px) {
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
-    > header.madic-cric-standard-header{
+    > header.madic-cric-standard-header {
     grid-template-columns: auto minmax(0, 1fr) auto !important;
     gap: 6px 3px !important;
     padding: 6px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > header.madic-cric-standard-header
-    .madic-header-profile-copy{
+    .madic-header-profile-copy {
     max-width: 70px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > header.madic-cric-standard-header
     .madic-header-profile-copy
     strong,
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > header.madic-cric-standard-header
     .madic-header-profile-copy
-    small{
+    small {
     font-size: 10px !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
     white-space: nowrap !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > header.madic-cric-standard-header
     .madic-header-title
-    > .brand{
+    > .brand {
     font-size: 12px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > header.madic-cric-standard-header
     .madic-header-title
-    > .madic-phone-trigger{
+    > .madic-phone-trigger {
     width: 30px !important;
     min-width: 30px !important;
     flex-basis: 30px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > header.madic-cric-standard-header
     .madic-lang-controls
-    button{
+    button {
     width: 26px !important;
     min-width: 26px !important;
     font-size: 11px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > header.madic-cric-standard-header
-    .madic-header-profile-avatar{
+    .madic-header-profile-avatar {
     width: 26px !important;
     height: 26px !important;
     flex-basis: 26px !important;
-  }}
-@media (max-width: 360px) {html
+  }
+}
+@media (max-width: 360px) {
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > header.madic-cric-standard-header
-    .madic-header-profile-copy{
+    .madic-header-profile-copy {
     max-width: 46px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]
     .madic-unified-layout
     > header.madic-cric-standard-header
     .madic-header-title
-    > .brand{
+    > .brand {
     font-size: 11px !important;
-  }}
+  }
+}
 html
   body.madic-unified[data-page="quebec"]
   #madicPhoneDrawer
-  .madic-display-tools{
+  .madic-display-tools {
   margin-top: auto !important;
   display: flex !important;
   flex-wrap: wrap;
@@ -3339,7 +3682,7 @@ html
   body.madic-unified[data-page="quebec"]
   #madicPhoneDrawer
   .madic-display-tools
-  button{
+  button {
   display: flex !important;
   align-items: center;
   justify-content: center;
@@ -3362,25 +3705,25 @@ html
   body.madic-unified[data-page="quebec"]
   #madicPhoneDrawer
   .madic-display-tools
-  button[aria-pressed="true"]{
+  button[aria-pressed="true"] {
 }
 html
   body.madic-unified[data-page="quebec"]
   #madicPhoneDrawer
   .madic-display-tools
-  svg{
+  svg {
   flex: none;
 }
 html
   body.madic-unified[data-page="quebec"]
   #madicPhoneDrawer
-  .madic-theme-control{
+  .madic-theme-control {
   margin-left: auto;
 }
 html
   body.madic-unified[data-page="quebec"]
   #madicPhoneDrawer
-  #madicThemeOptions{
+  #madicThemeOptions {
   position: absolute;
   bottom: 52px;
   right: 0;
@@ -3395,7 +3738,7 @@ html
   body.madic-unified[data-page="quebec"]
   #madicPhoneDrawer
   #madicThemeOptions
-  button{
+  button {
   width: 100%;
   justify-content: flex-start;
   margin: 3px 0;
@@ -3403,18 +3746,19 @@ html
 html
   body.madic-unified[data-page="quebec"]
   #madicPhoneDrawer
-  #madicThemeOptions[hidden]{
+  #madicThemeOptions[hidden] {
   display: none !important;
 }
-@media (min-width: 901px) {html
+@media (min-width: 901px) {
+  html
     body.madic-unified[data-page="quebec"].madic-sidebar-compact
-    .madic-unified-layout{
+    .madic-unified-layout {
     grid-template-columns: 64px minmax(0, 1fr) !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"].madic-sidebar-compact
     .madic-unified-layout
-    > #madicPhoneDrawer{
+    > #madicPhoneDrawer {
     width: 64px !important;
     min-width: 64px !important;
     max-width: 64px !important;
@@ -3422,85 +3766,88 @@ html
     overflow: visible !important;
     gap: 12px !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"].madic-sidebar-compact
     #madicPhoneDrawer
-    .madic-unified-brand{
+    .madic-unified-brand {
     justify-content: center !important;
     padding: 0 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"].madic-sidebar-compact
     #madicPhoneDrawer
     .madic-unified-brand
     > span:not(.madic-unified-monogram),
-html
+  html
     body.madic-unified[data-page="quebec"].madic-sidebar-compact
     #madicPhoneDrawer
     .madic-unified-caption,
-html
+  html
     body.madic-unified[data-page="quebec"].madic-sidebar-compact
     #madicPhoneDrawer
     .madic-unified-foot,
-html
+  html
     body.madic-unified[data-page="quebec"].madic-sidebar-compact
     #madicPhoneDrawer
     nav
     a
     > span,
-html
+  html
     body.madic-unified[data-page="quebec"].madic-sidebar-compact
     #madicPhoneDrawer
     .madic-collapse
-    span{
+    span {
     display: none !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"].madic-sidebar-compact
     #madicPhoneDrawer
     nav
-    a{
+    a {
     justify-content: center !important;
     padding: 10px 0 !important;
     min-height: 44px !important;
     gap: 0 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"].madic-sidebar-compact
     #madicPhoneDrawer
-    .madic-display-tools{
+    .madic-display-tools {
     flex-direction: column;
     align-items: center;
   }
-html
+  html
     body.madic-unified[data-page="quebec"].madic-sidebar-compact
     #madicPhoneDrawer
-    .madic-theme-control{
+    .madic-theme-control {
     margin: 0;
   }
-html
+  html
     body.madic-unified[data-page="quebec"].madic-sidebar-compact
     #madicPhoneDrawer
-    #madicThemeOptions{
+    #madicThemeOptions {
     left: 48px;
     right: auto;
     bottom: 0;
   }
-html
+  html
     body.madic-unified[data-page="quebec"].madic-sidebar-compact
     #madicPhoneDrawer
     .madic-collapse
-    svg{
+    svg {
     transform: scaleX(-1);
-  }}
-@media (max-width: 900px) {html
+  }
+}
+@media (max-width: 900px) {
+  html
     body.madic-unified[data-page="quebec"]
     #madicPhoneDrawer
     .madic-display-tools
-    .madic-collapse{
+    .madic-collapse {
     display: none !important;
-  }}
-:root{
+  }
+}
+:root {
   color-scheme: light;
   --madic-bg: #f1f5f9;
   --madic-surface: #ffffff;
@@ -3510,7 +3857,7 @@ html
   --madic-border: #dce4ee;
   --madic-accent: #287c98;
 }
-:root[data-madic-appearance="dark"]{
+:root[data-madic-appearance="dark"] {
   color-scheme: dark;
   --madic-bg: #111827;
   --madic-surface: #1f2937;
@@ -3528,7 +3875,7 @@ html
   body.madic-unified[data-page="quebec"]:not(#madic-unused-a):not(
     #madic-unused-b
   ):not(#madic-unused-c)
-  .madic-unified-content{
+  .madic-unified-content {
   background: var(--madic-bg) !important;
   color: var(--madic-text) !important;
 }
@@ -3546,7 +3893,7 @@ html
   body.madic-unified[data-page="quebec"]:not(#madic-unused-a):not(
     #madic-unused-b
   ):not(#madic-unused-c)
-  .madic-header-search{
+  .madic-header-search {
   background: var(--madic-surface) !important;
   color: var(--madic-text) !important;
   border-color: var(--madic-border) !important;
@@ -3564,7 +3911,7 @@ html
   ):not(#madic-unused-c)
   .madic-cric-standard-header
   .madic-header-profile-copy
-  strong{
+  strong {
   color: var(--madic-text) !important;
 }
 html
@@ -3573,7 +3920,7 @@ html
   ):not(#madic-unused-c)
   .madic-cric-standard-header
   .madic-header-profile-copy
-  small{
+  small {
   color: var(--madic-text-muted) !important;
 }
 html
@@ -3586,7 +3933,7 @@ html
     #madic-unused-b
   ):not(#madic-unused-c)
   #madicPhoneDrawer
-  #madicThemeOptions{
+  #madicThemeOptions {
   background: var(--madic-sidebar) !important;
   color: #ffffff !important;
   border-color: var(--madic-border) !important;
@@ -3603,7 +3950,7 @@ html
     .madic-unified-brand small,
     .madic-unified-caption,
     .madic-unified-foot
-  ){
+  ) {
   color: #ffffff !important;
 }
 html
@@ -3619,7 +3966,7 @@ html
   ):not(#madic-unused-c)
   #madicPhoneDrawer
   .madic-cric-new-nav
-  > a:hover{
+  > a:hover {
   background: transparent !important;
   color: #ffffff !important;
   border-color: transparent !important;
@@ -3638,7 +3985,7 @@ html
   ):not(#madic-unused-c)
   #madicPhoneDrawer
   .madic-cric-new-nav
-  > a[aria-current="page"]:hover{
+  > a[aria-current="page"]:hover {
   background: var(--madic-accent) !important;
   color: #ffffff !important;
   border-color: transparent !important;
@@ -3657,7 +4004,7 @@ html
   ):not(#madic-unused-c)
   #madicPhoneDrawer
   .madic-cric-new-nav
-  > a::after{
+  > a::after {
   content: none !important;
   box-shadow: none !important;
   background: none !important;
@@ -3669,7 +4016,7 @@ html
   #madicPhoneDrawer
   .madic-cric-new-nav
   > a
-  :is(span, svg){
+  :is(span, svg) {
   color: inherit !important;
   background: transparent !important;
   box-shadow: none !important;
@@ -3680,7 +4027,7 @@ html
   ):not(#madic-unused-c)
   .madic-cric-standard-header
   .madic-lang-controls
-  button[aria-pressed="true"]{
+  button[aria-pressed="true"] {
   background: var(--madic-accent) !important;
   color: #ffffff !important;
   border-color: var(--madic-accent) !important;
@@ -3704,7 +4051,7 @@ html
     #madic-unused-b
   ):not(#madic-unused-c)
   .madic-cric-standard-header
-  .madic-phone-trigger{
+  .madic-phone-trigger {
   background: var(--madic-surface) !important;
   color: var(--madic-text) !important;
   border-color: var(--madic-border) !important;
@@ -3721,7 +4068,7 @@ html
     #madic-unused-b
   ):not(#madic-unused-c)
   .madic-header-search
-  button{
+  button {
   color: var(--madic-accent) !important;
 }
 html
@@ -3730,7 +4077,7 @@ html
   ):not(#madic-unused-c)
   #madicPhoneDrawer
   .madic-display-tools
-  button{
+  button {
   background: transparent !important;
   color: #ffffff !important;
   border-color: var(--madic-border) !important;
@@ -3749,11 +4096,11 @@ html
   ):not(#madic-unused-c)
   #madicPhoneDrawer
   .madic-display-tools
-  button:hover{
+  button:hover {
   background: var(--madic-accent) !important;
   color: #ffffff !important;
 }
-html body.madic-unified[data-page="quebec"] .madic-header-search svg{
+html body.madic-unified[data-page="quebec"] .madic-header-search svg {
   stroke: var(--madic-text) !important;
   fill: none !important;
 }
@@ -3761,16 +4108,13 @@ html
   body.madic-unified[data-page="quebec"]
   #madicPhoneDrawer
   .madic-cric-new-nav
-  > a{
+  > a {
   border: 0 !important;
 }
-html body.madic-unified[data-page="quebec"] .madic-phone-shade{
+html body.madic-unified[data-page="quebec"] .madic-phone-shade {
   background: rgba(15, 23, 42, 0.6) !important;
 }
-html
-  body.madic-unified[data-page="quebec"]
-  .madic-header-profile-menu
-  a{
+html body.madic-unified[data-page="quebec"] .madic-header-profile-menu a {
   color: var(--madic-text) !important;
 }
 html
@@ -3778,7 +4122,7 @@ html
     #madic-unused-b
   ):not(#madic-unused-c):not(#madic-unused-d)
   .madic-header-search
-  button{
+  button {
   background: var(--madic-accent) !important;
   color: #fff !important;
   border-color: transparent !important;
@@ -3789,7 +4133,7 @@ html
     #madic-unused-b
   ):not(#madic-unused-c):not(#madic-unused-d)
   .madic-header-search
-  input{
+  input {
   background: var(--madic-surface) !important;
   color: var(--madic-text) !important;
 }
@@ -3798,7 +4142,7 @@ html
     #madic-unused-b
   ):not(#madic-unused-c):not(#madic-unused-d)
   .madic-header-search
-  svg{
+  svg {
   stroke: var(--madic-text) !important;
 }
 html
@@ -3807,7 +4151,7 @@ html
   ):not(#madic-unused-c):not(#madic-unused-d)
   #madicPhoneDrawer
   .madic-cric-new-nav
-  a{
+  a {
   background: transparent !important;
   color: #fff !important;
   box-shadow: none !important;
@@ -3825,7 +4169,7 @@ html
     [aria-current="page"],
     [aria-current="true"],
     [aria-selected="true"]
-  ){
+  ) {
   background: var(--madic-accent) !important;
   color: #fff !important;
   box-shadow: none !important;
@@ -3835,7 +4179,7 @@ html
   body.madic-unified[data-page="quebec"]:not(#madic-unused-a):not(
     #madic-unused-b
   ):not(#madic-unused-c):not(#madic-unused-d)
-  #madicPhoneDrawer{
+  #madicPhoneDrawer {
   background: var(--madic-sidebar) !important;
   box-shadow: none !important;
 }
@@ -3844,7 +4188,7 @@ html
     #madic-unused-b
   ):not(#madic-unused-c):not(#madic-unused-d)
   #madicPhoneDrawer
-  :is(nav a, nav summary){
+  :is(nav a, nav summary) {
   background: transparent !important;
   color: white !important;
   border: 0 !important;
@@ -3860,7 +4204,7 @@ html
     .is-active,
     [aria-current="page"],
     [aria-selected="true"]
-  ){
+  ) {
   background: var(--madic-accent) !important;
   color: white !important;
 }
@@ -3875,7 +4219,7 @@ html
     #madic-unused-b
   ):not(#madic-unused-c):not(#madic-unused-d)
   #madicPhoneDrawer
-  :is(nav a, nav summary)::after{
+  :is(nav a, nav summary)::after {
   content: none !important;
 }
 html
@@ -3884,7 +4228,7 @@ html
   ):not(#madic-unused-c):not(#madic-unused-d)
   #madicPhoneDrawer
   :is(nav a, nav summary)
-  :is(span, svg){
+  :is(span, svg) {
   background: transparent !important;
   box-shadow: none !important;
   color: inherit !important;
@@ -3894,7 +4238,7 @@ html
     #madic-unused-b
   ):not(#madic-unused-c):not(#madic-unused-d)
   #madicPhoneDrawer
-  .madic-nav-submenu{
+  .madic-nav-submenu {
   background: var(--madic-sidebar) !important;
   border: 0 !important;
   box-shadow: none !important;
@@ -3904,7 +4248,7 @@ html
     #madic-unused-b
   ):not(#madic-unused-c):not(#madic-unused-d)
   #madicPhoneDrawer
-  .madic-unified-foot{
+  .madic-unified-foot {
   display: none !important;
 }
 html
@@ -3912,10 +4256,11 @@ html
     #madic-unused-b
   ):not(#madic-unused-c):not(#madic-unused-d)
   #madicPhoneDrawer
-  #madicThemeOptions{
+  #madicThemeOptions {
   background: var(--madic-sidebar) !important;
 }
-@media (min-width: 901px) {html
+@media (min-width: 901px) {
+  html
     body.madic-unified[data-page="quebec"]:not(#madic-unused-a):not(
       #madic-unused-b
     ):not(#madic-unused-c):not(#madic-unused-d).madic-sidebar-compact
@@ -3923,63 +4268,257 @@ html
     nav
     summary
     > span,
-html
+  html
     body.madic-unified[data-page="quebec"]:not(#madic-unused-a):not(
       #madic-unused-b
     ):not(#madic-unused-c):not(#madic-unused-d).madic-sidebar-compact
     #madicPhoneDrawer
     nav
     summary
-    > svg:last-child{
+    > svg:last-child {
     display: none !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]:not(#madic-unused-a):not(
       #madic-unused-b
     ):not(#madic-unused-c):not(#madic-unused-d).madic-sidebar-compact
     #madicPhoneDrawer
     nav
-    summary{
+    summary {
     justify-content: center !important;
     padding: 10px 0 !important;
     gap: 0 !important;
   }
-html
+  html
     body.madic-unified[data-page="quebec"]:not(#madic-unused-a):not(
       #madic-unused-b
     ):not(#madic-unused-c):not(#madic-unused-d).madic-sidebar-compact
     #madicPhoneDrawer
-    .madic-nav-submenu{
+    .madic-nav-submenu {
     padding: 0 !important;
     margin: 0 !important;
-  }}
-@media (max-width: 900px) {html body.madic-unified[data-page="quebec"] #madicPhoneDrawer .madic-display-tools .madic-collapse{display:flex!important;}
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer:not(#madic-unused-a):not(#madic-unused-b):not(#madic-unused-c):not(#madic-unused-d):not(#madic-unused-e){width:76px!important;min-width:76px!important;max-width:76px!important;padding-inline:8px!important;}
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer .madic-unified-brand{justify-content:center!important;padding-inline:0!important;}
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer .madic-unified-brand > span:not(.madic-unified-monogram),
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer nav a > span,
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer .madic-collapse span{display:none!important;}
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer nav a{justify-content:center!important;padding-inline:0!important;gap:0!important;}
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer .madic-display-tools{flex-direction:column!important;align-items:center!important;}
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer .madic-theme-control{margin:0!important;}
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer .madic-collapse svg{transform:scaleX(-1);}
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer:not(#madic-unused-a):not(#madic-unused-b):not(#madic-unused-c):not(#madic-unused-d):not(#madic-unused-e):has(#madicThemeOptions:not([hidden])){width:220px!important;max-width:220px!important;}
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer #madicThemeOptions{left:0!important;right:auto!important;}
-html body.madic-unified[data-page="quebec"].madic-sidebar-compact #madicPhoneDrawer .madic-phone-close{right:8px!important;}}
-@media(max-width:900px) {html body.madic-unified[data-page="quebec"] .madic-unified-layout > header.madic-cric-standard-header .toplinks{display:flex!important;flex-wrap:nowrap!important;min-width:max-content!important;gap:4px!important;}
-html body.madic-unified[data-page="quebec"] .madic-unified-layout > header.madic-cric-standard-header .madic-lang-controls{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;width:auto!important;min-width:max-content!important;flex:0 0 auto!important;gap:4px!important;padding:0!important;}
-html body.madic-unified[data-page="quebec"] .madic-unified-layout > header.madic-cric-standard-header .madic-lang-controls button{width:44px!important;min-width:44px!important;height:40px!important;flex:0 0 44px!important;padding:0!important;margin:0!important;}
-html body.madic-unified[data-page="quebec"] .madic-unified-layout > header.madic-cric-standard-header .madic-top-notification{width:40px!important;min-width:40px!important;height:40px!important;flex:0 0 40px!important;padding:0!important;}
-html body.madic-unified[data-page="quebec"] .madic-unified-layout > header.madic-cric-standard-header .madic-top-notification svg{width:24px!important;height:24px!important;}
-html body.madic-unified[data-page="quebec"]:not(.madic-sidebar-compact) #madicPhoneDrawer:not(#madic-unused-a):not(#madic-unused-b):not(#madic-unused-c):not(#madic-unused-d):not(#madic-unused-e):not(#madic-unused-f){width:min(280px,85vw)!important;min-width:0!important;max-width:min(280px,85vw)!important;}}
-@media(max-width:480px) {html body.madic-unified[data-page="quebec"] .madic-unified-layout > header.madic-cric-standard-header{grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto auto!important;}
-html body.madic-unified[data-page="quebec"] .madic-unified-layout > header.madic-cric-standard-header > .madic-header-title{grid-area:1/1/2/2!important;}
-html body.madic-unified[data-page="quebec"] .madic-unified-layout > header.madic-cric-standard-header .toplinks{grid-area:1/2/2/3!important;}
-html body.madic-unified[data-page="quebec"] .madic-unified-layout > header.madic-cric-standard-header .madic-header-profile{grid-area:2/1/3/3!important;justify-self:end!important;max-width:100%!important;}
-html body.madic-unified[data-page="quebec"] .madic-unified-layout > header.madic-cric-standard-header .madic-header-search{grid-area:3/1/4/3!important;}}
-@media(min-width:901px) {html body.madic-unified[data-page="quebec"]:not(.madic-sidebar-compact) .madic-unified-layout{grid-template-columns:232px minmax(0,1fr)!important;}
-html body.madic-unified[data-page="quebec"]:not(.madic-sidebar-compact) #madicPhoneDrawer:not(#madic-unused-a):not(#madic-unused-b):not(#madic-unused-c):not(#madic-unused-d):not(#madic-unused-e):not(#madic-unused-f){width:232px!important;min-width:232px!important;max-width:232px!important;}}
-:root{
+  }
+}
+@media (max-width: 900px) {
+  html
+    body.madic-unified[data-page="quebec"]
+    #madicPhoneDrawer
+    .madic-display-tools
+    .madic-collapse {
+    display: flex !important;
+  }
+  html
+    body.madic-unified[data-page="quebec"].madic-sidebar-compact
+    #madicPhoneDrawer:not(#madic-unused-a):not(#madic-unused-b):not(
+      #madic-unused-c
+    ):not(#madic-unused-d):not(#madic-unused-e) {
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
+    padding-inline: 8px !important;
+  }
+  html
+    body.madic-unified[data-page="quebec"].madic-sidebar-compact
+    #madicPhoneDrawer
+    .madic-unified-brand {
+    justify-content: center !important;
+    padding-inline: 0 !important;
+  }
+  html
+    body.madic-unified[data-page="quebec"].madic-sidebar-compact
+    #madicPhoneDrawer
+    .madic-unified-brand
+    > span:not(.madic-unified-monogram),
+  html
+    body.madic-unified[data-page="quebec"].madic-sidebar-compact
+    #madicPhoneDrawer
+    nav
+    a
+    > span,
+  html
+    body.madic-unified[data-page="quebec"].madic-sidebar-compact
+    #madicPhoneDrawer
+    .madic-collapse
+    span {
+    display: none !important;
+  }
+  html
+    body.madic-unified[data-page="quebec"].madic-sidebar-compact
+    #madicPhoneDrawer
+    nav
+    a {
+    justify-content: center !important;
+    padding-inline: 0 !important;
+    gap: 0 !important;
+  }
+  html
+    body.madic-unified[data-page="quebec"].madic-sidebar-compact
+    #madicPhoneDrawer
+    .madic-display-tools {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  html
+    body.madic-unified[data-page="quebec"].madic-sidebar-compact
+    #madicPhoneDrawer
+    .madic-theme-control {
+    margin: 0 !important;
+  }
+  html
+    body.madic-unified[data-page="quebec"].madic-sidebar-compact
+    #madicPhoneDrawer
+    .madic-collapse
+    svg {
+    transform: scaleX(-1);
+  }
+  html
+    body.madic-unified[data-page="quebec"].madic-sidebar-compact
+    #madicPhoneDrawer:not(#madic-unused-a):not(#madic-unused-b):not(
+      #madic-unused-c
+    ):not(#madic-unused-d):not(#madic-unused-e):has(
+      #madicThemeOptions:not([hidden])
+    ) {
+    width: 220px !important;
+    max-width: 220px !important;
+  }
+  html
+    body.madic-unified[data-page="quebec"].madic-sidebar-compact
+    #madicPhoneDrawer
+    #madicThemeOptions {
+    left: 0 !important;
+    right: auto !important;
+  }
+  html
+    body.madic-unified[data-page="quebec"].madic-sidebar-compact
+    #madicPhoneDrawer
+    .madic-phone-close {
+    right: 8px !important;
+  }
+}
+@media (max-width: 900px) {
+  html
+    body.madic-unified[data-page="quebec"]
+    .madic-unified-layout
+    > header.madic-cric-standard-header
+    .toplinks {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    min-width: max-content !important;
+    gap: 4px !important;
+  }
+  html
+    body.madic-unified[data-page="quebec"]
+    .madic-unified-layout
+    > header.madic-cric-standard-header
+    .madic-lang-controls {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    width: auto !important;
+    min-width: max-content !important;
+    flex: 0 0 auto !important;
+    gap: 4px !important;
+    padding: 0 !important;
+  }
+  html
+    body.madic-unified[data-page="quebec"]
+    .madic-unified-layout
+    > header.madic-cric-standard-header
+    .madic-lang-controls
+    button {
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 40px !important;
+    flex: 0 0 44px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  html
+    body.madic-unified[data-page="quebec"]
+    .madic-unified-layout
+    > header.madic-cric-standard-header
+    .madic-top-notification {
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    padding: 0 !important;
+  }
+  html
+    body.madic-unified[data-page="quebec"]
+    .madic-unified-layout
+    > header.madic-cric-standard-header
+    .madic-top-notification
+    svg {
+    width: 24px !important;
+    height: 24px !important;
+  }
+  html
+    body.madic-unified[data-page="quebec"]:not(.madic-sidebar-compact)
+    #madicPhoneDrawer:not(#madic-unused-a):not(#madic-unused-b):not(
+      #madic-unused-c
+    ):not(#madic-unused-d):not(#madic-unused-e):not(#madic-unused-f) {
+    width: min(280px, 85vw) !important;
+    min-width: 0 !important;
+    max-width: min(280px, 85vw) !important;
+  }
+}
+@media (max-width: 480px) {
+  html
+    body.madic-unified[data-page="quebec"]
+    .madic-unified-layout
+    > header.madic-cric-standard-header {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-rows: auto auto auto !important;
+  }
+  html
+    body.madic-unified[data-page="quebec"]
+    .madic-unified-layout
+    > header.madic-cric-standard-header
+    > .madic-header-title {
+    grid-area: 1/1/2/2 !important;
+  }
+  html
+    body.madic-unified[data-page="quebec"]
+    .madic-unified-layout
+    > header.madic-cric-standard-header
+    .toplinks {
+    grid-area: 1/2/2/3 !important;
+  }
+  html
+    body.madic-unified[data-page="quebec"]
+    .madic-unified-layout
+    > header.madic-cric-standard-header
+    .madic-header-profile {
+    grid-area: 2/1/3/3 !important;
+    justify-self: end !important;
+    max-width: 100% !important;
+  }
+  html
+    body.madic-unified[data-page="quebec"]
+    .madic-unified-layout
+    > header.madic-cric-standard-header
+    .madic-header-search {
+    grid-area: 3/1/4/3 !important;
+  }
+}
+@media (min-width: 901px) {
+  html
+    body.madic-unified[data-page="quebec"]:not(.madic-sidebar-compact)
+    .madic-unified-layout {
+    grid-template-columns: 232px minmax(0, 1fr) !important;
+  }
+  html
+    body.madic-unified[data-page="quebec"]:not(.madic-sidebar-compact)
+    #madicPhoneDrawer:not(#madic-unused-a):not(#madic-unused-b):not(
+      #madic-unused-c
+    ):not(#madic-unused-d):not(#madic-unused-e):not(#madic-unused-f) {
+    width: 232px !important;
+    min-width: 232px !important;
+    max-width: 232px !important;
+  }
+}
+:root {
   font-family:
     Inter,
     system-ui,
@@ -3989,19 +4528,19 @@ html body.madic-unified[data-page="quebec"]:not(.madic-sidebar-compact) #madicPh
   color: #e9f1ff;
   background: #07101f;
 }
-*{
+* {
   box-sizing: border-box;
 }
-body{
+body {
   margin: 0;
   min-height: 100vh;
   background:
     radial-gradient(ellipse at 85% 5%, #15385a 0, transparent 42%), #07101f;
 }
-a{
+a {
   color: #5ad5f2;
 }
-header{
+header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -4009,15 +4548,15 @@ header{
   border-bottom: 1px solid #26344b;
   gap: 12px;
 }
-header a{
+header a {
   text-decoration: none;
 }
-main{
+main {
   max-width: 1100px;
   margin: 45px auto;
   padding: 0 24px;
 }
-button{
+button {
   background: #38bfd8;
   color: #041322;
   border: 0;
@@ -4028,34 +4567,36 @@ button{
   text-decoration: none;
   display: inline-block;
 }
-button:hover{
+button:hover {
   background: #76e0ef;
 }
-button:disabled{
+button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
-footer{
+footer {
   text-align: center;
   padding: 30px;
   color: #8399b1;
   font-size: 0.85rem;
 }
-small{
+small {
   color: #a5b7cc;
 }
-@media (max-width: 620px) {header{
+@media (max-width: 620px) {
+  header {
     padding: 18px 22px;
-  }}
-.madic-quebec-form-main{
+  }
+}
+.madic-quebec-form-main {
   max-width: 1120px;
   margin: 0 auto;
   padding: 32px 20px 65px;
 }
-.madic-quebec-form-main[hidden]{
+.madic-quebec-form-main[hidden] {
   display: none !important;
 }
-body.madic-unified{
+body.madic-unified {
   --dh-bg: #071626;
   --dh-card: #10263b;
   --dh-line: #29475e;
@@ -4065,20 +4606,20 @@ body.madic-unified{
   color: var(--dh-text);
   min-height: 100vh;
 }
-body.madic-unified .madic-unified-content{
+body.madic-unified .madic-unified-content {
   min-width: 0;
   max-width: 100%;
   padding: 22px 32px 48px;
   box-sizing: border-box;
 }
-body.madic-unified .madic-unified-content > header{
+body.madic-unified .madic-unified-content > header {
   border-radius: 13px;
   background: #10283b;
   border: 1px solid #28465a;
   padding: 14px 20px;
   margin-bottom: 22px;
 }
-body.madic-unified .madic-unified-content > main{
+body.madic-unified .madic-unified-content > main {
   width: 100%;
   max-width: 1300px;
   margin: 0 auto;
@@ -4087,14 +4628,16 @@ body.madic-unified .madic-unified-content > main{
 }
 body.madic-unified .madic-unified-content input,
 body.madic-unified .madic-unified-content select,
-body.madic-unified .madic-unified-content textarea{
+body.madic-unified .madic-unified-content textarea {
   max-width: 100%;
   box-sizing: border-box;
 }
-@media (max-width: 850px) {body.madic-unified .madic-unified-content{
+@media (max-width: 850px) {
+  body.madic-unified .madic-unified-content {
     padding: 15px;
-  }}
-body.madic-unified{
+  }
+}
+body.madic-unified {
   --madic-bg: #071626;
   --madic-surface: #10263b;
   --madic-line: #29475e;
@@ -4108,7 +4651,7 @@ body.madic-unified
   .madic-unified-content
   input:not([type="checkbox"]):not([type="radio"]),
 body.madic-unified .madic-unified-content select,
-body.madic-unified .madic-unified-content textarea{
+body.madic-unified .madic-unified-content textarea {
   background: #09192c;
   color: #fff;
   border: 1px solid #47617b;
@@ -4116,63 +4659,67 @@ body.madic-unified .madic-unified-content textarea{
 }
 body.madic-unified .madic-unified-content input:focus-visible,
 body.madic-unified .madic-unified-content select:focus-visible,
-body.madic-unified .madic-unified-content textarea:focus-visible{
+body.madic-unified .madic-unified-content textarea:focus-visible {
   outline: 2px solid #48d5ec;
   outline-offset: 2px;
 }
-body.madic-unified .madic-unified-content small{
+body.madic-unified .madic-unified-content small {
   color: #a5b7cc;
 }
-body.madic-unified .madic-unified-content a{
+body.madic-unified .madic-unified-content a {
   color: #5ad5f2;
 }
-body.madic-unified .madic-unified-content [hidden]{
+body.madic-unified .madic-unified-content [hidden] {
   display: none !important;
 }
-@media print {body.madic-unified{
+@media print {
+  body.madic-unified {
     background: #fff !important;
     color: #111 !important;
   }
-body.madic-unified .madic-unified-content{
+  body.madic-unified .madic-unified-content {
     padding: 0 !important;
-  }}
-body.madic-unified[data-page="quebec"]{
+  }
+}
+body.madic-unified[data-page="quebec"] {
   --madic-modern-accent: #2bd3ce;
   --madic-modern-border: #294d67;
   --madic-modern-card: #102b43;
 }
-body.madic-unified[data-page="quebec"] .madic-unified-content{
+body.madic-unified[data-page="quebec"] .madic-unified-content {
   padding: 20px clamp(14px, 2.3vw, 34px) 45px;
 }
-body.madic-unified[data-page="quebec"] .madic-unified-content > header{
+body.madic-unified[data-page="quebec"] .madic-unified-content > header {
   background: #102a41;
   border: 1px solid #31526b;
   border-radius: 14px;
   box-shadow: 0 8px 24px #00000018;
 }
-body.madic-unified[data-page="quebec"] .madic-unified-content > main{
+body.madic-unified[data-page="quebec"] .madic-unified-content > main {
   max-width: 1450px;
 }
-body.madic-unified[data-page="quebec"] .madic-quebec-form-main{
+body.madic-unified[data-page="quebec"] .madic-quebec-form-main {
   padding: 16px 0 65px;
 }
 body.madic-unified[data-page="quebec"]
-  :is(button, a, input, select, summary):focus-visible{
+  :is(button, a, input, select, summary):focus-visible {
   outline: 3px solid #72e8e6;
   outline-offset: 3px;
 }
-@media (max-width: 850px) {body.madic-unified[data-page="quebec"] .madic-unified-content{
+@media (max-width: 850px) {
+  body.madic-unified[data-page="quebec"] .madic-unified-content {
     padding: 14px;
-  }}
-body.madic-unified[data-page="quebec"]{
+  }
+}
+body.madic-unified[data-page="quebec"] {
   background: #f1f5fb;
   color: #122746;
 }
-body.madic-unified[data-page="quebec"] .madic-unified-content{
+body.madic-unified[data-page="quebec"] .madic-unified-content {
   padding: 0 22px 45px;
   background: #f2f6fc;
 }
-body.madic-unified[data-page="quebec"] .madic-unified-content > header{
+body.madic-unified[data-page="quebec"] .madic-unified-content > header {
   background: #fff;
   border: 0;
   border-bottom: 1px solid #dce6f1;
@@ -4190,43 +4737,47 @@ body.madic-unified[data-page="quebec"]
   .madic-unified-content
   > header
   .brand
-  small{
+  small {
   color: #155d87;
   font-size: 0.8em;
 }
-body.madic-unified[data-page="quebec"] .madic-unified-content > main{
+body.madic-unified[data-page="quebec"] .madic-unified-content > main {
   max-width: 1550px;
 }
-body.madic-unified[data-page="quebec"] .madic-quebec-form-main{
+body.madic-unified[data-page="quebec"] .madic-quebec-form-main {
   padding: 0 0 55px;
 }
-body.madic-unified[data-page="quebec"] #cricLogout{
+body.madic-unified[data-page="quebec"] #cricLogout {
   background: #153a5c !important;
   color: #fff !important;
   border: 1px solid #94bbd0;
   white-space: nowrap;
 }
-@media (max-width: 720px) {body.madic-unified[data-page="quebec"] .madic-unified-content > header{
+@media (max-width: 720px) {
+  body.madic-unified[data-page="quebec"] .madic-unified-content > header {
     padding: 12px 14px;
     flex-wrap: wrap;
-  }}
-@media (max-width: 600px) {body.madic-unified[data-page="quebec"] .madic-unified-content{
+  }
+}
+@media (max-width: 600px) {
+  body.madic-unified[data-page="quebec"] .madic-unified-content {
     padding: 0 12px 30px;
   }
-body.madic-unified[data-page="quebec"] .madic-unified-content > header{
+  body.madic-unified[data-page="quebec"] .madic-unified-content > header {
     margin: 0 -12px 14px;
-  }}
-body.madic-unified[data-page="quebec"] .madic-quebec-form-main{
+  }
+}
+body.madic-unified[data-page="quebec"] .madic-quebec-form-main {
   padding-bottom: 28px;
 }
-body.madic-unified[data-page="quebec"] .madic-heroicon{
+body.madic-unified[data-page="quebec"] .madic-heroicon {
   display: block;
   width: 22px;
   height: 22px;
   object-fit: contain;
   flex: none;
 }
-body.madic-unified[data-page="quebec"]{
+body.madic-unified[data-page="quebec"] {
   --cric-ink: #183451;
   --cric-muted: #526a82;
   --cric-primary: #126b91;
@@ -4237,11 +4788,11 @@ body.madic-unified[data-page="quebec"]{
   background: var(--cric-canvas);
   color: var(--cric-ink);
 }
-body.madic-unified[data-page="quebec"] .madic-unified-content{
+body.madic-unified[data-page="quebec"] .madic-unified-content {
   background: var(--cric-canvas);
   padding: 0 clamp(15px, 2.4vw, 38px) 48px;
 }
-body.madic-unified[data-page="quebec"] .madic-unified-content > header{
+body.madic-unified[data-page="quebec"] .madic-unified-content > header {
   position: relative;
   background: #fff;
   border-bottom: 1px solid var(--cric-stroke);
@@ -4250,36 +4801,40 @@ body.madic-unified[data-page="quebec"] .madic-unified-content > header{
   margin: 0 calc(-1 * clamp(15px, 2.4vw, 38px)) 22px;
   box-shadow: 0 3px 16px #12304c0a;
 }
-body.madic-unified[data-page="quebec"] .madic-unified-content > main{
+body.madic-unified[data-page="quebec"] .madic-unified-content > main {
   max-width: 1480px;
   margin: 0 auto;
 }
-body.madic-unified[data-page="quebec"] #cricLogout{
+body.madic-unified[data-page="quebec"] #cricLogout {
   border-radius: 11px;
   padding: 11px 16px;
 }
 body.madic-unified[data-page="quebec"]
   .madic-unified-content
-  :is(a, button, input, select, summary):focus-visible{
+  :is(a, button, input, select, summary):focus-visible {
   outline: 3px solid #1689b4;
   outline-offset: 3px;
 }
-body.madic-unified[data-page="quebec"] .madic-unified-content [hidden]{
+body.madic-unified[data-page="quebec"] .madic-unified-content [hidden] {
   display: none !important;
 }
-@media (max-width: 850px) {body.madic-unified[data-page="quebec"] .madic-unified-content{
+@media (max-width: 850px) {
+  body.madic-unified[data-page="quebec"] .madic-unified-content {
     padding: 0 15px 32px;
   }
-body.madic-unified[data-page="quebec"] .madic-unified-content > header{
+  body.madic-unified[data-page="quebec"] .madic-unified-content > header {
     margin: 0 -15px 17px;
-  }}
-@media (max-width: 620px) {body.madic-unified[data-page="quebec"] #cricLogout{
+  }
+}
+@media (max-width: 620px) {
+  body.madic-unified[data-page="quebec"] #cricLogout {
     align-self: flex-start;
-  }}
-body.madic-unified[data-page="quebec"] [hidden]{
+  }
+}
+body.madic-unified[data-page="quebec"] [hidden] {
   display: none !important;
 }
-body.madic-unified[data-page="quebec"] .madic-skip-link{
+body.madic-unified[data-page="quebec"] .madic-skip-link {
   position: fixed;
   z-index: 10000;
   left: 16px;
@@ -4292,13 +4847,15 @@ body.madic-unified[data-page="quebec"] .madic-skip-link{
   font-weight: 750;
   box-shadow: 0 8px 20px #102b4350;
 }
-body.madic-unified[data-page="quebec"] .madic-skip-link:focus{
+body.madic-unified[data-page="quebec"] .madic-skip-link:focus {
   top: 12px;
 }
-@media (max-width: 620px) {body.madic-unified[data-page="quebec"] .madic-unified-content > header{
+@media (max-width: 620px) {
+  body.madic-unified[data-page="quebec"] .madic-unified-content > header {
     gap: 10px;
-  }}
-footer.madic-footer{
+  }
+}
+footer.madic-footer {
   background: #070f22;
   color: #dce8f5;
   border-top: 1px solid #1b2c49;
@@ -4306,7 +4863,7 @@ footer.madic-footer{
   font-size: 0.88rem;
   line-height: 1.6;
 }
-.madic-footer-inner{
+.madic-footer-inner {
   max-width: 1100px;
   margin: auto;
   display: flex;
@@ -4315,15 +4872,15 @@ footer.madic-footer{
   gap: 36px;
   flex-wrap: wrap;
 }
-.madic-footer-brand{
+.madic-footer-brand {
   max-width: 390px;
 }
-.madic-footer-brandline{
+.madic-footer-brandline {
   display: flex;
   align-items: center;
   gap: 12px;
 }
-.madic-footer-logo{
+.madic-footer-logo {
   width: 43px;
   height: 43px;
   object-fit: contain;
@@ -4331,22 +4888,22 @@ footer.madic-footer{
   background: #fff;
   padding: 3px;
 }
-.madic-footer-name{
+.madic-footer-name {
   font-size: 1.15rem;
   font-weight: 800;
   color: #fff;
 }
-.madic-footer-subtitle{
+.madic-footer-subtitle {
   color: #9eb4d6;
   font-size: 0.78rem;
 }
-.madic-footer-desc{
+.madic-footer-desc {
   margin: 12px 0 0;
   color: #9eb4d6;
   max-width: 340px;
   font-size: 0.85rem;
 }
-.madic-footer-right{
+.madic-footer-right {
   display: flex;
   align-items: center;
   gap: 19px;
@@ -4354,20 +4911,20 @@ footer.madic-footer{
   justify-content: flex-end;
   padding-top: 8px;
 }
-.madic-footer-right a{
+.madic-footer-right a {
   color: #b7cce9;
   text-decoration: none;
   font-size: 0.84rem;
 }
-.madic-footer-right a:hover{
+.madic-footer-right a:hover {
   text-decoration: underline;
   color: #74e0ed;
 }
-.madic-footer-unavailable{
+.madic-footer-unavailable {
   color: #8394ae;
   font-size: 0.84rem;
 }
-.madic-footer-bottom{
+.madic-footer-bottom {
   max-width: 1100px;
   margin: 28px auto 0;
   padding-top: 17px;
@@ -4375,22 +4932,24 @@ footer.madic-footer{
   color: #9eb4d6;
   font-size: 0.78rem;
 }
-@media (max-width: 600px) {.madic-footer-inner{
+@media (max-width: 600px) {
+  .madic-footer-inner {
     display: block;
   }
-.madic-footer-right{
+  .madic-footer-right {
     justify-content: flex-start;
     gap: 14px;
     margin-top: 23px;
   }
-.madic-footer-bottom{
+  .madic-footer-bottom {
     margin-top: 23px;
-  }}
+  }
+}
 .madic-footer,
-.madic-footer *{
+.madic-footer * {
   box-sizing: border-box;
 }
-.madic-footer{
+.madic-footer {
   font-family:
     Inter,
     system-ui,
@@ -4399,26 +4958,26 @@ footer.madic-footer{
     sans-serif;
   text-align: left;
 }
-.madic-footer a:focus-visible{
+.madic-footer a:focus-visible {
   outline: 3px solid #efb544;
   outline-offset: 3px;
 }
-.madic-unified-content{
+.madic-unified-content {
   min-width: 0;
   width: 100%;
   box-sizing: border-box;
 }
 .madic-unified-content > header,
 .madic-unified-content > .madic-footer,
-.madic-unified-content > footer{
+.madic-unified-content > footer {
   box-sizing: border-box;
   width: 100%;
 }
-.madic-unified-content > header{
+.madic-unified-content > header {
   padding-left: max(20px, calc((100% - 1120px) / 2 + 20px));
   padding-right: max(20px, calc((100% - 1120px) / 2 + 20px));
 }
-.madic-unified-content .madic-quebec-form-main{
+.madic-unified-content .madic-quebec-form-main {
   width: 100%;
   max-width: 1120px;
   box-sizing: border-box;
@@ -4428,7 +4987,7 @@ footer.madic-footer{
   padding-right: 20px;
 }
 .madic-unified-content .madic-footer-inner,
-.madic-unified-content .madic-footer-bottom{
+.madic-unified-content .madic-footer-bottom {
   box-sizing: border-box;
   max-width: 1120px;
   margin-left: auto;
@@ -4436,29 +4995,33 @@ footer.madic-footer{
   padding-left: 20px;
   padding-right: 20px;
 }
-@media (max-width: 768px) {.madic-unified-content > header{
+@media (max-width: 768px) {
+  .madic-unified-content > header {
     padding-left: 20px;
     padding-right: 20px;
   }
-.madic-unified-content .madic-quebec-form-main{
+  .madic-unified-content .madic-quebec-form-main {
     padding-left: 20px;
     padding-right: 20px;
-  }}
-@media (max-width: 480px) {.madic-unified-content > header,
-.madic-unified-content .madic-quebec-form-main,
-.madic-unified-content .madic-footer-inner,
-.madic-unified-content .madic-footer-bottom{
+  }
+}
+@media (max-width: 480px) {
+  .madic-unified-content > header,
+  .madic-unified-content .madic-quebec-form-main,
+  .madic-unified-content .madic-footer-inner,
+  .madic-unified-content .madic-footer-bottom {
     padding-left: 16px;
     padding-right: 16px;
-  }}
-body.madic-unified[data-page="quebec"] .madic-unified-content{
+  }
+}
+body.madic-unified[data-page="quebec"] .madic-unified-content {
   padding: 0;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   background: #eef3f9;
 }
-body.madic-unified[data-page="quebec"] .madic-unified-content > header{
+body.madic-unified[data-page="quebec"] .madic-unified-content > header {
   width: 100%;
   min-height: 78px;
   margin: 0;
@@ -4472,7 +5035,7 @@ body.madic-unified[data-page="quebec"] .madic-unified-content > header{
 }
 body.madic-unified[data-page="quebec"]
   .madic-unified-content
-  > main.madic-quebec-form-main{
+  > main.madic-quebec-form-main {
   width: 100%;
   max-width: none;
   margin: 0;
@@ -4481,7 +5044,7 @@ body.madic-unified[data-page="quebec"]
 }
 body.madic-unified[data-page="quebec"]
   .madic-unified-content
-  > footer.madic-footer{
+  > footer.madic-footer {
   width: 100%;
   max-width: none;
   margin: 0;
@@ -4496,7 +5059,7 @@ body.madic-unified[data-page="quebec"]
 body.madic-unified[data-page="quebec"]
   .madic-unified-content
   > footer.madic-footer
-  > .madic-footer-bottom{
+  > .madic-footer-bottom {
   width: 100%;
   max-width: none;
   margin-left: 0;
@@ -4504,36 +5067,40 @@ body.madic-unified[data-page="quebec"]
   padding-left: 0;
   padding-right: 0;
 }
-@media (min-width: 801px) and (max-width: 1080px) {body.madic-unified[data-page="quebec"] .madic-unified-content > header{
+@media (min-width: 801px) and (max-width: 1080px) {
+  body.madic-unified[data-page="quebec"] .madic-unified-content > header {
     padding: 12px 18px !important;
   }
-body.madic-unified[data-page="quebec"]
+  body.madic-unified[data-page="quebec"]
     .madic-unified-content
-    > main.madic-quebec-form-main{
+    > main.madic-quebec-form-main {
     padding: 20px 18px 36px;
   }
-body.madic-unified[data-page="quebec"]
+  body.madic-unified[data-page="quebec"]
     .madic-unified-content
-    > footer.madic-footer{
+    > footer.madic-footer {
     padding-left: 18px !important;
     padding-right: 18px !important;
-  }}
-@media (max-width: 800px) {body.madic-unified[data-page="quebec"] .madic-unified-content > header{
+  }
+}
+@media (max-width: 800px) {
+  body.madic-unified[data-page="quebec"] .madic-unified-content > header {
     padding: 18px 22px !important;
   }
-body.madic-unified[data-page="quebec"]
+  body.madic-unified[data-page="quebec"]
     .madic-unified-content
-    > main.madic-quebec-form-main{
+    > main.madic-quebec-form-main {
     padding: 18px 16px 45px;
   }
-body.madic-unified[data-page="quebec"]
+  body.madic-unified[data-page="quebec"]
     .madic-unified-content
-    > footer.madic-footer{
+    > footer.madic-footer {
     padding: 32px 16px 23px !important;
-  }}
+  }
+}
 body.madic-unified[data-page="quebec"]
   .madic-unified-content
-  > footer.madic-footer{
+  > footer.madic-footer {
   background: #eef3f9 !important;
   border-top: 1px solid #a9bacd !important;
   color: #526b83 !important;
@@ -4546,53 +5113,53 @@ body.madic-unified[data-page="quebec"]
     .madic-footer-desc,
     .madic-footer-bottom,
     .madic-footer-unavailable
-  ){
+  ) {
   color: #526b83 !important;
 }
-body.madic-unified[data-page="quebec"] footer.madic-footer .madic-footer-name{
+body.madic-unified[data-page="quebec"] footer.madic-footer .madic-footer-name {
   color: #143453 !important;
 }
 body.madic-unified[data-page="quebec"]
   footer.madic-footer
   .madic-footer-right
-  a{
+  a {
   color: #35729d !important;
 }
 body.madic-unified[data-page="quebec"]
   footer.madic-footer
-  .madic-footer-bottom{
+  .madic-footer-bottom {
   border-top-color: #a9bacd !important;
 }
-.madic-quebec-form-main{
+.madic-quebec-form-main {
   line-height: 1.55;
 }
 .madic-quebec-form-main select,
 .madic-quebec-form-main input,
-.madic-quebec-form-main .fields > label{
+.madic-quebec-form-main .fields > label {
   min-width: 0;
 }
-.madic-quebec-form-main .eyebrow{
+.madic-quebec-form-main .eyebrow {
   color: #0a6c7b;
   letter-spacing: 0.12em;
   font-size: 12px;
   font-weight: 800;
 }
-.madic-quebec-form-main h1{
+.madic-quebec-form-main h1 {
   font-size: clamp(29px, 4vw, 43px);
   line-height: 1.16;
   max-width: 820px;
   margin: 12px 0 16px;
 }
-.madic-quebec-form-main h2{
+.madic-quebec-form-main h2 {
   font-size: 22px;
   margin: 0;
 }
-.madic-quebec-form-main .intro{
+.madic-quebec-form-main .intro {
   font-size: 17px;
   max-width: 850px;
   color: #526274;
 }
-.madic-quebec-form-main .notice{
+.madic-quebec-form-main .notice {
   padding: 19px 22px;
   border-left: 4px solid #b98223;
   background: #fff6e7;
@@ -4600,7 +5167,7 @@ body.madic-unified[data-page="quebec"]
   margin: 26px 0;
 }
 .madic-quebec-form-main .panel,
-.madic-quebec-form-main .results{
+.madic-quebec-form-main .results {
   background: #fff;
   border: 1px solid #e2e8ef;
   border-radius: 13px;
@@ -4608,13 +5175,13 @@ body.madic-unified[data-page="quebec"]
   margin: 20px 0;
   box-shadow: 0 5px 16px #0e25320a;
 }
-.madic-quebec-form-main .section-head{
+.madic-quebec-form-main .section-head {
   display: flex;
   gap: 14px;
   align-items: center;
   margin-bottom: 22px;
 }
-.madic-quebec-form-main .section-head span{
+.madic-quebec-form-main .section-head span {
   background: #e8f4f6;
   color: #006b7c;
   border-radius: 50%;
@@ -4624,12 +5191,12 @@ body.madic-unified[data-page="quebec"]
   place-items: center;
   font-weight: 800;
 }
-.madic-quebec-form-main .fields{
+.madic-quebec-form-main .fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px 25px;
 }
-.madic-quebec-form-main label{
+.madic-quebec-form-main label {
   font-size: 14px;
   font-weight: 650;
   display: flex;
@@ -4637,7 +5204,7 @@ body.madic-unified[data-page="quebec"]
   gap: 7px;
 }
 .madic-quebec-form-main input,
-.madic-quebec-form-main select{
+.madic-quebec-form-main select {
   width: 100%;
   border: 1px solid #bcc9d5;
   border-radius: 7px;
@@ -4647,20 +5214,20 @@ body.madic-unified[data-page="quebec"]
   color: #1c2936;
 }
 .madic-quebec-form-main input:focus,
-.madic-quebec-form-main select:focus{
+.madic-quebec-form-main select:focus {
   outline: 2px solid #1e7e92;
   outline-offset: 1px;
 }
-.madic-quebec-form-main .hint{
+.madic-quebec-form-main .hint {
   color: #657585;
   font-size: 14px;
 }
-.madic-quebec-form-main .actions{
+.madic-quebec-form-main .actions {
   display: flex;
   gap: 12px;
   margin: 25px 0;
 }
-.madic-quebec-form-main button{
+.madic-quebec-form-main button {
   border: 0;
   background: #086b7f;
   color: white;
@@ -4670,72 +5237,76 @@ body.madic-unified[data-page="quebec"]
   font-weight: 750;
   cursor: pointer;
 }
-.madic-quebec-form-main button.secondary{
+.madic-quebec-form-main button.secondary {
   background: #e8edf2;
   color: #213d51;
 }
-.madic-quebec-form-main .result-card{
+.madic-quebec-form-main .result-card {
   border: 1px solid #e0e8ef;
   border-radius: 10px;
   padding: 19px;
   margin: 14px 0;
 }
-.madic-quebec-form-main .result-card h3{
+.madic-quebec-form-main .result-card h3 {
   margin: 0 0 9px;
 }
-.madic-quebec-form-main .result-card p{
+.madic-quebec-form-main .result-card p {
   margin: 8px 0;
 }
-.madic-quebec-form-main .result-card ul{
+.madic-quebec-form-main .result-card ul {
   margin: 10px 0;
   padding-left: 23px;
 }
-.madic-quebec-form-main .status{
+.madic-quebec-form-main .status {
   font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
-.madic-quebec-form-main .good{
+.madic-quebec-form-main .good {
   color: #12744e;
 }
-.madic-quebec-form-main .warn{
+.madic-quebec-form-main .warn {
   color: #97601b;
 }
-.madic-quebec-form-main .bad{
+.madic-quebec-form-main .bad {
   color: #a32e38;
 }
-.madic-quebec-form-main .sources a{
+.madic-quebec-form-main .sources a {
   color: #075f83;
 }
-@media (max-width: 680px) {.madic-quebec-form-main .fields{
+@media (max-width: 680px) {
+  .madic-quebec-form-main .fields {
     grid-template-columns: 1fr;
   }
-.madic-quebec-form-main .panel,
-.madic-quebec-form-main .results{
+  .madic-quebec-form-main .panel,
+  .madic-quebec-form-main .results {
     padding: 20px;
   }
-.madic-quebec-form-main .actions{
+  .madic-quebec-form-main .actions {
     flex-wrap: wrap;
-  }}
-@media print {.madic-quebec-form-main .actions,
-.madic-quebec-form-main .sources,
-.madic-quebec-form-main .results button{
+  }
+}
+@media print {
+  .madic-quebec-form-main .actions,
+  .madic-quebec-form-main .sources,
+  .madic-quebec-form-main .results button {
     display: none !important;
   }
-.madic-quebec-form-main form{
+  .madic-quebec-form-main form {
     display: none;
   }
-.madic-quebec-form-main .results{
+  .madic-quebec-form-main .results {
     box-shadow: none;
     border: 0;
-  }}
+  }
+}
 .madic-quebec-form-main #assessment [hidden],
 .madic-quebec-form-main #spouse-details[hidden],
-.madic-quebec-form-main #assessment label[hidden]{
+.madic-quebec-form-main #assessment label[hidden] {
   display: none !important;
 }
-.madic-quebec-form-main .progress-note{
+.madic-quebec-form-main .progress-note {
   padding: 14px 18px;
   border-radius: 10px;
   background: #eaf4f6;
@@ -4743,79 +5314,87 @@ body.madic-unified[data-page="quebec"]
   font-weight: 650;
   margin: 20px 0;
 }
-.madic-quebec-form-main #assessment .panel{
+.madic-quebec-form-main #assessment .panel {
   scroll-margin-top: 90px;
 }
-.madic-quebec-form-main #assessment input:invalid:not(:placeholder-shown){
+.madic-quebec-form-main #assessment input:invalid:not(:placeholder-shown) {
   border-color: #ad5555;
 }
-@media print {.madic-quebec-form-main .progress-note,
-.madic-quebec-form-main .notice{
+@media print {
+  .madic-quebec-form-main .progress-note,
+  .madic-quebec-form-main .notice {
     display: none !important;
-  }}
-@media print {.madic-unified .madic-unified-content > header,
-.madic-unified .madic-unified-content > .madic-footer{
+  }
+}
+@media print {
+  .madic-unified .madic-unified-content > header,
+  .madic-unified .madic-unified-content > .madic-footer {
     display: none !important;
-  }}
-.madic-signout-error{
+  }
+}
+.madic-signout-error {
   margin: 12px 34px 0;
   color: #a32e38;
 }
-.madic-unified-content .madic-quebec-form-main .sources a{
+.madic-unified-content .madic-quebec-form-main .sources a {
   color: #075f83;
 }
-@media (max-width: 850px) {.madic-signout-error{
+@media (max-width: 850px) {
+  .madic-signout-error {
     margin-inline: 16px;
-  }}
-.madic-quebec-form-main .report-profile{
+  }
+}
+.madic-quebec-form-main .report-profile {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   gap: 12px;
 }
-.madic-quebec-form-main .report-profile div{
+.madic-quebec-form-main .report-profile div {
   padding: 10px 14px;
   background: #eef3f9;
   border-radius: 8px;
 }
-.madic-quebec-form-main .report-profile dt{
+.madic-quebec-form-main .report-profile dt {
   font-weight: 700;
 }
-.madic-quebec-form-main .report-profile dd{
+.madic-quebec-form-main .report-profile dd {
   margin: 0;
 }
-.madic-quebec-form-main .report-table{
+.madic-quebec-form-main .report-table {
   overflow-x: auto;
 }
-.madic-quebec-form-main .report-table table{
+.madic-quebec-form-main .report-table table {
   border-collapse: collapse;
   width: 100%;
 }
-.madic-quebec-form-main .report-table :is(th, td){
+.madic-quebec-form-main .report-table :is(th, td) {
   padding: 9px 12px;
   border-bottom: 1px solid #dbe6f0;
   text-align: left;
 }
-.madic-quebec-form-main .report-table :is(thead, tfoot){
+.madic-quebec-form-main .report-table :is(thead, tfoot) {
   background: #eef3f9;
 }
-.madic-unified-content .madic-quebec-form-main .result-card a{
+.madic-unified-content .madic-quebec-form-main .result-card a {
   color: #075f83;
 }
-.madic-quebec-form-main .quebec-intake-controls{
+.madic-quebec-form-main .quebec-intake-controls {
   display: flex;
   align-items: end;
   gap: 12px;
   flex-wrap: wrap;
   margin-top: 12px;
 }
-.madic-quebec-form-main .quebec-intake-controls label{
+.madic-quebec-form-main .quebec-intake-controls label {
   flex: 1 1 16rem;
   min-width: 0;
 }
-@media print {.madic-quebec-form-main .panel:has(.quebec-intake-controls){
+@media print {
+  .madic-quebec-form-main .panel:has(.quebec-intake-controls) {
     display: none;
-  }}
-body.madic-unified[data-page="quebec"] .madic-provincial-head{
+  }
+}
+body.madic-unified[data-page="quebec"] .madic-provincial-head {
   display: block;
   box-sizing: border-box;
   padding: clamp(18px, 2.3vw, 30px);
@@ -4829,25 +5408,77 @@ body.madic-unified[data-page="quebec"] .madic-provincial-head{
   box-shadow: 0 12px 28px #173b641b;
   color: #fff;
 }
-body.madic-unified[data-page="quebec"] .madic-provincial-head h1{
+body.madic-unified[data-page="quebec"] .madic-provincial-head h1 {
   margin: 4px 0 7px;
 }
-body.madic-unified[data-page="quebec"] .madic-provincial-head p:last-child{
+body.madic-unified[data-page="quebec"] .madic-provincial-head p:last-child {
   margin-bottom: 0;
 }
-body[data-page="quebec"] #main-content > .madic-provincial-back{
+body[data-page="quebec"] #main-content > .madic-provincial-back {
   display: inline-block;
   margin-bottom: 16px;
   color: #087f8b;
   font-weight: 700;
 }
-:root{color-scheme:light;--madic-bg:#F1F5F9;--madic-surface:#FFFFFF;--madic-sidebar:#142740;--madic-text:#18324F;--madic-text-muted:#52647A;--madic-border:#DCE4EE;--madic-accent:#287C98;}
-:root[data-madic-theme="dark"]{color-scheme:dark;--madic-bg:#111827;--madic-surface:#1F2937;--madic-sidebar:#0F172A;--madic-text:#F1F5F9;--madic-text-muted:#AAB8CA;--madic-border:#334155;}
+:root {
+  color-scheme: light;
+  --madic-bg: #f1f5f9;
+  --madic-surface: #ffffff;
+  --madic-sidebar: #142740;
+  --madic-text: #18324f;
+  --madic-text-muted: #52647a;
+  --madic-border: #dce4ee;
+  --madic-accent: #287c98;
+}
+:root[data-madic-theme="dark"] {
+  color-scheme: dark;
+  --madic-bg: #111827;
+  --madic-surface: #1f2937;
+  --madic-sidebar: #0f172a;
+  --madic-text: #f1f5f9;
+  --madic-text-muted: #aab8ca;
+  --madic-border: #334155;
+}
 
-html body[data-page="quebec"] .madic-unified-content{background:var(--madic-bg)!important;color:var(--madic-text)!important;}
-html body[data-page="quebec"] main :is(section,.madic-provincial-head,.result-card,fieldset,table,th,td,input,select,textarea){background:var(--madic-surface)!important;color:var(--madic-text)!important;border-color:var(--madic-border)!important;box-shadow:none!important;}
-html body[data-page="quebec"] main :is(h1,h2,h3,h4,label,p,small){color:var(--madic-text)!important;}
-html body[data-page="quebec"] main .madic-provincial-head :is(h1,p){color:var(--madic-text)!important;}
-html body[data-page="quebec"] main :is(button:not([aria-pressed="false"])){background:var(--madic-accent);color:white;}
-html body[data-page="quebec"] main a{color:var(--madic-text);}
-html body[data-page="quebec"] footer.madic-footer{background:var(--madic-surface)!important;color:var(--madic-text)!important;border-color:var(--madic-border)!important;}
+html body[data-page="quebec"] .madic-unified-content {
+  background: var(--madic-bg) !important;
+  color: var(--madic-text) !important;
+}
+html
+  body[data-page="quebec"]
+  main
+  :is(
+    section,
+    .madic-provincial-head,
+    .result-card,
+    fieldset,
+    table,
+    th,
+    td,
+    input,
+    select,
+    textarea
+  ) {
+  background: var(--madic-surface) !important;
+  color: var(--madic-text) !important;
+  border-color: var(--madic-border) !important;
+  box-shadow: none !important;
+}
+html body[data-page="quebec"] main :is(h1, h2, h3, h4, label, p, small) {
+  color: var(--madic-text) !important;
+}
+html body[data-page="quebec"] main .madic-provincial-head :is(h1, p) {
+  color: var(--madic-text) !important;
+}
+html body[data-page="quebec"] main :is(button:not([aria-pressed="false"])) {
+  background: var(--madic-accent);
+  color: white;
+}
+html body[data-page="quebec"] main a {
+  color: var(--madic-text);
+}
+html body[data-page="quebec"] footer.madic-footer {
+  background: var(--madic-surface) !important;
+  color: var(--madic-text) !important;
+  border-color: var(--madic-border) !important;
+}

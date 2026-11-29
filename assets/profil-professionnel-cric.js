@@ -1184,7 +1184,10 @@ window.getMadicSupabase = function () {
   const key = "madic_ui_language";
   let lang = "fr";
   try {
-    lang = (localStorage.getItem(key) || localStorage.getItem("madic-lang")) === "en" ? "en" : "fr";
+    lang =
+      (localStorage.getItem(key) || localStorage.getItem("madic-lang")) === "en"
+        ? "en"
+        : "fr";
   } catch (_) {}
   const normalized = (value) =>
     String(value ?? "")
@@ -1281,7 +1284,12 @@ window.getMadicSupabase = function () {
           original.slice(start + trimmed.length);
   }
   function translateText(node) {
-    if (node?.parentElement?.closest(".madic-cric-standard-header,.madic-unified-sidebar")) return;
+    if (
+      node?.parentElement?.closest(
+        ".madic-cric-standard-header,.madic-unified-sidebar",
+      )
+    )
+      return;
     if (!node?.parentElement || ignored(node)) return;
     const current = node.nodeValue;
     if (!normalized(current)) return;
@@ -1292,7 +1300,11 @@ window.getMadicSupabase = function () {
     rendered.set(node, next);
   }
   function translateElement(el) {
-    if (el?.closest(".madic-cric-standard-header,.madic-unified-sidebar") && !el.matches(".madic-lang-controls button[data-lang]")) return;
+    if (
+      el?.closest(".madic-cric-standard-header,.madic-unified-sidebar") &&
+      !el.matches(".madic-lang-controls button[data-lang]")
+    )
+      return;
     if (!el || el.nodeType !== 1) return;
     if (el.matches(".madic-lang-controls button[data-lang]")) {
       el.disabled = false;
@@ -1332,25 +1344,36 @@ window.getMadicSupabase = function () {
   function render() {
     if (observer) observer.disconnect();
     const nextLang = lang === "en" ? "en-CA" : "fr-CA";
-    if (document.documentElement.lang !== nextLang) document.documentElement.lang = nextLang;
+    if (document.documentElement.lang !== nextLang)
+      document.documentElement.lang = nextLang;
     const pageTitle = document.querySelector("title[data-fr][data-en]");
     if (pageTitle)
       document.title = pageTitle.getAttribute(
         lang === "en" ? "data-en" : "data-fr",
       );
-    document.querySelectorAll('.madic-cric-standard-header, .madic-unified-sidebar').forEach(shell => {
-      shell.querySelectorAll('[data-madic-fr][data-madic-en]').forEach(el => {
-        const value = el.getAttribute('data-madic-' + lang);
-        if (el.textContent.trim() !== value) el.textContent = value;
+    document
+      .querySelectorAll(".madic-cric-standard-header, .madic-unified-sidebar")
+      .forEach((shell) => {
+        shell
+          .querySelectorAll("[data-madic-fr][data-madic-en]")
+          .forEach((el) => {
+            const value = el.getAttribute("data-madic-" + lang);
+            if (el.textContent.trim() !== value) el.textContent = value;
+          });
+        shell.querySelectorAll("[data-madic-fr-placeholder]").forEach((el) => {
+          const value = el.getAttribute("data-madic-" + lang + "-placeholder");
+          if (el.placeholder !== value) el.placeholder = value;
+        });
       });
-      shell.querySelectorAll('[data-madic-fr-placeholder]').forEach(el => {
-        const value = el.getAttribute('data-madic-' + lang + '-placeholder');
-        if (el.placeholder !== value) el.placeholder = value;
-      });
-    });
 
     const license = document.getElementById("madicHeaderProfileLicense");
-    if (license) { const next = license.textContent.replace(/^R?C(?:R)?IC\b/, lang === "en" ? "RCIC" : "CRIC"); if (license.textContent !== next) license.textContent = next; }
+    if (license) {
+      const next = license.textContent.replace(
+        /^R?C(?:R)?IC\b/,
+        lang === "en" ? "RCIC" : "CRIC",
+      );
+      if (license.textContent !== next) license.textContent = next;
+    }
     const root = document.body;
     if (!root) return;
     const walker = document.createTreeWalker(
@@ -1546,18 +1569,52 @@ window.getMadicSupabase = function () {
   }
 })();
 
-
 /* MADIC : navigation de l'en-tête, sans intervention dans les traitements métier. */
-(function(){
- "use strict";
- function init(){
-  const form=document.getElementById('madicHeaderSearchForm');
-  if(form&&!form.dataset.madicBound){form.dataset.madicBound='1';form.addEventListener('submit',function(e){e.preventDefault();const q=document.getElementById('madicHeaderSearch')?.value.trim();if(q)location.href='cric-dashboard.html?search='+encodeURIComponent(q);});}
-  const profile=document.getElementById('madicHeaderProfileName');
-  if(profile&&window.getMadicSupabase){window.getMadicSupabase().auth.getUser().then(({data})=>{const user=data?.user;if(user){window.getMadicSupabase().from('madic_cric_applications').select('full_name,license_number').eq('user_id',user.id).maybeSingle().then(({data:a})=>{profile.textContent=a?.full_name||user.user_metadata?.full_name||user.email;const l=document.getElementById('madicHeaderProfileLicense');if(l)l.textContent=(document.documentElement.lang.startsWith('en')?'RCIC ':'CRIC ')+(a?.license_number||'');});}}).catch(()=>{});}
-
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+(function () {
+  "use strict";
+  function init() {
+    const form = document.getElementById("madicHeaderSearchForm");
+    if (form && !form.dataset.madicBound) {
+      form.dataset.madicBound = "1";
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const q = document.getElementById("madicHeaderSearch")?.value.trim();
+        if (q)
+          location.href = "cric-dashboard.html?search=" + encodeURIComponent(q);
+      });
+    }
+    const profile = document.getElementById("madicHeaderProfileName");
+    if (profile && window.getMadicSupabase) {
+      window
+        .getMadicSupabase()
+        .auth.getUser()
+        .then(({ data }) => {
+          const user = data?.user;
+          if (user) {
+            window
+              .getMadicSupabase()
+              .from("madic_cric_applications")
+              .select("full_name,license_number")
+              .eq("user_id", user.id)
+              .maybeSingle()
+              .then(({ data: a }) => {
+                profile.textContent =
+                  a?.full_name || user.user_metadata?.full_name || user.email;
+                const l = document.getElementById("madicHeaderProfileLicense");
+                if (l)
+                  l.textContent =
+                    (document.documentElement.lang.startsWith("en")
+                      ? "RCIC "
+                      : "CRIC ") + (a?.license_number || "");
+              });
+          }
+        })
+        .catch(() => {});
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", init);
+  else init();
 })();
 
 /* Phone navigation only; existing authentication and business logic unchanged. */
@@ -1689,8 +1746,21 @@ window.getMadicSupabase = function () {
       const drawer = document.getElementById("madicPhoneDrawer");
       const anchor = trigger.getBoundingClientRect();
       const edge = drawer.getBoundingClientRect().right;
-      menu.style.setProperty("--madic-popup-x", Math.max(8, Math.min(edge + 4, innerWidth - menu.offsetWidth - 8)) + "px");
-      menu.style.setProperty("--madic-popup-y", Math.max(8, Math.min(anchor.bottom - menu.offsetHeight, innerHeight - menu.offsetHeight - 8)) + "px");
+      menu.style.setProperty(
+        "--madic-popup-x",
+        Math.max(8, Math.min(edge + 4, innerWidth - menu.offsetWidth - 8)) +
+          "px",
+      );
+      menu.style.setProperty(
+        "--madic-popup-y",
+        Math.max(
+          8,
+          Math.min(
+            anchor.bottom - menu.offsetHeight,
+            innerHeight - menu.offsetHeight - 8,
+          ),
+        ) + "px",
+      );
     };
     const open = (v) => {
       if (menu.hasAttribute("popover")) {
@@ -1707,10 +1777,13 @@ window.getMadicSupabase = function () {
     };
     phone.addEventListener("change", () => open(false));
     window.addEventListener("resize", positionMenu);
-    document.getElementById("madicPhoneDrawer").addEventListener("scroll", positionMenu);
+    document
+      .getElementById("madicPhoneDrawer")
+      .addEventListener("scroll", positionMenu);
     new MutationObserver(() => {
-      if (phone.matches && !body.classList.contains("madic-phone-open")) open(false);
-    }).observe(body, {attributes:true, attributeFilter:["class"]});
+      if (phone.matches && !body.classList.contains("madic-phone-open"))
+        open(false);
+    }).observe(body, { attributes: true, attributeFilter: ["class"] });
     collapse.addEventListener("click", () => {
       open(false);
       compact = !compact;

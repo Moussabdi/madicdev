@@ -944,7 +944,13 @@
         }
 
         async function load(automatic = false) {
-          if (busy || !spaceId || document.hidden || (automatic && list.querySelector("details[open]"))) return;
+          if (
+            busy ||
+            !spaceId ||
+            document.hidden ||
+            (automatic && list.querySelector("details[open]"))
+          )
+            return;
           busy = true;
           refresh.disabled = true;
           try {
@@ -1324,7 +1330,8 @@
           console.warn("MADIC services:", err.message);
         }
         window.setInterval(() => {
-          if (!document.hidden && !list.querySelector("details[open]")) void load(true);
+          if (!document.hidden && !list.querySelector("details[open]"))
+            void load(true);
         }, 15000);
         window.addEventListener("focus", () => {
           if (!list.querySelector("details[open]")) void load(true);
@@ -2276,8 +2283,21 @@
       const drawer = document.getElementById("madicPhoneDrawer");
       const anchor = trigger.getBoundingClientRect();
       const edge = drawer.getBoundingClientRect().right;
-      menu.style.setProperty("--madic-popup-x", Math.max(8, Math.min(edge + 4, innerWidth - menu.offsetWidth - 8)) + "px");
-      menu.style.setProperty("--madic-popup-y", Math.max(8, Math.min(anchor.bottom - menu.offsetHeight, innerHeight - menu.offsetHeight - 8)) + "px");
+      menu.style.setProperty(
+        "--madic-popup-x",
+        Math.max(8, Math.min(edge + 4, innerWidth - menu.offsetWidth - 8)) +
+          "px",
+      );
+      menu.style.setProperty(
+        "--madic-popup-y",
+        Math.max(
+          8,
+          Math.min(
+            anchor.bottom - menu.offsetHeight,
+            innerHeight - menu.offsetHeight - 8,
+          ),
+        ) + "px",
+      );
     };
     const open = (v) => {
       if (menu.hasAttribute("popover")) {
@@ -2294,10 +2314,13 @@
     };
     phone.addEventListener("change", () => open(false));
     window.addEventListener("resize", positionMenu);
-    document.getElementById("madicPhoneDrawer").addEventListener("scroll", positionMenu);
+    document
+      .getElementById("madicPhoneDrawer")
+      .addEventListener("scroll", positionMenu);
     new MutationObserver(() => {
-      if (phone.matches && !body.classList.contains("madic-phone-open")) open(false);
-    }).observe(body, {attributes:true, attributeFilter:["class"]});
+      if (phone.matches && !body.classList.contains("madic-phone-open"))
+        open(false);
+    }).observe(body, { attributes: true, attributeFilter: ["class"] });
     collapse.addEventListener("click", () => {
       open(false);
       compact = !compact;

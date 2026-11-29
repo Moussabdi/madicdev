@@ -168,7 +168,7 @@ footer.madic-footer {
   gap: 0.75rem;
 }
 
-/* Official government sources — MADIC footer */
+/* Official government sources- MADIC footer */
 .madic-footer-sources {
   max-width: 1100px;
   margin: 26px auto 0;
@@ -211,5 +211,7 @@ footer.madic-footer {
   overflow-wrap: anywhere;
 }
 @media (max-width: 700px) {
-  .madic-footer-source-links { grid-template-columns: minmax(0, 1fr); }
+  .madic-footer-source-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
