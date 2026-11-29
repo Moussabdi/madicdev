@@ -747,3 +747,5 @@ footer.madic-footer nav { padding:8px 0 0; margin:0; max-width:none; }
 .transparency-row {grid-template-columns:minmax(0,1fr);gap:0;}
 .transparency-row h3 {color:var(--madic-text);}
 @media(max-width:650px){.plans,.calc {grid-template-columns:minmax(0,1fr);} .calc {padding:18px;gap:16px;} .entry {padding:40px 16px !important;} .transparency-row {grid-template-columns:minmax(0,1fr);} }
+
+.workspace-hero {display:block; padding:48px 0 36px;} .workspace-copy h1 {color:var(--madic-text);max-width:1000px;} .workspace-intro {max-width:780px;font-size:18px;} .workspace-kicker {color:var(--madic-text-muted);} .hero-primary,.hero-secondary {border-radius:8px;} @media(max-width:650px){.workspace-hero{padding:12px 0 28px;} .workspace-intro{font-size:16px;}}

@@ -1,6 +1,7 @@
 let tarifsLanguage = "fr";
 try {
   tarifsLanguage =
+    new URLSearchParams(window.location.search).get("lang") ||
     localStorage.getItem("madic-lang") ||
     localStorage.getItem("madic_language") ||
     "fr";
