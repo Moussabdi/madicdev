@@ -470,7 +470,7 @@
       fr: "Inscription CRIC | MADIC",
       en: "RCIC registration | MADIC",
     },
-    "signup.cric.brand": { fr: "Portail", en: "Portal" },
+    "signup.cric.brand": { fr: "PORTAIL", en: "PORTAL" },
     "signup.cric.nav": { fr: "Connexion CRIC", en: "RCIC sign-in" },
     "signup.cric.eyebrow": {
       fr: "ESPACE PROFESSIONNEL",

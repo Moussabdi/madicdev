@@ -410,234 +410,6 @@ footer.madic-footer {
   outline-offset: 3px;
 }
 
-/* Inscription client : harmonisation avec cric-dashboard, page publique. */
-html,
-body {
-  min-height: 100%;
-}
-body[data-page="invitation-information"] {
-  background:
-    radial-gradient(ellipse at 85% 5%, #15385a 0, transparent 42%), #07101f;
-  color: #143453;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-body[data-page="invitation-information"] > header {
-  width: 100%;
-  min-height: 74px;
-  margin: 0;
-  padding: 12px max(22px, calc((100% - 1120px) / 2 + 20px));
-  background: #fff;
-  border: 0;
-  border-bottom: 1px solid #dbe7f2;
-  border-radius: 0;
-  box-shadow: none;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-}
-body[data-page="invitation-information"] > header .brand {
-  color: #102d4c;
-  font-size: 22px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-body[data-page="invitation-information"] > header .brand span {
-  color: #50bfdf;
-}
-body[data-page="invitation-information"] > header .brand small {
-  color: #21618d;
-  font-size: 0.75em;
-}
-body[data-page="invitation-information"] > header .toplinks {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin-left: auto;
-}
-body[data-page="invitation-information"] > header .toplinks a {
-  color: #123553;
-  font-weight: 650;
-}
-body[data-page="invitation-information"] > header .madic-lang-switch {
-  padding: 0;
-  gap: 9px;
-}
-body[data-page="invitation-information"] > header .madic-lang-switch button {
-  background: #eef8fc;
-  color: #123553;
-  border: 1px solid #54b7d9;
-  min-height: 38px;
-  cursor: pointer;
-}
-body[data-page="invitation-information"]
-  > header
-  .madic-lang-switch
-  button[aria-pressed="true"] {
-  background: #389ec0;
-  color: #fff;
-  border-color: #389ec0;
-}
-body[data-page="invitation-information"] > main {
-  width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
-  flex: 1;
-  padding: 45px 20px 60px;
-}
-body[data-page="invitation-information"] > main .auth.panel {
-  max-width: 680px;
-  margin: 0 auto;
-  padding: 34px;
-  background: #fff;
-  border: 1px solid #dbe6f1;
-  border-radius: 15px;
-  box-shadow: 0 8px 26px #153a5b0b;
-  color: #173b5b;
-}
-body[data-page="invitation-information"] > main h1 {
-  color: #143453;
-}
-body[data-page="invitation-information"] > main .eyebrow {
-  color: #0879a6;
-}
-body[data-page="invitation-information"] > main .muted {
-  color: #526b83;
-}
-body[data-page="invitation-information"] > main a {
-  color: #0879a6;
-}
-body[data-page="invitation-information"] > footer.madic-footer {
-  width: 100%;
-  background: #eef3f9;
-  color: #526b83;
-  border-top: 1px solid #a9bacd;
-  padding: 32px max(20px, calc((100% - 1120px) / 2 + 20px)) 23px;
-}
-body[data-page="invitation-information"] .madic-footer-inner,
-body[data-page="invitation-information"] .madic-footer-bottom {
-  max-width: 1120px;
-  margin-left: auto;
-  margin-right: auto;
-}
-body[data-page="invitation-information"]
-  .madic-footer
-  :is(
-    .madic-footer-name,
-    .madic-footer-subtitle,
-    .madic-footer-desc,
-    .madic-footer-bottom,
-    .madic-footer-unavailable
-  ) {
-  color: #526b83;
-}
-body[data-page="invitation-information"] .madic-footer .madic-footer-name {
-  color: #143453;
-}
-body[data-page="invitation-information"] .madic-footer .madic-footer-right a {
-  color: #35729d;
-}
-body[data-page="invitation-information"] .madic-footer .madic-footer-bottom {
-  border-top-color: #a9bacd;
-}
-@media (max-width: 680px) {
-  body[data-page="invitation-information"] > header {
-    padding: 15px 18px;
-  }
-  body[data-page="invitation-information"] > header .toplinks {
-    order: 3;
-    width: 100%;
-    margin-left: 0;
-    flex-wrap: wrap;
-  }
-  body[data-page="invitation-information"] > main {
-    padding: 26px 16px 40px;
-  }
-  body[data-page="invitation-information"] > main .auth.panel {
-    padding: 24px;
-  }
-  body[data-page="invitation-information"] > footer.madic-footer {
-    padding: 30px 16px 22px;
-  }
-}
-
-/* Correction ciblée : fond bleu marine uniforme avec la page Connexion.
-   Conserver intégralement la carte blanche et la logique existante. */
-body[data-page="invitation-information"] > header {
-  background: #071626;
-  border-bottom: 1px solid #26344b;
-  box-shadow: none;
-}
-body[data-page="invitation-information"] > header .brand {
-  color: #ffffff;
-}
-body[data-page="invitation-information"] > header .brand small {
-  color: #a5b7cc;
-}
-body[data-page="invitation-information"] > header .toplinks a {
-  color: #5ad5f2;
-}
-body[data-page="invitation-information"] > header .madic-lang-switch button {
-  background: transparent;
-  color: #e9f1ff;
-  border: 1px solid #8296af;
-}
-body[data-page="invitation-information"]
-  > header
-  .madic-lang-switch
-  button[aria-pressed="true"] {
-  background: #5ad5f2;
-  color: #09264a;
-  border-color: #5ad5f2;
-}
-body[data-page="invitation-information"] > footer.madic-footer {
-  background: #070f22;
-  color: #dce8f5;
-  border-top: 1px solid #1b2c49;
-}
-body[data-page="invitation-information"]
-  .madic-footer
-  :is(
-    .madic-footer-name,
-    .madic-footer-subtitle,
-    .madic-footer-desc,
-    .madic-footer-bottom,
-    .madic-footer-unavailable
-  ) {
-  color: #a5b7cc;
-}
-body[data-page="invitation-information"] .madic-footer .madic-footer-name {
-  color: #fff;
-}
-body[data-page="invitation-information"] .madic-footer .madic-footer-right a {
-  color: #dce8f5;
-}
-body[data-page="invitation-information"] .madic-footer .madic-footer-bottom {
-  border-top-color: #1b2c49;
-}
-
-/* Harmonisation finale : carte d'invitation identique au theme sombre de connexion. */
-body[data-page="invitation-information"] > main .auth.panel {
-  background: #101e33;
-  border: 1px solid #2a425d;
-  color: #e9f1ff;
-  box-shadow: 0 16px 45px #0004;
-}
-body[data-page="invitation-information"] > main h1 {
-  color: #e9f1ff;
-}
-body[data-page="invitation-information"] > main .eyebrow {
-  color: #59d7ec;
-}
-body[data-page="invitation-information"] > main .muted {
-  color: #a5b7cc;
-}
-body[data-page="invitation-information"] > main a {
-  color: #5ad5f2;
-}
-
 footer.madic-footer {
   background: #070f22;
   color: #dce8f5;
@@ -856,23 +628,66 @@ footer.madic-footer {
 
 
 /* MADIC Professional SaaS Authentication */
-:root { --auth-bg:#f5f7fa; --auth-surface:#fff; --auth-text:#102c4c; --auth-muted:#52657b; --auth-border:#d4deea; --auth-link:#164c80; color-scheme:light; }
-:root[data-auth-theme="dark"] { --auth-bg:#0b1525; --auth-surface:#131f32; --auth-text:#e9f1ff; --auth-muted:#a9bbd0; --auth-border:#354b64; --auth-link:#79d9ec; color-scheme:dark; }
-body {display:flex;flex-direction:column;min-height:100vh;background:var(--auth-bg);color:var(--auth-text);margin:0;}
-body > header {background:var(--auth-surface);color:var(--auth-text);padding:14px max(24px,calc((100vw - 1180px)/2));border-bottom:1px solid var(--auth-border);flex-wrap:wrap;gap:12px;}
-body > header .brand {color:var(--auth-text);white-space:nowrap;} body > header .brand small {color:var(--auth-muted);font-size:.7rem;}
-body > header a, main a {color:var(--auth-link);} .madic-lang-switch {padding:0;gap:8px;} .madic-lang-switch button {min-width:40px;color:var(--auth-text);border:1px solid var(--auth-border);}
-.madic-lang-switch button[aria-pressed="true"] {background:#164c80;color:white;border-color:#164c80;}
-.auth-theme {font:inherit;font-size:.8rem;padding:8px;border:1px solid var(--auth-border);border-radius:8px;background:var(--auth-surface);color:var(--auth-text);width:auto;}
+ :root {
+  color-scheme: light;
+  --madic-bg: #F1F5F9;
+  --madic-surface: #FFFFFF;
+  --madic-sidebar: #142740;
+  --madic-text: #18324F;
+  --madic-text-muted: #52647A;
+  --madic-border: #DCE4EE;
+  --madic-accent: #287C98;
+}
+:root[data-auth-theme="dark"] {
+  color-scheme: dark;
+  --madic-bg: #111827;
+  --madic-surface: #1F2937;
+  --madic-sidebar: #0F172A;
+  --madic-text: #F1F5F9;
+  --madic-text-muted: #AAB8CA;
+  --madic-border: #334155;
+}
+body {display:flex;flex-direction:column;min-height:100vh;background:var(--madic-bg);color:var(--madic-text);margin:0;}
+body > header {background:var(--madic-surface);color:var(--madic-text);padding:14px max(24px,calc((100vw - 1180px)/2));border-bottom:1px solid var(--madic-border);flex-wrap:wrap;gap:12px;}
+body > header .brand {color:var(--madic-text);white-space:nowrap;} body > header .brand small {color:var(--madic-text-muted);font-size:.7rem;}
+body > header a, main a {color:var(--madic-accent);} .madic-lang-switch {padding:0;gap:8px;} .madic-lang-switch button {min-width:40px;color:var(--madic-text);border:1px solid var(--madic-border);}
+.madic-lang-switch button[aria-pressed="true"] {background:var(--madic-accent);color:white;border-color:var(--madic-accent);}
+.auth-theme {font:inherit;font-size:.8rem;padding:8px;border:1px solid var(--madic-border);border-radius:8px;background:var(--madic-surface);color:var(--madic-text);width:auto;}
 body > main {width:min(1180px,calc(100% - 48px));max-width:none;flex:1;margin:28px auto;padding:0;display:grid;grid-template-columns:minmax(0, .95fr) minmax(0,1.05fr);gap:0;align-items:stretch;}
-.auth-intro {background:linear-gradient(145deg,#102c4c,#164c80);color:#fff;border-radius:20px 0 0 20px;padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:18px;min-width:0;}
-.auth-intro img {width:52px;height:52px;background:white;border-radius:12px;padding:5px;} .auth-intro h2 {font-size:clamp(25px,3vw,38px);line-height:1.15;margin:0;color:white;} .auth-intro p {color:#dceaf7;line-height:1.6;margin:0;} .auth-intro ul {padding:0;list-style:none;margin:10px 0;display:grid;gap:14px;} .auth-intro li {display:flex;align-items:center;gap:10px;} .auth-intro svg {width:22px;height:22px;flex:none;color:#79d9ec;}
-.auth-content {min-width:0;background:var(--auth-surface);border:1px solid var(--auth-border);border-left:0;border-radius:0 20px 20px 0;padding:clamp(24px,4vw,54px);display:flex;flex-direction:column;justify-content:center;}
-.auth-content .auth.panel {width:100%;max-width:520px;margin:0 auto;padding:0;background:transparent;border:0;box-shadow:none;color:var(--auth-text);}
-.auth-content h1 {font-size:clamp(25px,3vw,34px);line-height:1.2;margin:10px 0 12px;color:var(--auth-text);} .auth-content p {line-height:1.55;} .auth-content .muted {color:var(--auth-muted);} .auth-content .eyebrow {color:var(--auth-link);}
-.auth-content label {color:var(--auth-text);font-weight:600;} .auth-content :is(input,select,textarea) {background:var(--auth-surface);color:var(--auth-text);border:1px solid var(--auth-border);border-radius:9px;min-height:46px;font:inherit;width:100%;} .auth-content input:focus {outline:2px solid #55c5df;outline-offset:1px;}
-.auth-content button:not(.password-toggle), .auth-content .btn {background:#164c80;color:white;border-radius:9px;min-height:44px;} .auth-content button.secondary,.auth-content .btn {background:transparent;color:var(--auth-link);border:1px solid var(--auth-border);} .auth-content #login .actions {display:flex;flex-direction:column;align-items:stretch;gap:8px;} .auth-content #forgot {border:0;background:transparent;color:var(--auth-link);text-align:center;}
-.auth-password {position:relative;} .auth-password input {padding-right:52px;} .auth-password .madic-password-toggle-row {position:absolute;right:4px;top:0;bottom:0;margin:0;align-items:center;} .auth-password .password-toggle {background:transparent;color:var(--auth-link);padding:10px;border:0;} .auth-password .password-toggle span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);} .auth-password svg {width:21px;height:21px;} .auth-password button[aria-pressed="true"] svg {opacity:.65;}
-.auth-content .notice:empty,.auth-content [role="status"]:empty {display:none;} .auth-content fieldset {min-width:0;border:1px solid var(--auth-border);border-radius:10px;padding:14px;} .auth-content form > button {margin-top:12px;} .auth-content [hidden] {display:none!important;}
-body > footer.madic-footer {background:var(--auth-surface);color:var(--auth-text);border-color:var(--auth-border);padding:18px 24px 12px;} body > footer.madic-footer :is(.madic-footer-name,.madic-footer-subtitle,.madic-footer-desc,.madic-footer-bottom,.madic-footer-unavailable) {color:var(--auth-muted);} body > footer.madic-footer a {color:var(--auth-link);} body > footer.madic-footer .madic-footer-bottom {margin-top:12px;padding-top:10px;border-color:var(--auth-border);} body > footer.madic-footer .madic-footer-inner {max-width:1180px;gap:16px;} body > footer.madic-footer .madic-footer-desc {margin-top:5px;}
-@media(max-width:760px){body > main {display:block;width:calc(100% - 28px);margin:14px auto;} .auth-intro {border-radius:14px 14px 0 0;padding:20px;gap:8px;} .auth-intro h2 {font-size:23px;} .auth-intro ul,.auth-intro img {display:none;} .auth-content {border:1px solid var(--auth-border);border-radius:0 0 14px 14px;padding:22px;} body > header {padding:12px 14px;} body > header .toplinks {order:3;width:100%;flex-wrap:wrap;gap:12px;} body > footer.madic-footer {padding:14px;} }
+.auth-intro {background:var(--madic-sidebar);color:#fff;border-radius:20px 0 0 20px;padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:18px;min-width:0;}
+.auth-intro img {width:52px;height:52px;background:white;border-radius:12px;padding:5px;} .auth-intro h2 {font-size:clamp(25px,3vw,38px);line-height:1.15;margin:0;color:white;} .auth-intro p {color:#FFFFFF;line-height:1.6;margin:0;} .auth-intro ul {padding:0;list-style:none;margin:10px 0;display:grid;gap:14px;} .auth-intro li {display:flex;align-items:center;gap:10px;} .auth-intro svg {width:22px;height:22px;flex:none;color:#FFFFFF;}
+.auth-content {min-width:0;background:var(--madic-surface);border:1px solid var(--madic-border);border-left:0;border-radius:0 20px 20px 0;padding:clamp(24px,4vw,54px);display:flex;flex-direction:column;justify-content:center;}
+.auth-content .auth.panel {width:100%;max-width:520px;margin:0 auto;padding:0;background:transparent;border:0;box-shadow:none;color:var(--madic-text);}
+.auth-content h1 {font-size:clamp(25px,3vw,34px);line-height:1.2;margin:10px 0 12px;color:var(--madic-text);} .auth-content p {line-height:1.55;} .auth-content .muted {color:var(--madic-text-muted);} .auth-content .eyebrow {color:var(--madic-accent);}
+.auth-content label {color:var(--madic-text);font-weight:600;} .auth-content :is(input,select,textarea) {background:var(--madic-surface);color:var(--madic-text);border:1px solid var(--madic-border);border-radius:9px;min-height:46px;font:inherit;width:100%;} .auth-content input:focus {outline:2px solid var(--madic-accent);outline-offset:1px;}
+.auth-content button:not(.password-toggle), .auth-content .btn {background:var(--madic-accent);color:white;border-radius:9px;min-height:44px;} .auth-content button.secondary,.auth-content .btn {background:transparent;color:var(--madic-accent);border:1px solid var(--madic-border);} .auth-content #login .actions {display:flex;flex-direction:column;align-items:stretch;gap:8px;} .auth-content #forgot {border:0;background:transparent;color:var(--madic-accent);text-align:center;}
+.auth-password {position:relative;} .auth-password input {padding-right:52px;} .auth-password .madic-password-toggle-row {position:absolute;right:4px;top:0;bottom:0;margin:0;align-items:center;} .auth-password .password-toggle {background:transparent;color:var(--madic-accent);padding:10px;border:0;} .auth-password .password-toggle span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);} .auth-password svg {width:21px;height:21px;} .auth-password button[aria-pressed="true"] svg {opacity:.65;}
+.auth-content .notice:empty,.auth-content [role="status"]:empty {display:none;} .auth-content fieldset {min-width:0;border:1px solid var(--madic-border);border-radius:10px;padding:14px;} .auth-content form > button {margin-top:12px;} .auth-content [hidden] {display:none!important;}
+body > footer.madic-footer {background:var(--madic-surface);color:var(--madic-text);border-color:var(--madic-border);padding:18px 24px 12px;} body > footer.madic-footer :is(.madic-footer-name,.madic-footer-subtitle,.madic-footer-desc,.madic-footer-bottom,.madic-footer-unavailable) {color:var(--madic-text-muted);} body > footer.madic-footer a {color:var(--madic-accent);} body > footer.madic-footer .madic-footer-bottom {margin-top:12px;padding-top:10px;border-color:var(--madic-border);} body > footer.madic-footer .madic-footer-inner {max-width:1180px;gap:16px;} body > footer.madic-footer .madic-footer-desc {margin-top:5px;}
+@media(max-width:760px){body > main {display:block;width:calc(100% - 28px);margin:14px auto;} .auth-intro {border-radius:14px 14px 0 0;padding:20px;gap:8px;} .auth-intro h2 {font-size:23px;} .auth-intro ul,.auth-intro img {display:none;} .auth-content {border:1px solid var(--madic-border);border-radius:0 0 14px 14px;padding:22px;} body > header {padding:12px 14px;} body > header .toplinks {order:3;width:100%;flex-wrap:wrap;gap:12px;} body > footer.madic-footer {padding:14px;} }
+
+/* Final theme rules: shared palette, no nested card or gradient. */
+html { background: var(--madic-bg); color: var(--madic-text); }
+body > header { min-height: 64px; box-shadow: none; }
+body > header .brand span { color: var(--madic-accent); }
+body > header .toplinks a { color: var(--madic-text); font-weight: 500; }
+body > header .madic-lang-switch button { background: transparent; color: var(--madic-text); border: 1px solid var(--madic-border); box-shadow: none; }
+body > header .madic-lang-switch button[aria-pressed="true"] { background: var(--madic-accent); color: #FFFFFF; border: 1px solid var(--madic-accent); }
+.auth-intro, .auth-content, .auth-content .auth.panel { box-shadow: none; }
+.auth-content .auth.panel { border-radius: 0; }
+.auth-content :is(h1,h2,label,legend) { color: var(--madic-text); }
+.auth-content :is(.muted,small,.notice) { color: var(--madic-text-muted); }
+.auth-content :is(input,select,textarea), #cricContactAddress { background: var(--madic-surface); color: var(--madic-text); border: 1px solid var(--madic-border); box-shadow: none; }
+.auth-content :is(input,select,textarea):focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--madic-accent); outline-offset: 2px; }
+.auth-content button, .auth-content .btn { box-shadow: none; }
+.auth-content button.madic-cric-guide { background: transparent; color: var(--madic-accent); border: 1px solid var(--madic-border); }
+#cricContactStep { border-color: var(--madic-border); }
+#cricOnboarding .auth-password button { margin: 0; }
+#cricOnboardingAuth > button { margin-top: 16px; }
+.madic-cric-dialog, .madic-mfa-dialog { background: var(--madic-surface); color: var(--madic-text); border: 1px solid var(--madic-border); box-shadow: none; }
+.madic-cric-dialog h2 { color: var(--madic-text); }
+.madic-cric-dialog .madic-cric-x { color: var(--madic-text) !important; }
+.madic-cric-ok { background: var(--madic-accent); color: #FFFFFF; }
+body > footer.madic-footer .madic-footer-name { color: var(--madic-text); }
+body > footer.madic-footer .madic-footer-bottom { max-width: 1180px; }
+body > footer.madic-footer .madic-footer-logo { background: transparent; padding: 0; }
