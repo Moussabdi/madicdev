@@ -1,3 +1,8 @@
+@layer madicPageIcon {
+body .madic-rdv-hero-icon { color:#18324F!important; background:transparent!important; background-image:none!important; border:0!important; box-shadow:none!important; opacity:1!important; display:inline-flex!important; align-items:center!important; justify-content:center!important; flex:none!important; width:32px!important; height:32px!important; padding:0!important; }
+:root[data-madic-theme="dark"] body .madic-rdv-hero-icon {color:#FFFFFF!important;}
+body .madic-rdv-hero-icon svg {display:block!important; width:32px!important; height:32px!important; color:inherit!important; stroke:currentColor!important; fill:none!important; background:transparent!important; border:0!important; box-shadow:none!important;}
+}
 @layer madicRequestedContrast2328 {
 :root:not([data-madic-theme="dark"]) .madic-app-content .madic-rdv-hero {background:#FFFFFF!important;background-image:none!important;border-color:#DCE4EE!important;box-shadow:none!important;color:#18324F!important;}
 :root:not([data-madic-theme="dark"]) .madic-app-content .madic-rdv-hero h1 {color:#18324F!important;}

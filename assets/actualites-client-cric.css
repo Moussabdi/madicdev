@@ -1,3 +1,8 @@
+@layer madicPageIcon {
+body .madic-publication-icon { color:#18324F!important; background:transparent!important; background-image:none!important; border:0!important; box-shadow:none!important; opacity:1!important; display:inline-flex!important; align-items:center!important; justify-content:center!important; flex:none!important; width:32px!important; height:32px!important; padding:0!important; }
+:root[data-madic-theme="dark"] body .madic-publication-icon {color:#FFFFFF!important;}
+body .madic-publication-icon svg {display:block!important; width:32px!important; height:32px!important; color:inherit!important; stroke:currentColor!important; fill:none!important; background:transparent!important; border:0!important; box-shadow:none!important;}
+}
 @layer madicReferenceFit {
 #madicClientDrawer {box-sizing:border-box!important;gap:4px!important;}
 #madicClientDrawer .madic-side-bottom {display:none!important;}
