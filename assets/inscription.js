@@ -308,11 +308,14 @@
 
 
 (function(){
- const root=document.documentElement, select=document.querySelector('.auth-theme'), media=matchMedia('(prefers-color-scheme: dark)');
- let theme='system'; try {theme=localStorage.getItem('madic-admin-theme')||'system';}catch(e){} if(!['system','light','dark'].includes(theme))theme='system';
- function appearance(){root.dataset.authTheme=theme==='system'?(media.matches?'dark':'light'):theme;select.value=theme;}
- select.addEventListener('change',()=>{theme=select.value;try{localStorage.setItem('madic-admin-theme',theme);}catch(e){}appearance();}); media.addEventListener('change',appearance);appearance();
- function translate(){const lang=root.lang.startsWith('en')?'en':'fr';document.querySelectorAll('[data-auth-fr][data-auth-en]').forEach(el=>el.textContent=el.getAttribute('data-auth-'+lang));select.setAttribute('aria-label',lang==='en'?'Appearance':'Apparence');document.querySelectorAll('title[data-fr][data-en]').forEach(el=>document.title=el.getAttribute('data-'+lang));}
+ const root=document.documentElement, control=document.querySelector('.madic-theme-control'), trigger=control.querySelector('.madic-theme-trigger'), menu=control.querySelector('#madicThemeOptions'), choices=[...menu.querySelectorAll('button')], media=matchMedia('(prefers-color-scheme: dark)');
+ const read=()=>{try{return localStorage.getItem('madic-admin-theme')||'light';}catch(e){return 'light';}};
+ let theme=read();
+ function appearance(){if(!['system','light','dark'].includes(theme))theme='light';root.dataset.authTheme=theme==='system'?(media.matches?'dark':'light'):theme;root.dataset.madicTheme=root.dataset.authTheme;root.dataset.madicAppearance=root.dataset.authTheme;choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===theme)));trigger.querySelector('svg').replaceWith(choices.find(b=>b.dataset.themeChoice===theme).querySelector('svg').cloneNode(true));}
+ function open(v){menu.hidden=!v;trigger.setAttribute('aria-expanded',String(v));}
+ trigger.addEventListener('click',()=>open(menu.hidden));choices.forEach(b=>b.addEventListener('click',()=>{theme=b.dataset.themeChoice;try{localStorage.setItem('madic-admin-theme',theme);}catch(e){}appearance();open(false);trigger.focus();}));
+ document.addEventListener('click',e=>{if(!control.contains(e.target))open(false);});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){open(false);trigger.focus();}});media.addEventListener('change',appearance);window.addEventListener('storage',e=>{if(e.key==='madic-admin-theme'||e.key===null){theme=read();appearance();}});appearance();
+ function translate(){const lang=root.lang.startsWith('en')?'en':'fr';document.querySelectorAll('[data-auth-fr][data-auth-en]').forEach(el=>el.textContent=el.getAttribute('data-auth-'+lang));trigger.title=lang==='en'?'Appearance':'Apparence';trigger.setAttribute('aria-label',trigger.title);choices.forEach((b,i)=>b.querySelector('span').textContent=(lang==='en'?['System','Light','Dark']:['Système','Clair','Sombre'])[i]);document.querySelectorAll('title[data-fr][data-en]').forEach(el=>document.title=el.getAttribute('data-'+lang));}
  new MutationObserver(translate).observe(root,{attributes:true,attributeFilter:['lang']});translate();
  const input=document.getElementById('onboardPassword'),button=document.getElementById('auth-onboard-toggle');if(input&&button){function label(){const en=root.lang.startsWith('en'),visible=input.type==='text';button.setAttribute('aria-pressed',String(visible));button.setAttribute('aria-label',en?(visible?'Hide password':'Show password'):(visible?'Masquer le mot de passe':'Afficher le mot de passe'));}button.addEventListener('click',()=>{input.type=input.type==='password'?'text':'password';label();});new MutationObserver(label).observe(root,{attributes:true,attributeFilter:['lang']});label();}
 })();

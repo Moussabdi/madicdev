@@ -805,3 +805,14 @@ body > header .madic-lang-switch button[aria-pressed="true"] { background: var(-
 body > footer.madic-footer .madic-footer-name { color: var(--madic-text); }
 body > footer.madic-footer .madic-footer-bottom { max-width: 1180px; }
 body > footer.madic-footer .madic-footer-logo { background: transparent; padding: 0; }
+
+/* MADIC appearance: same SVG and selection as CRIC dashboard. */
+body > header .madic-theme-control {position:relative; flex:0 0 auto; z-index:20;}
+body > header .madic-theme-trigger, body > header #madicThemeOptions button {display:flex; align-items:center; justify-content:center; gap:10px; margin:0; padding:10px; border:1px solid var(--madic-border); border-radius:8px; background:transparent; color:var(--madic-text); box-shadow:none; font:inherit; cursor:pointer;}
+body > header .madic-theme-trigger {width:44px;height:44px;}
+body > header #madicThemeOptions {position:absolute; top:calc(100% + 6px); right:0; width:156px; padding:7px; display:grid; gap:4px; background:var(--madic-sidebar); border:1px solid var(--madic-border); border-radius:10px; box-shadow:none;}
+body > header #madicThemeOptions[hidden] {display:none!important;}
+body > header #madicThemeOptions button {width:100%; justify-content:flex-start; color:#fff; font-weight:600;}
+body > header #madicThemeOptions button[aria-pressed="true"] {background:var(--madic-accent);color:#fff;}
+body > header .madic-theme-control svg {width:20px;height:20px;flex:none;}
+body > header .madic-theme-control button:focus-visible {outline:2px solid var(--madic-accent);outline-offset:2px;}
