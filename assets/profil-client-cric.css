@@ -1,3 +1,7 @@
+@layer madicActionsCorrection {
+#profile .madic-photo-buttons > button, #profile .actions > :is(button,a.secondary) {background:#1683A1!important;color:#FFFFFF!important;background-image:none!important;box-shadow:none!important;border-color:transparent!important;}
+#profile .madic-photo-buttons > button, #profile .actions > :is(button,a.secondary) {text-shadow:none!important;}
+}
 @layer madicRequestedContrast2328 {
 :root:not([data-madic-theme="dark"]) .madic-app-content a.secondary[href="formulaire.html"] {background:#287C98!important;color:#FFFFFF!important;}
 }
