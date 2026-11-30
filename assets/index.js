@@ -73,24 +73,10 @@
         .cloneNode(true),
     );
   }
-  function positionMenu() {
-    if (menu.hidden) return;
-    menu.style.right = "0px";
-    const bounds = menu.getBoundingClientRect();
-    const viewport = document.documentElement.clientWidth;
-    const left = Math.max(
-      12,
-      Math.min(bounds.left, viewport - 12 - bounds.width),
-    );
-    menu.style.right = `${bounds.left - left}px`;
-  }
   function open(v) {
     menu.hidden = !v;
     trigger.setAttribute("aria-expanded", String(v));
-    if (v) positionMenu();
   }
-  window.addEventListener("resize", positionMenu);
-  new ResizeObserver(positionMenu).observe(control);
   trigger.addEventListener("click", () => open(menu.hidden));
   choices.forEach((b) =>
     b.addEventListener("click", () => {
@@ -132,7 +118,6 @@
             : ["Système", "Clair", "Sombre"]
         )[i]),
     );
-    positionMenu();
   }
   new MutationObserver(translate).observe(root, {
     attributes: true,
