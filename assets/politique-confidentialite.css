@@ -94,7 +94,7 @@ header {
   max-width: none;
   margin: 0;
   padding: 78px max(28px, calc((100vw - 1104px) / 2)) 96px;
-  background: linear-gradient(115deg, #071e36 0%, #123e59 72%, #0a6773 140%);
+  background: var(--madic-sidebar);
   color: #fff;
 }
 .hero:after {
@@ -241,9 +241,7 @@ main {
   letter-spacing: -0.02em;
   margin: 0 0 17px;
 }
-.content h2:first-letter {
-  color: #008d98;
-}
+
 .content p {
   font-size: 0.96rem;
   margin: 0 0 14px;
@@ -343,3 +341,41 @@ main {
     margin: 0;
   }
 }
+
+:root {color-scheme:light;--madic-bg:#F1F5F9;--madic-surface:#FFFFFF;--madic-sidebar:#142740;--madic-text:#18324F;--madic-text-muted:#52647A;--madic-border:#DCE4EE;--madic-accent:#287C98;--bg:var(--madic-bg);--ink:var(--madic-text);--navy:var(--madic-text);--muted:var(--madic-text-muted);--line:var(--madic-border);--teal:var(--madic-accent);--deep:var(--madic-sidebar);}
+:root[data-madic-theme="dark"] {color-scheme:dark;--madic-bg:#111827;--madic-surface:#1F2937;--madic-sidebar:#0F172A;--madic-text:#F1F5F9;--madic-text-muted:#AAB8CA;--madic-border:#334155;}
+html,body {background:var(--madic-bg);color:var(--madic-text);}
+header {background:var(--madic-surface);color:var(--madic-text);}
+.top {max-width:1180px;min-height:72px;padding:14px 24px;display:grid;grid-template-columns:auto 1fr auto auto;gap:24px;align-items:center;}
+.top .brand {font-size:25px;font-weight:850;letter-spacing:.02em;white-space:nowrap;color:var(--madic-text);}
+.top .brand span {color:var(--madic-accent);}
+.top .brand small {font-size:.7rem;color:var(--madic-text-muted);letter-spacing:.08em;}
+.top .home {justify-self:center;color:var(--madic-text);font-size:1rem;font-weight:500;}
+.top .languages {padding:0;gap:8px;border:0;background:transparent;}
+.top .languages button {min-width:40px;padding:6px 10px;border:1px solid var(--madic-border);background:transparent;color:var(--madic-text);box-shadow:none;}
+.top .languages button[aria-pressed="true"] {background:var(--madic-accent);color:white;border-color:var(--madic-accent);}
+.hero {background:var(--madic-sidebar);color:white;}
+.hero:after {content:none;}
+.hero p,.hero .date,.eyebrow {color:#F1F5F9;}
+.intro,.toc a,.content section,.notice {background:var(--madic-surface);border-color:var(--madic-border);color:var(--madic-text);box-shadow:none;}
+.intro:before {background:var(--madic-accent);}
+.content h2:first-letter {color:inherit;}
+.content h3,.toc a:hover {color:var(--madic-text);}
+.toc a:hover {background:var(--madic-bg);border-color:var(--madic-accent);}
+a {color:var(--madic-accent);}
+:root[data-madic-theme="dark"] main a:not(.toc a) {color:var(--madic-text);text-decoration:underline;}
+body > footer.madic-footer {background:var(--madic-surface);color:var(--madic-text);border-color:var(--madic-border);}
+body > footer.madic-footer :is(.madic-footer-name,.madic-footer-subtitle,.madic-footer-desc,.madic-footer-bottom,.madic-footer-unavailable,.madic-footer-right a) {color:var(--madic-text);border-color:var(--madic-border);}
+@media(max-width:760px){.top {padding:12px 14px;grid-template-columns:1fr auto auto;gap:8px;}.top .brand {font-size:20px;}.top .home {grid-row:2;grid-column:1/-1;justify-self:start;}.top .languages {grid-column:2;grid-row:1;}.top .madic-theme-control {grid-column:3;grid-row:1;}}
+@media(max-width:360px){.top .brand {font-size:17px;}.top .brand small {font-size:9px;}.top .languages {gap:3px;}.top .languages button {min-width:32px;padding:5px;}}
+@media print {html,body,header,.hero,.intro,.content section {background:white!important;color:black!important;}.hero p,.hero .date,.eyebrow,.content h2,.intro strong {color:black!important;}.top .home,.top .languages,.top .madic-theme-control {display:none!important;}}
+/* MADIC appearance: same SVG and selection as CRIC dashboard. */
+body > header .top .madic-theme-control {position:relative; flex:0 0 auto; z-index:20;}
+body > header .top .madic-theme-trigger, body > header .top #madicThemeOptions button {display:flex; align-items:center; justify-content:center; gap:10px; margin:0; padding:10px; border:1px solid var(--madic-border); border-radius:8px; background:transparent; color:var(--madic-text); box-shadow:none; font:inherit; cursor:pointer;}
+body > header .top .madic-theme-trigger {width:44px;height:44px;}
+body > header .top #madicThemeOptions {position:absolute; top:calc(100% + 6px); right:0; width:156px; padding:7px; display:grid; gap:4px; background:var(--madic-sidebar); border:1px solid var(--madic-border); border-radius:10px; box-shadow:none;}
+body > header .top #madicThemeOptions[hidden] {display:none!important;}
+body > header .top #madicThemeOptions button {width:100%; justify-content:flex-start; color:#fff; font-weight:600;}
+body > header .top #madicThemeOptions button[aria-pressed="true"] {background:var(--madic-accent);color:#fff;}
+body > header .top .madic-theme-control svg {width:20px;height:20px;flex:none;}
+body > header .top .madic-theme-control button:focus-visible {outline:2px solid var(--madic-accent);outline-offset:2px;}
