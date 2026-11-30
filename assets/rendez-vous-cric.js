@@ -2159,8 +2159,8 @@ window.getMadicSupabase = function () {
       } catch {}
     };
     let compact = read("madic-cric-sidebar", "expanded") === "collapsed",
-      theme = read("madic-admin-theme", "light");
-    if (!["system", "light", "dark"].includes(theme)) theme = "light";
+      theme = read("madic-admin-theme", "system");
+    if (!["system", "light", "dark"].includes(theme)) theme = "system";
     let renderedLanguage;
     let renderedTheme;
     const render = () => {
@@ -2229,7 +2229,8 @@ window.getMadicSupabase = function () {
       }
       trigger.setAttribute("aria-expanded", String(v));
     };
-    phone.addEventListener("change", () => open(false));
+    if (typeof phone.addEventListener === "function") phone.addEventListener("change", () => open(false));
+    else if (typeof phone.addListener === "function") phone.addListener(() => open(false));
     window.addEventListener("resize", positionMenu);
     document.getElementById("madicPhoneDrawer").addEventListener("scroll", positionMenu);
     new MutationObserver(() => {
@@ -2261,7 +2262,18 @@ window.getMadicSupabase = function () {
         trigger.focus();
       }
     });
-    media.addEventListener("change", render);
+    if (typeof media.addEventListener === "function") media.addEventListener("change", render);
+    else if (typeof media.addListener === "function") media.addListener(render);
+    const refreshTheme = () => {
+      theme = read("madic-admin-theme", theme);
+      if (!["system", "light", "dark"].includes(theme)) theme = "system";
+      render();
+    };
+    window.addEventListener("focus", refreshTheme);
+    window.addEventListener("pageshow", refreshTheme);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) refreshTheme();
+    });
     new MutationObserver(() => {
       if (root.lang !== renderedLanguage) render();
     }).observe(root, {
@@ -2269,10 +2281,10 @@ window.getMadicSupabase = function () {
       attributeFilter: ["lang"],
     });
     window.addEventListener("storage", (e) => {
-      if (["madic-cric-sidebar", "madic-admin-theme"].includes(e.key)) {
+      if (e.key === null || ["madic-cric-sidebar", "madic-admin-theme"].includes(e.key)) {
         compact = read("madic-cric-sidebar", "expanded") === "collapsed";
-        theme = read("madic-admin-theme", "light");
-        if (!["system", "light", "dark"].includes(theme)) theme = "light";
+        theme = read("madic-admin-theme", "system");
+        if (!["system", "light", "dark"].includes(theme)) theme = "system";
         render();
       }
     });
