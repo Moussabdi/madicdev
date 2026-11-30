@@ -971,7 +971,8 @@
       )
         set(false, true);
     });
-    mobile.addEventListener("change", () => set(false));
+    if (typeof mobile.addEventListener === "function") mobile.addEventListener("change", () => set(false));
+    else if (typeof mobile.addListener === "function") mobile.addListener(() => set(false));
     const lang = () => {
       const en = document.documentElement.lang.startsWith("en");
       trigger.setAttribute("aria-label", en ? "Open menu" : "Ouvrir le menu");
@@ -1047,8 +1048,8 @@
       } catch {}
     };
     let compact = read("madic-admin-sidebar", "expanded") === "collapsed",
-      theme = read("madic-admin-theme", "light");
-    if (!["system", "light", "dark"].includes(theme)) theme = "light";
+      theme = read("madic-admin-theme", "system");
+    if (!["system", "light", "dark"].includes(theme)) theme = "system";
     const render = () => {
       const en = root.lang.startsWith("en");
       body.classList.toggle("madic-sidebar-compact", compact);
@@ -1112,16 +1113,25 @@
         trigger.focus();
       }
     });
-    media.addEventListener("change", render);
+    if (typeof media.addEventListener === "function") media.addEventListener("change", render);
+    else if (typeof media.addListener === "function") media.addListener(render);
+    const refreshAppearance = () => {
+      if (theme === "system") render();
+    };
+    window.addEventListener("focus", refreshAppearance);
+    window.addEventListener("pageshow", refreshAppearance);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) refreshAppearance();
+    });
     new MutationObserver(render).observe(root, {
       attributes: true,
       attributeFilter: ["lang"],
     });
     window.addEventListener("storage", (e) => {
-      if (["madic-admin-sidebar", "madic-admin-theme"].includes(e.key)) {
+      if (e.key === null || ["madic-admin-sidebar", "madic-admin-theme"].includes(e.key)) {
         compact = read("madic-admin-sidebar", "expanded") === "collapsed";
-        theme = read("madic-admin-theme", "light");
-        if (!["system", "light", "dark"].includes(theme)) theme = "light";
+        theme = read("madic-admin-theme", "system");
+        if (!["system", "light", "dark"].includes(theme)) theme = "system";
         render();
       }
     });
