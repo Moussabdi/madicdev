@@ -789,3 +789,15 @@ body > header.public-header > nav > .navlink {grid-column:2;grid-row:1;}
 .features tbody th[scope="row"] {background:var(--madic-surface);color:var(--madic-text);font-weight:600;text-align:left;}
 .features .madic-feature-included {color:var(--madic-text);font-weight:700;}
 .madic-feature-note {color:var(--madic-text-muted);font-size:.85rem;}
+
+/* Detailed plan comparison */
+.plan ul { align-content:start; }
+.plan li { line-height:1.5; }
+.madic-compare-filter { display:flex; align-items:center; gap:8px; margin:20px 0 8px; color:var(--madic-text); font-size:14px; }
+.madic-compare-filter input { accent-color:var(--madic-accent); }
+.features { min-width:720px; }
+.features th:first-child { width:36%; }
+.features td { width:16%; }
+.features [hidden] { display:none !important; }
+.madic-tarifs-inline-5 { overflow-x:auto; }
+@media(max-width:650px) { .features { display:table; white-space:normal; } }

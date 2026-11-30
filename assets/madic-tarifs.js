@@ -174,3 +174,20 @@ applyTarifsLanguage(tarifsLanguage);
   new MutationObserver(translate).observe(root, { attributes: true, attributeFilter: ['lang'] });
   translate();
 })();
+
+// Comparison filter; independent of billing and appearance.
+(function () {
+  const filter = document.getElementById('madic-differences');
+  const rows = Array.from(document.querySelectorAll('.features tbody tr'));
+  filter.addEventListener('change', () => {
+    let group = null;
+    rows.forEach(row => {
+      if (row.classList.contains('madic-feature-group')) {
+        group = row; group.hidden = filter.checked; return;
+      }
+      const values = Array.from(row.querySelectorAll('td'), cell => cell.dataset.fr || cell.textContent.trim());
+      row.hidden = filter.checked && values.every(value => value === values[0]);
+      if (!row.hidden && group) group.hidden = false;
+    });
+  });
+})();
