@@ -117,14 +117,60 @@ update();
 
 applyTarifsLanguage(tarifsLanguage);
 
-(function(){
- const root=document.documentElement, control=document.querySelector('.madic-theme-control'), trigger=control.querySelector('.madic-theme-trigger'), menu=control.querySelector('#madicThemeOptions'), choices=[...menu.querySelectorAll('button')], media=matchMedia('(prefers-color-scheme: dark)');
- const read=()=>{try{return localStorage.getItem('madic-admin-theme')||'light';}catch(e){return 'light';}};
- let theme=read();
- function appearance(){if(!['system','light','dark'].includes(theme))theme='light';root.dataset.authTheme=theme==='system'?(media.matches?'dark':'light'):theme;root.dataset.madicTheme=root.dataset.authTheme;root.dataset.madicAppearance=root.dataset.authTheme;choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===theme)));trigger.querySelector('svg').replaceWith(choices.find(b=>b.dataset.themeChoice===theme).querySelector('svg').cloneNode(true));}
- function open(v){menu.hidden=!v;trigger.setAttribute('aria-expanded',String(v));}
- trigger.addEventListener('click',()=>open(menu.hidden));choices.forEach(b=>b.addEventListener('click',()=>{theme=b.dataset.themeChoice;try{localStorage.setItem('madic-admin-theme',theme);}catch(e){}appearance();open(false);trigger.focus();}));
- document.addEventListener('click',e=>{if(!control.contains(e.target))open(false);});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){open(false);trigger.focus();}});media.addEventListener('change',appearance);window.addEventListener('storage',e=>{if(e.key==='madic-admin-theme'||e.key===null){theme=read();appearance();}});appearance();
-function translate(){const lang=root.lang.startsWith('en')?'en':'fr';trigger.title=lang==='en'?'Appearance':'Apparence';trigger.setAttribute('aria-label',trigger.title);choices.forEach((b,i)=>b.querySelector('span').textContent=(lang==='en'?['System','Light','Dark']:['Système','Clair','Sombre'])[i]);}
-new MutationObserver(translate).observe(root,{attributes:true,attributeFilter:['lang']});translate();
+(function () {
+  const root = document.documentElement;
+  const control = document.querySelector('.madic-theme-control');
+  const trigger = control.querySelector('.madic-theme-trigger');
+  const menu = control.querySelector('#madicThemeOptions');
+  const choices = Array.from(menu.querySelectorAll('[data-theme-choice]'));
+  const key = 'madic-admin-theme';
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+  const valid = value => ['system', 'light', 'dark'].includes(value) ? value : 'system';
+  function read() {
+    try { return valid(localStorage.getItem(key)); }
+    catch (_) { return 'system'; }
+  }
+  let theme = read();
+  function appearance() {
+    const resolved = theme === 'system' ? (media.matches ? 'dark' : 'light') : theme;
+    root.dataset.authTheme = resolved;
+    root.dataset.madicTheme = resolved;
+    root.dataset.madicAppearance = resolved;
+    choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme)));
+    const selected = choices.find(button => button.dataset.themeChoice === theme);
+    trigger.querySelector('svg').replaceWith(selected.querySelector('svg').cloneNode(true));
+  }
+  function open(value) {
+    menu.hidden = !value;
+    trigger.setAttribute('aria-expanded', String(value));
+  }
+  trigger.addEventListener('click', () => open(menu.hidden));
+  choices.forEach(button => button.addEventListener('click', () => {
+    theme = valid(button.dataset.themeChoice);
+    try { localStorage.setItem(key, theme); } catch (_) {}
+    appearance();
+    open(false);
+    trigger.focus();
+  }));
+  document.addEventListener('click', event => { if (!control.contains(event.target)) open(false); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !menu.hidden) { open(false); trigger.focus(); }
+  });
+  if (media.addEventListener) media.addEventListener('change', appearance);
+  else if (media.addListener) media.addListener(appearance);
+  window.addEventListener('pageshow', appearance);
+  window.addEventListener('focus', appearance);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) appearance(); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) { theme = read(); appearance(); }
+  });
+  appearance();
+  function translate() {
+    const en = root.lang.startsWith('en');
+    trigger.title = en ? 'Appearance' : 'Apparence';
+    trigger.setAttribute('aria-label', trigger.title);
+    choices.forEach((button, i) => button.querySelector('span').textContent = (en ? ['System', 'Light', 'Dark'] : ['Système', 'Clair', 'Sombre'])[i]);
+  }
+  new MutationObserver(translate).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  translate();
 })();
