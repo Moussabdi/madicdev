@@ -784,3 +784,8 @@ body > header.public-header > nav > .navlink {grid-column:2;grid-row:1;}
  body > header.public-header .madic-theme-trigger {width:40px;height:40px;}
  body > header.public-header .tarifs-lang-switch button {padding:7px 8px;min-width:0;}
 }
+
+.features .madic-feature-group th {background:var(--madic-sidebar);color:#FFFFFF;text-align:left;}
+.features tbody th[scope="row"] {background:var(--madic-surface);color:var(--madic-text);font-weight:600;text-align:left;}
+.features .madic-feature-included {color:var(--madic-text);font-weight:700;}
+.madic-feature-note {color:var(--madic-text-muted);font-size:.85rem;}
