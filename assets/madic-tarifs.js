@@ -119,74 +119,116 @@ applyTarifsLanguage(tarifsLanguage);
 
 (function () {
   const root = document.documentElement;
-  const control = document.querySelector('.madic-theme-control');
-  const trigger = control.querySelector('.madic-theme-trigger');
-  const menu = control.querySelector('#madicThemeOptions');
-  const choices = Array.from(menu.querySelectorAll('[data-theme-choice]'));
-  const key = 'madic-admin-theme';
-  const media = window.matchMedia('(prefers-color-scheme: dark)');
-  const valid = value => ['system', 'light', 'dark'].includes(value) ? value : 'system';
+  const control = document.querySelector(".madic-theme-control");
+  const trigger = control.querySelector(".madic-theme-trigger");
+  const menu = control.querySelector("#madicThemeOptions");
+  const choices = Array.from(menu.querySelectorAll("[data-theme-choice]"));
+  const key = "madic-admin-theme";
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const valid = (value) =>
+    ["system", "light", "dark"].includes(value) ? value : "system";
   function read() {
-    try { return valid(localStorage.getItem(key)); }
-    catch (_) { return 'system'; }
+    try {
+      return valid(localStorage.getItem(key));
+    } catch (_) {
+      return "system";
+    }
   }
   let theme = read();
   function appearance() {
-    const resolved = theme === 'system' ? (media.matches ? 'dark' : 'light') : theme;
+    const resolved =
+      theme === "system" ? (media.matches ? "dark" : "light") : theme;
     root.dataset.authTheme = resolved;
     root.dataset.madicTheme = resolved;
     root.dataset.madicAppearance = resolved;
-    choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme)));
-    const selected = choices.find(button => button.dataset.themeChoice === theme);
-    trigger.querySelector('svg').replaceWith(selected.querySelector('svg').cloneNode(true));
+    choices.forEach((button) =>
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.themeChoice === theme),
+      ),
+    );
+    const selected = choices.find(
+      (button) => button.dataset.themeChoice === theme,
+    );
+    trigger
+      .querySelector("svg")
+      .replaceWith(selected.querySelector("svg").cloneNode(true));
   }
   function open(value) {
     menu.hidden = !value;
-    trigger.setAttribute('aria-expanded', String(value));
+    trigger.setAttribute("aria-expanded", String(value));
   }
-  trigger.addEventListener('click', () => open(menu.hidden));
-  choices.forEach(button => button.addEventListener('click', () => {
-    theme = valid(button.dataset.themeChoice);
-    try { localStorage.setItem(key, theme); } catch (_) {}
-    appearance();
-    open(false);
-    trigger.focus();
-  }));
-  document.addEventListener('click', event => { if (!control.contains(event.target)) open(false); });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !menu.hidden) { open(false); trigger.focus(); }
+  trigger.addEventListener("click", () => open(menu.hidden));
+  choices.forEach((button) =>
+    button.addEventListener("click", () => {
+      theme = valid(button.dataset.themeChoice);
+      try {
+        localStorage.setItem(key, theme);
+      } catch (_) {}
+      appearance();
+      open(false);
+      trigger.focus();
+    }),
+  );
+  document.addEventListener("click", (event) => {
+    if (!control.contains(event.target)) open(false);
   });
-  if (media.addEventListener) media.addEventListener('change', appearance);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !menu.hidden) {
+      open(false);
+      trigger.focus();
+    }
+  });
+  if (media.addEventListener) media.addEventListener("change", appearance);
   else if (media.addListener) media.addListener(appearance);
-  window.addEventListener('pageshow', appearance);
-  window.addEventListener('focus', appearance);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) appearance(); });
-  window.addEventListener('storage', event => {
-    if (event.key === key || event.key === null) { theme = read(); appearance(); }
+  window.addEventListener("pageshow", appearance);
+  window.addEventListener("focus", appearance);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) appearance();
+  });
+  window.addEventListener("storage", (event) => {
+    if (event.key === key || event.key === null) {
+      theme = read();
+      appearance();
+    }
   });
   appearance();
   function translate() {
-    const en = root.lang.startsWith('en');
-    trigger.title = en ? 'Appearance' : 'Apparence';
-    trigger.setAttribute('aria-label', trigger.title);
-    choices.forEach((button, i) => button.querySelector('span').textContent = (en ? ['System', 'Light', 'Dark'] : ['Système', 'Clair', 'Sombre'])[i]);
+    const en = root.lang.startsWith("en");
+    trigger.title = en ? "Appearance" : "Apparence";
+    trigger.setAttribute("aria-label", trigger.title);
+    choices.forEach(
+      (button, i) =>
+        (button.querySelector("span").textContent = (
+          en ? ["System", "Light", "Dark"] : ["Système", "Clair", "Sombre"]
+        )[i]),
+    );
   }
-  new MutationObserver(translate).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  new MutationObserver(translate).observe(root, {
+    attributes: true,
+    attributeFilter: ["lang"],
+  });
   translate();
 })();
 
 // Comparison filter; independent of billing and appearance.
 (function () {
-  const filter = document.getElementById('madic-differences');
-  const rows = Array.from(document.querySelectorAll('.features tbody tr'));
-  filter.addEventListener('change', () => {
+  const filter = document.getElementById("madic-differences");
+  const rows = Array.from(document.querySelectorAll(".features tbody tr"));
+  filter.addEventListener("change", () => {
     let group = null;
-    rows.forEach(row => {
-      if (row.classList.contains('madic-feature-group')) {
-        group = row; group.hidden = filter.checked; return;
+    rows.forEach((row) => {
+      if (row.classList.contains("madic-feature-group")) {
+        group = row;
+        group.hidden = filter.checked;
+        return;
       }
-      const values = Array.from(row.querySelectorAll('td'), cell => cell.dataset.fr || cell.textContent.trim());
-      row.hidden = filter.checked && values.every(value => value === values[0]);
+      const values = Array.from(
+        row.querySelectorAll("td"),
+        (cell) => cell.dataset.fr || cell.textContent.trim(),
+      );
+      row.hidden =
+        filter.checked && values.every((value) => value === values[0]);
       if (!row.hidden && group) group.hidden = false;
     });
   });

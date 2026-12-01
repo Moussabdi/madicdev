@@ -971,8 +971,10 @@
       )
         set(false, true);
     });
-    if (typeof mobile.addEventListener === "function") mobile.addEventListener("change", () => set(false));
-    else if (typeof mobile.addListener === "function") mobile.addListener(() => set(false));
+    if (typeof mobile.addEventListener === "function")
+      mobile.addEventListener("change", () => set(false));
+    else if (typeof mobile.addListener === "function")
+      mobile.addListener(() => set(false));
     const lang = () => {
       const en = document.documentElement.lang.startsWith("en");
       trigger.setAttribute("aria-label", en ? "Open menu" : "Ouvrir le menu");
@@ -1113,7 +1115,8 @@
         trigger.focus();
       }
     });
-    if (typeof media.addEventListener === "function") media.addEventListener("change", render);
+    if (typeof media.addEventListener === "function")
+      media.addEventListener("change", render);
     else if (typeof media.addListener === "function") media.addListener(render);
     const refreshAppearance = () => {
       if (theme === "system") render();
@@ -1128,7 +1131,10 @@
       attributeFilter: ["lang"],
     });
     window.addEventListener("storage", (e) => {
-      if (e.key === null || ["madic-admin-sidebar", "madic-admin-theme"].includes(e.key)) {
+      if (
+        e.key === null ||
+        ["madic-admin-sidebar", "madic-admin-theme"].includes(e.key)
+      ) {
         compact = read("madic-admin-sidebar", "expanded") === "collapsed";
         theme = read("madic-admin-theme", "system");
         if (!["system", "light", "dark"].includes(theme)) theme = "system";

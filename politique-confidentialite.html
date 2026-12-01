@@ -10,7 +10,8 @@
     />
     <title
       data-en="Privacy Policy | MADIC Portal"
-      data-fr="Politique de confidentialité | MADIC Portail">
+      data-fr="Politique de confidentialité | MADIC Portail"
+    >
       Politique de confidentialité | MADIC Portail
     </title>
     <link href="img/favicon.png" rel="icon" />
@@ -20,20 +21,47 @@
   <body>
     <header>
       <div class="top">
-<a class="brand" href="index.html">MADI<span>C
+        <a class="brand" href="index.html"
+          >MADI<span>C </span>
 
-</span>
-
-<small data-fr="PORTAIL" data-en="PORTAL">PORTAIL</small></a>
-<a class="home" data-fr="Accueil" data-en="Home" href="index.html">Accueil</a>
-<div class="languages" role="group" aria-label="Langue / Language"><button id="fr" type="button" aria-pressed="true">FR</button><button id="en" type="button" aria-pressed="false">EN</button></div>
-<div class="madic-theme-control">
+          <small data-fr="PORTAIL" data-en="PORTAL">PORTAIL</small></a
+        >
+        <a class="home" data-fr="Accueil" data-en="Home" href="index.html"
+          >Accueil</a
+        >
+        <div class="languages" role="group" aria-label="Langue / Language">
+          <button id="fr" type="button" aria-pressed="true">FR</button
+          ><button id="en" type="button" aria-pressed="false">EN</button>
+        </div>
+        <div class="madic-theme-control">
+          <button
+            type="button"
+            class="madic-theme-trigger"
+            aria-expanded="false"
+            aria-controls="madicThemeOptions"
+            aria-label="Apparence"
+          >
+            <svg
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 3v18m0-16 7 7m-7-1 6 6" />
+            </svg>
+          </button>
+          <div id="madicThemeOptions" hidden>
             <button
               type="button"
-              class="madic-theme-trigger"
-              aria-expanded="false"
-              aria-controls="madicThemeOptions"
-              aria-label="Apparence">
+              data-theme-choice="system"
+              aria-pressed="false"
+            >
               <svg
                 aria-hidden="true"
                 width="20"
@@ -43,89 +71,61 @@
                 stroke="currentColor"
                 stroke-width="1.7"
                 stroke-linecap="round"
-                stroke-linejoin="round">
+                stroke-linejoin="round"
+              >
                 <circle cx="12" cy="12" r="9" />
                 <path d="M12 3v18m0-16 7 7m-7-1 6 6" />
+              </svg>
 
-</svg>
+              <span>Système </span></button
+            ><button
+              type="button"
+              data-theme-choice="light"
+              aria-pressed="false"
+            >
+              <svg
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"
+                />
+              </svg>
 
-</button>
-            <div id="madicThemeOptions" hidden>
-              <button
-                type="button"
-                data-theme-choice="system"
-                aria-pressed="false">
-                <svg
-                  aria-hidden="true"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M12 3v18m0-16 7 7m-7-1 6 6" />
+              <span>Clair </span></button
+            ><button
+              type="button"
+              data-theme-choice="dark"
+              aria-pressed="false"
+            >
+              <svg
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z" />
+              </svg>
 
-</svg>
-
-<span>Système
-
-</span>
-
-</button><button
-                type="button"
-                data-theme-choice="light"
-                aria-pressed="false">
-                <svg
-                  aria-hidden="true"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="4" />
-                  <path
-                    d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"
-                  />
-
-</svg>
-
-<span>Clair
-
-</span>
-
-</button><button
-                type="button"
-                data-theme-choice="dark"
-                aria-pressed="false">
-                <svg
-                  aria-hidden="true"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z" />
-
-</svg>
-
-<span>Sombre
-
-</span>
-
-</button>
-            </div>
+              <span>Sombre </span>
+            </button>
           </div>
-</div>
-<div class="hero" data-lang="fr" lang="fr-CA">
+        </div>
+      </div>
+      <div class="hero" data-lang="fr" lang="fr-CA">
         <div class="eyebrow">La confidentialité, au fil de votre parcours</div>
         <h1>Vos renseignements méritent des explications claires.</h1>
         <p>
@@ -164,8 +164,7 @@
             ><a href="#fr-8">Consulter, corriger ou questionner</a
             ><a href="#fr-9">Les personnes liées à votre demande</a
             ><a href="#fr-10">Hébergement, frontières et incidents</a
-            ><a href="#fr-11"
-              >Faire évoluer cette politique et nous joindre</a>
+            ><a href="#fr-11">Faire évoluer cette politique et nous joindre</a>
           </nav>
           <article class="content">
             <section id="fr-1">
@@ -387,8 +386,7 @@
           <nav aria-label="Contents" class="toc">
             <h2>On this page</h2>
             <a href="#en-1">MADIC and the services covered</a
-            ><a href="#en-2"
-              >Information involved in an immigration matter</a
+            ><a href="#en-2">Information involved in an immigration matter</a
             ><a href="#en-3">How information helps us deliver services</a
             ><a href="#en-4">Access follows responsibility</a
             ><a href="#en-5">MADIC on Android devices</a
@@ -599,7 +597,8 @@
               <div
                 class="madic-footer-subtitle"
                 data-en="MAD Immigration Canadienne"
-                data-fr="MAD Immigration Canadienne">
+                data-fr="MAD Immigration Canadienne"
+              >
                 MAD Immigration Canadienne
               </div>
             </div>
@@ -607,7 +606,8 @@
           <p
             class="madic-footer-desc"
             data-en="A digital platform for Canadian immigration professionals and their clients."
-            data-fr="Une plateforme numérique pour les professionnels de l'immigration canadienne et leurs clients.">
+            data-fr="Une plateforme numérique pour les professionnels de l'immigration canadienne et leurs clients."
+          >
             Une plateforme numérique pour les professionnels de l'immigration
             canadienne et leurs clients.
           </p>
@@ -619,28 +619,28 @@
             data-en="Privacy policy"
             data-fr="Confidentialité"
             href="politique-confidentialite.html"
-            >Confidentialité</a>
+            >Confidentialité</a
+          >
           <a
             href="conditions-utilisation.html"
             data-en="Terms of use"
             data-fr="Conditions d'utilisation"
-            >Conditions d'utilisation</a>
+            >Conditions d'utilisation</a
+          >
           <span
             class="madic-footer-unavailable"
             data-en="Contact"
             data-fr="Contact"
             title="Page à venir / Page coming soon"
             >Contact
-</span>
-
+          </span>
         </nav>
       </div>
       <div class="madic-footer-bottom">
         © 2026 MAD Immigration Canadienne (MADIC) Inc.
         <span data-en="All rights reserved." data-fr="Tous droits réservés."
           >Tous droits réservés.
-</span>
-
+        </span>
       </div>
     </footer>
     <script defer="" src="assets/politique-confidentialite.js"></script>

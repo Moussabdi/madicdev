@@ -908,7 +908,8 @@ window.getMadicSupabase = function () {
   function render() {
     if (observer) observer.disconnect();
     const nextLang = lang === "en" ? "en-CA" : "fr-CA";
-    if (document.documentElement.lang !== nextLang) document.documentElement.lang = nextLang;
+    if (document.documentElement.lang !== nextLang)
+      document.documentElement.lang = nextLang;
     const pageTitle = document.querySelector("title[data-fr][data-en]");
     if (pageTitle)
       document.title = pageTitle.getAttribute(
@@ -1778,8 +1779,21 @@ window.getMadicSupabase = function () {
       const drawer = document.getElementById("madicPhoneDrawer");
       const anchor = trigger.getBoundingClientRect();
       const edge = drawer.getBoundingClientRect().right;
-      menu.style.setProperty("--madic-popup-x", Math.max(8, Math.min(edge + 4, innerWidth - menu.offsetWidth - 8)) + "px");
-      menu.style.setProperty("--madic-popup-y", Math.max(8, Math.min(anchor.bottom - menu.offsetHeight, innerHeight - menu.offsetHeight - 8)) + "px");
+      menu.style.setProperty(
+        "--madic-popup-x",
+        Math.max(8, Math.min(edge + 4, innerWidth - menu.offsetWidth - 8)) +
+          "px",
+      );
+      menu.style.setProperty(
+        "--madic-popup-y",
+        Math.max(
+          8,
+          Math.min(
+            anchor.bottom - menu.offsetHeight,
+            innerHeight - menu.offsetHeight - 8,
+          ),
+        ) + "px",
+      );
     };
     const open = (v) => {
       if (menu.hasAttribute("popover")) {
@@ -1794,13 +1808,18 @@ window.getMadicSupabase = function () {
       }
       trigger.setAttribute("aria-expanded", String(v));
     };
-    if (typeof phone.addEventListener === "function") phone.addEventListener("change", () => open(false));
-    else if (typeof phone.addListener === "function") phone.addListener(() => open(false));
+    if (typeof phone.addEventListener === "function")
+      phone.addEventListener("change", () => open(false));
+    else if (typeof phone.addListener === "function")
+      phone.addListener(() => open(false));
     window.addEventListener("resize", positionMenu);
-    document.getElementById("madicPhoneDrawer").addEventListener("scroll", positionMenu);
+    document
+      .getElementById("madicPhoneDrawer")
+      .addEventListener("scroll", positionMenu);
     new MutationObserver(() => {
-      if (phone.matches && !body.classList.contains("madic-phone-open")) open(false);
-    }).observe(body, {attributes:true, attributeFilter:["class"]});
+      if (phone.matches && !body.classList.contains("madic-phone-open"))
+        open(false);
+    }).observe(body, { attributes: true, attributeFilter: ["class"] });
 
     collapse.addEventListener("click", () => {
       open(false);
@@ -1827,7 +1846,8 @@ window.getMadicSupabase = function () {
         trigger.focus();
       }
     });
-    if (typeof media.addEventListener === "function") media.addEventListener("change", render);
+    if (typeof media.addEventListener === "function")
+      media.addEventListener("change", render);
     else if (typeof media.addListener === "function") media.addListener(render);
     const refreshTheme = () => {
       theme = read("madic-admin-theme", theme);
@@ -1846,7 +1866,10 @@ window.getMadicSupabase = function () {
       attributeFilter: ["lang"],
     });
     window.addEventListener("storage", (e) => {
-      if (e.key === null || ["madic-cric-sidebar", "madic-admin-theme"].includes(e.key)) {
+      if (
+        e.key === null ||
+        ["madic-cric-sidebar", "madic-admin-theme"].includes(e.key)
+      ) {
         compact = read("madic-cric-sidebar", "expanded") === "collapsed";
         theme = read("madic-admin-theme", "system");
         if (!["system", "light", "dark"].includes(theme)) theme = "system";

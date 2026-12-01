@@ -176,8 +176,10 @@
       )
         set(false, true);
     });
-    if (typeof mobile.addEventListener === "function") mobile.addEventListener("change", () => set(false));
-    else if (typeof mobile.addListener === "function") mobile.addListener(() => set(false));
+    if (typeof mobile.addEventListener === "function")
+      mobile.addEventListener("change", () => set(false));
+    else if (typeof mobile.addListener === "function")
+      mobile.addListener(() => set(false));
     const lang = () => {
       const en = document.documentElement.lang.startsWith("en");
       trigger.setAttribute("aria-label", en ? "Open menu" : "Ouvrir le menu");
@@ -274,8 +276,21 @@
       const drawer = document.getElementById("madicPhoneDrawer");
       const anchor = trigger.getBoundingClientRect();
       const edge = drawer.getBoundingClientRect().right;
-      menu.style.setProperty("--madic-popup-x", Math.max(8, Math.min(edge + 4, innerWidth - menu.offsetWidth - 8)) + "px");
-      menu.style.setProperty("--madic-popup-y", Math.max(8, Math.min(anchor.bottom - menu.offsetHeight, innerHeight - menu.offsetHeight - 8)) + "px");
+      menu.style.setProperty(
+        "--madic-popup-x",
+        Math.max(8, Math.min(edge + 4, innerWidth - menu.offsetWidth - 8)) +
+          "px",
+      );
+      menu.style.setProperty(
+        "--madic-popup-y",
+        Math.max(
+          8,
+          Math.min(
+            anchor.bottom - menu.offsetHeight,
+            innerHeight - menu.offsetHeight - 8,
+          ),
+        ) + "px",
+      );
     };
     const open = (v) => {
       if (menu.hasAttribute("popover")) {
@@ -290,13 +305,18 @@
       }
       trigger.setAttribute("aria-expanded", String(v));
     };
-    if (typeof phone.addEventListener === "function") phone.addEventListener("change", () => open(false));
-    else if (typeof phone.addListener === "function") phone.addListener(() => open(false));
+    if (typeof phone.addEventListener === "function")
+      phone.addEventListener("change", () => open(false));
+    else if (typeof phone.addListener === "function")
+      phone.addListener(() => open(false));
     window.addEventListener("resize", positionMenu);
-    document.getElementById("madicPhoneDrawer").addEventListener("scroll", positionMenu);
+    document
+      .getElementById("madicPhoneDrawer")
+      .addEventListener("scroll", positionMenu);
     new MutationObserver(() => {
-      if (phone.matches && !body.classList.contains("madic-phone-open")) open(false);
-    }).observe(body, {attributes:true, attributeFilter:["class"]});
+      if (phone.matches && !body.classList.contains("madic-phone-open"))
+        open(false);
+    }).observe(body, { attributes: true, attributeFilter: ["class"] });
     collapse.addEventListener("click", () => {
       open(false);
       compact = !compact;
@@ -322,10 +342,13 @@
         trigger.focus();
       }
     });
-    if (typeof media.addEventListener === "function") media.addEventListener("change", render);
+    if (typeof media.addEventListener === "function")
+      media.addEventListener("change", render);
     else if (typeof media.addListener === "function") media.addListener(render);
     const refreshTheme = () => {
-      try { theme = localStorage.getItem("madic-admin-theme") || "system"; } catch {}
+      try {
+        theme = localStorage.getItem("madic-admin-theme") || "system";
+      } catch {}
       if (!["system", "light", "dark"].includes(theme)) theme = "system";
       render();
     };
@@ -341,7 +364,10 @@
       attributeFilter: ["lang"],
     });
     window.addEventListener("storage", (e) => {
-      if (e.key === null || ["madic-cric-sidebar", "madic-admin-theme"].includes(e.key)) {
+      if (
+        e.key === null ||
+        ["madic-cric-sidebar", "madic-admin-theme"].includes(e.key)
+      ) {
         compact = read("madic-cric-sidebar", "expanded") === "collapsed";
         theme = read("madic-admin-theme", "system");
         if (!["system", "light", "dark"].includes(theme)) theme = "system";

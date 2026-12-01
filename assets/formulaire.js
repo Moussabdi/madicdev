@@ -1020,16 +1020,25 @@ const profileIrccEnglish = Object.freeze({
     if (result.error) throw result.error;
     profile = result.data;
     if (profile) {
-    const accountLabel = document.querySelector('.madic-client-account-label');
-    if (accountLabel) {
-      const name = [profile.first_name, profile.last_name].filter(Boolean).join(' ');
-      if (name) { accountLabel.dataset.clientName = name; accountLabel.textContent = name; accountLabel.title = name; }
-    }
-    const accountNumber = document.querySelector('.madic-account-number');
-    const number = profile.client_number ?? profile.client_code;
-    if (accountNumber && number) { accountNumber.textContent = String(number); accountNumber.hidden = false; }
-
-
+      const accountLabel = document.querySelector(
+        ".madic-client-account-label",
+      );
+      if (accountLabel) {
+        const name = [profile.first_name, profile.last_name]
+          .filter(Boolean)
+          .join(" ");
+        if (name) {
+          accountLabel.dataset.clientName = name;
+          accountLabel.textContent = name;
+          accountLabel.title = name;
+        }
+      }
+      const accountNumber = document.querySelector(".madic-account-number");
+      const number = profile.client_number ?? profile.client_code;
+      if (accountNumber && number) {
+        accountNumber.textContent = String(number);
+        accountNumber.hidden = false;
+      }
     }
   } catch (e) {
     message("Profil indisponible : " + e.message, true);
@@ -2437,7 +2446,8 @@ const profileIrccEnglish = Object.freeze({
         ? "Search your space..."
         : "Rechercher dans votre espace...";
       search.querySelector("button").textContent = en ? "Search" : "Rechercher";
-      const accountLabel=account.querySelector('.madic-client-account-label'); accountLabel.textContent=accountLabel.dataset.clientName || 'Client';
+      const accountLabel = account.querySelector(".madic-client-account-label");
+      accountLabel.textContent = accountLabel.dataset.clientName || "Client";
       drawer.querySelector(".madic-side-brand strong").textContent = en
         ? "MADIC PORTAL"
         : "MADIC PORTAIL";
@@ -2465,11 +2475,147 @@ const profileIrccEnglish = Object.freeze({
 })();
 
 /* MADIC client: display preferences, independent of business logic. */
-(()=>{function init(){const d=document.querySelector('#madicClientDrawer'),c=d?.querySelector('.madic-collapse'),t=d?.querySelector('.madic-theme-trigger'),m=d?.querySelector('#madicThemeOptions');if(!c||!t||!m)return;
-const read=(k,v)=>{try{return localStorage.getItem(k)||v}catch{return v}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};let compact=read('madic-client-sidebar','expanded')==='compact',theme=read('madic-admin-theme','light');const media=matchMedia('(prefers-color-scheme:dark)');
-function close(){if(m.matches(':popover-open'))m.hidePopover();m.hidden=true;t.setAttribute('aria-expanded','false')}
-function apply(){document.body.classList.toggle('madic-client-compact',compact);c.setAttribute('aria-expanded',String(!compact));const en=document.documentElement.lang.startsWith('en');c.title=c.ariaLabel=compact?(en?'Expand menu':'Développer le menu'):(en?'Collapse menu':'Réduire le menu');c.querySelector('span').textContent=c.title;t.ariaLabel=en?'Appearance':'Apparence';document.documentElement.dataset.madicTheme=theme==='system'?(media.matches?'dark':'light'):theme;m.querySelectorAll('[data-theme-choice]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.themeChoice===theme));b.querySelector('span').textContent=({system:en?'System':'Système',light:en?'Light':'Clair',dark:en?'Dark':'Sombre'})[b.dataset.themeChoice]});}
-c.addEventListener('click',()=>{close();compact=!compact;save('madic-client-sidebar',compact?'compact':'expanded');apply()});t.addEventListener('click',()=>{if(!m.hidden){close();return}m.hidden=false;m.setAttribute('popover','manual');m.showPopover();const a=t.getBoundingClientRect(),r=d.getBoundingClientRect();m.style.setProperty('--madic-popup-x',Math.max(4,Math.min(compact?r.right+4:r.left+8,innerWidth-160))+'px');m.style.setProperty('--madic-popup-y',Math.max(4,Math.min(a.bottom-m.offsetHeight,innerHeight-m.offsetHeight-4))+'px');t.setAttribute('aria-expanded','true')});m.addEventListener('click',e=>{const b=e.target.closest('[data-theme-choice]');if(b){theme=b.dataset.themeChoice;save('madic-admin-theme',theme);apply();close()}});document.addEventListener('click',e=>{if(!m.contains(e.target)&&!t.contains(e.target))close()});window.addEventListener('resize',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){close();e.stopImmediatePropagation()}},true);media.addEventListener('change',apply);new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});apply();}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
+(() => {
+  function init() {
+    const d = document.querySelector("#madicClientDrawer"),
+      c = d?.querySelector(".madic-collapse"),
+      t = d?.querySelector(".madic-theme-trigger"),
+      m = d?.querySelector("#madicThemeOptions");
+    if (!c || !t || !m) return;
+    const read = (k, v) => {
+        try {
+          return localStorage.getItem(k) || v;
+        } catch {
+          return v;
+        }
+      },
+      save = (k, v) => {
+        try {
+          localStorage.setItem(k, v);
+        } catch {}
+      };
+    let compact = read("madic-client-sidebar", "expanded") === "compact",
+      theme = read("madic-admin-theme", "light");
+    const media = matchMedia("(prefers-color-scheme:dark)");
+    function close() {
+      if (m.matches(":popover-open")) m.hidePopover();
+      m.hidden = true;
+      t.setAttribute("aria-expanded", "false");
+    }
+    function apply() {
+      document.body.classList.toggle("madic-client-compact", compact);
+      c.setAttribute("aria-expanded", String(!compact));
+      const en = document.documentElement.lang.startsWith("en");
+      c.title = c.ariaLabel = compact
+        ? en
+          ? "Expand menu"
+          : "Développer le menu"
+        : en
+          ? "Collapse menu"
+          : "Réduire le menu";
+      c.querySelector("span").textContent = c.title;
+      t.ariaLabel = en ? "Appearance" : "Apparence";
+      document.documentElement.dataset.madicTheme =
+        theme === "system" ? (media.matches ? "dark" : "light") : theme;
+      m.querySelectorAll("[data-theme-choice]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.dataset.themeChoice === theme));
+        b.querySelector("span").textContent = {
+          system: en ? "System" : "Système",
+          light: en ? "Light" : "Clair",
+          dark: en ? "Dark" : "Sombre",
+        }[b.dataset.themeChoice];
+      });
+    }
+    c.addEventListener("click", () => {
+      close();
+      compact = !compact;
+      save("madic-client-sidebar", compact ? "compact" : "expanded");
+      apply();
+    });
+    t.addEventListener("click", () => {
+      if (!m.hidden) {
+        close();
+        return;
+      }
+      m.hidden = false;
+      m.setAttribute("popover", "manual");
+      m.showPopover();
+      const a = t.getBoundingClientRect(),
+        r = d.getBoundingClientRect();
+      m.style.setProperty(
+        "--madic-popup-x",
+        Math.max(
+          4,
+          Math.min(compact ? r.right + 4 : r.left + 8, innerWidth - 160),
+        ) + "px",
+      );
+      m.style.setProperty(
+        "--madic-popup-y",
+        Math.max(
+          4,
+          Math.min(a.bottom - m.offsetHeight, innerHeight - m.offsetHeight - 4),
+        ) + "px",
+      );
+      t.setAttribute("aria-expanded", "true");
+    });
+    m.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-theme-choice]");
+      if (b) {
+        theme = b.dataset.themeChoice;
+        save("madic-admin-theme", theme);
+        apply();
+        close();
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (!m.contains(e.target) && !t.contains(e.target)) close();
+    });
+    window.addEventListener("resize", close);
+    document.addEventListener(
+      "keydown",
+      (e) => {
+        if (e.key === "Escape" && !m.hidden) {
+          close();
+          e.stopImmediatePropagation();
+        }
+      },
+      true,
+    );
+    media.addEventListener("change", apply);
+    new MutationObserver(apply).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["lang"],
+    });
+    apply();
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
 
 /* MADIC - translation of sidebar subtitle only. */
-(()=>{const update=()=>{const el=document.querySelector('.madic-side-brand small');if(el){const value=document.documentElement.lang.toLowerCase().startsWith('en')?'Client space':'Espace client';if(el.textContent!==value)el.textContent=value;}};new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});const subtitle=document.querySelector('.madic-side-brand small');if(subtitle)new MutationObserver(update).observe(subtitle,{childList:true,characterData:true,subtree:true});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',update,{once:true});else update();})();
+(() => {
+  const update = () => {
+    const el = document.querySelector(".madic-side-brand small");
+    if (el) {
+      const value = document.documentElement.lang.toLowerCase().startsWith("en")
+        ? "Client space"
+        : "Espace client";
+      if (el.textContent !== value) el.textContent = value;
+    }
+  };
+  new MutationObserver(update).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"],
+  });
+  const subtitle = document.querySelector(".madic-side-brand small");
+  if (subtitle)
+    new MutationObserver(update).observe(subtitle, {
+      childList: true,
+      characterData: true,
+      subtree: true,
+    });
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", update, { once: true });
+  else update();
+})();

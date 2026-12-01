@@ -1,76 +1,432 @@
 @layer madicDesktopAppearance {
-@media(min-width:901px){
-html body.madic-sidebar-compact #madicPhoneDrawer #madicThemeOptions:popover-open {
-position:fixed!important; inset:auto!important; left:var(--madic-popup-x)!important; top:var(--madic-popup-y)!important; margin:0!important; width:156px!important; min-width:0!important; max-width:calc(100vw - 90px)!important; max-height:calc(100dvh - 16px)!important; overflow-y:auto!important; box-sizing:border-box!important;
+  @media (min-width: 901px) {
+    html
+      body.madic-sidebar-compact
+      #madicPhoneDrawer
+      #madicThemeOptions:popover-open {
+      position: fixed !important;
+      inset: auto !important;
+      left: var(--madic-popup-x) !important;
+      top: var(--madic-popup-y) !important;
+      margin: 0 !important;
+      width: 156px !important;
+      min-width: 0 !important;
+      max-width: calc(100vw - 90px) !important;
+      max-height: calc(100dvh - 16px) !important;
+      overflow-y: auto !important;
+      box-sizing: border-box !important;
+    }
+    #madicThemeOptions::backdrop {
+      background: transparent !important;
+      pointer-events: none !important;
+    }
+  }
 }
-#madicThemeOptions::backdrop {background:transparent!important;pointer-events:none!important;}
-}}
-@layer madicShadeFix { @media(max-width:900px) { html body.madic-unified[data-page="messagerie-cric"] .madic-phone-shade {display:none!important;pointer-events:none!important;} html body.madic-unified[data-page="messagerie-cric"].madic-phone-open:not(.madic-sidebar-compact) .madic-phone-shade:not([hidden]) {display:block!important;pointer-events:auto!important;position:fixed!important;inset:0!important;z-index:10001!important;background:rgba(15,23,42,.6)!important;} } }
+@layer madicShadeFix {
+  @media (max-width: 900px) {
+    html body.madic-unified[data-page="messagerie-cric"] .madic-phone-shade {
+      display: none !important;
+      pointer-events: none !important;
+    }
+    html
+      body.madic-unified[data-page="messagerie-cric"].madic-phone-open:not(
+        .madic-sidebar-compact
+      )
+      .madic-phone-shade:not([hidden]) {
+      display: block !important;
+      pointer-events: auto !important;
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 10001 !important;
+      background: rgba(15, 23, 42, 0.6) !important;
+    }
+  }
+}
 @layer madicFinalNav {
-body.madic-unified[data-page="messagerie-cric"] #madicPhoneDrawer .madic-display-tools {display:flex!important;visibility:visible!important;flex-shrink:0!important;}
-body.madic-unified[data-page="messagerie-cric"] #madicPhoneDrawer .madic-collapse {display:flex!important;visibility:visible!important;}
-body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact #madicPhoneDrawer :is(nav a > span,.madic-unified-brand > span:not(.madic-unified-monogram),.madic-collapse span) {display:none!important;}
-body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact #madicPhoneDrawer .madic-unified-monogram {display:flex!important;}
-body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact #madicPhoneDrawer nav a {gap:0!important;justify-content:center!important;}
-body.madic-unified[data-page="messagerie-cric"] #madicPhoneDrawer nav a {background:transparent!important;box-shadow:none!important;border-color:transparent!important;}
-body.madic-unified[data-page="messagerie-cric"] #madicPhoneDrawer nav a[aria-current="page"] {background:var(--madic-accent)!important;}
-body.madic-unified[data-page="messagerie-cric"] #madicPhoneDrawer nav a::before,body.madic-unified[data-page="messagerie-cric"] #madicPhoneDrawer nav a::after {content:none!important;}
-@media(max-width:900px) {
-body.madic-unified[data-page="messagerie-cric"] #madicPhoneDrawer {display:flex!important;flex-direction:column!important;position:fixed!important;inset:0 auto 0 0!important;height:100dvh!important;width:min(280px,85vw)!important;min-width:0!important;max-width:min(280px,85vw)!important;overflow-y:auto!important;transform:translateX(-105%)!important;visibility:hidden!important;z-index:10002!important;}
-body.madic-unified[data-page="messagerie-cric"].madic-phone-open #madicPhoneDrawer {transform:none!important;visibility:visible!important;}
-body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact #madicPhoneDrawer {width:76px!important;min-width:76px!important;max-width:76px!important;overflow:hidden!important;}
-body.madic-unified[data-page="messagerie-cric"] #madicPhoneDrawer > nav {flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;}
-body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact #madicPhoneDrawer > nav {overflow:hidden!important;flex-direction:column!important;}
-body.madic-unified[data-page="messagerie-cric"] #madicPhoneDrawer > .madic-unified-foot {display:none!important;}
-body.madic-unified[data-page="messagerie-cric"] #madicPhoneDrawer > .madic-display-tools {position:static!important;margin-top:auto!important;}
-body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact .madic-phone-shade {display:none!important;}
-}
+  body.madic-unified[data-page="messagerie-cric"]
+    #madicPhoneDrawer
+    .madic-display-tools {
+    display: flex !important;
+    visibility: visible !important;
+    flex-shrink: 0 !important;
+  }
+  body.madic-unified[data-page="messagerie-cric"]
+    #madicPhoneDrawer
+    .madic-collapse {
+    display: flex !important;
+    visibility: visible !important;
+  }
+  body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact
+    #madicPhoneDrawer
+    :is(
+      nav a > span,
+      .madic-unified-brand > span:not(.madic-unified-monogram),
+      .madic-collapse span
+    ) {
+    display: none !important;
+  }
+  body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact
+    #madicPhoneDrawer
+    .madic-unified-monogram {
+    display: flex !important;
+  }
+  body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact
+    #madicPhoneDrawer
+    nav
+    a {
+    gap: 0 !important;
+    justify-content: center !important;
+  }
+  body.madic-unified[data-page="messagerie-cric"] #madicPhoneDrawer nav a {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+  }
+  body.madic-unified[data-page="messagerie-cric"]
+    #madicPhoneDrawer
+    nav
+    a[aria-current="page"] {
+    background: var(--madic-accent) !important;
+  }
+  body.madic-unified[data-page="messagerie-cric"]
+    #madicPhoneDrawer
+    nav
+    a::before,
+  body.madic-unified[data-page="messagerie-cric"]
+    #madicPhoneDrawer
+    nav
+    a::after {
+    content: none !important;
+  }
+  @media (max-width: 900px) {
+    body.madic-unified[data-page="messagerie-cric"] #madicPhoneDrawer {
+      display: flex !important;
+      flex-direction: column !important;
+      position: fixed !important;
+      inset: 0 auto 0 0 !important;
+      height: 100dvh !important;
+      width: min(280px, 85vw) !important;
+      min-width: 0 !important;
+      max-width: min(280px, 85vw) !important;
+      overflow-y: auto !important;
+      transform: translateX(-105%) !important;
+      visibility: hidden !important;
+      z-index: 10002 !important;
+    }
+    body.madic-unified[data-page="messagerie-cric"].madic-phone-open
+      #madicPhoneDrawer {
+      transform: none !important;
+      visibility: visible !important;
+    }
+    body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact
+      #madicPhoneDrawer {
+      width: 76px !important;
+      min-width: 76px !important;
+      max-width: 76px !important;
+      overflow: hidden !important;
+    }
+    body.madic-unified[data-page="messagerie-cric"] #madicPhoneDrawer > nav {
+      flex: 1 1 0 !important;
+      min-height: 0 !important;
+      overflow-y: auto !important;
+    }
+    body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact
+      #madicPhoneDrawer
+      > nav {
+      overflow: hidden !important;
+      flex-direction: column !important;
+    }
+    body.madic-unified[data-page="messagerie-cric"]
+      #madicPhoneDrawer
+      > .madic-unified-foot {
+      display: none !important;
+    }
+    body.madic-unified[data-page="messagerie-cric"]
+      #madicPhoneDrawer
+      > .madic-display-tools {
+      position: static !important;
+      margin-top: auto !important;
+    }
+    body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact
+      .madic-phone-shade {
+      display: none !important;
+    }
+  }
 }
 
 /* MADIC: compact mobile drawer, fit all controls within viewport. */
 @layer madicMobileFit {
-@media(max-width:900px){
-html body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact #madicPhoneDrawer {box-sizing:border-box !important; height:100dvh !important; max-height:100dvh !important; min-height:0 !important; overflow:hidden !important; scrollbar-width:none !important; padding:4px 8px !important; gap:0 !important; display:flex !important; flex-direction:column !important; justify-content:flex-start !important; align-items:center !important;} 
-html body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact #madicPhoneDrawer::-webkit-scrollbar {display:none !important;} 
-html body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact #madicPhoneDrawer > .madic-phone-close {position:static !important; flex:0 0 32px !important; width:40px !important; height:32px !important; min-height:0 !important; margin:0 !important; padding:0 !important; align-self:center !important;} 
-html body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact #madicPhoneDrawer > .madic-unified-brand {flex:0 0 auto !important; height:clamp(30px,7dvh,54px) !important; min-height:0 !important; margin:0 !important; padding:0 !important; width:100% !important; align-items:center !important; justify-content:center !important;} 
-html body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact #madicPhoneDrawer .madic-unified-monogram {width:32px !important; height:32px !important; min-height:0 !important; margin:0 !important; padding:0 !important;} 
-html body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact #madicPhoneDrawer > .madic-cric-new-nav {display:flex !important; flex:1 1 0 !important; min-height:0 !important; height:auto !important; max-height:none !important; width:100% !important; margin:0 !important; padding:0 !important; gap:0 !important; justify-content:space-evenly !important; overflow:hidden !important;} 
-html body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact #madicPhoneDrawer > .madic-cric-new-nav > a {flex:1 1 0 !important; min-height:0 !important; height:auto !important; max-height:52px !important; margin:0 !important; padding:0 !important; width:100% !important; align-items:center !important; justify-content:center !important;} 
-html body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact #madicPhoneDrawer > .madic-cric-new-nav > .madic-nav-divider {flex:0 0 1px !important; height:1px !important; min-height:0 !important; margin:2px 0 !important; padding:0 !important; width:100% !important;} 
-html body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact #madicPhoneDrawer > .madic-unified-foot {display:none !important;} 
-html body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact #madicPhoneDrawer > .madic-display-tools {flex:0 0 auto !important; margin:0 !important; padding:2px 0 !important; gap:3px !important; width:100% !important; min-height:0 !important; flex-direction:column !important; align-items:center !important;} 
-html body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact #madicPhoneDrawer .madic-display-tools :is(.madic-collapse,.madic-theme-trigger) {height:clamp(26px,6dvh,40px) !important; min-height:0 !important; width:40px !important; padding:0 !important; margin:0 !important;} 
-html body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact #madicPhoneDrawer .madic-theme-control {margin:0 !important; padding:0 !important;} 
-html body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact #madicPhoneDrawer .madic-cric-new-nav > a svg {width:clamp(16px,3.5dvh,22px) !important; height:clamp(16px,3.5dvh,22px) !important; flex:none !important;} 
-}}
+  @media (max-width: 900px) {
+    html
+      body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact
+      #madicPhoneDrawer {
+      box-sizing: border-box !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+      scrollbar-width: none !important;
+      padding: 4px 8px !important;
+      gap: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-start !important;
+      align-items: center !important;
+    }
+    html
+      body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact
+      #madicPhoneDrawer::-webkit-scrollbar {
+      display: none !important;
+    }
+    html
+      body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact
+      #madicPhoneDrawer
+      > .madic-phone-close {
+      position: static !important;
+      flex: 0 0 32px !important;
+      width: 40px !important;
+      height: 32px !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      align-self: center !important;
+    }
+    html
+      body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact
+      #madicPhoneDrawer
+      > .madic-unified-brand {
+      flex: 0 0 auto !important;
+      height: clamp(30px, 7dvh, 54px) !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100% !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    html
+      body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact
+      #madicPhoneDrawer
+      .madic-unified-monogram {
+      width: 32px !important;
+      height: 32px !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    html
+      body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact
+      #madicPhoneDrawer
+      > .madic-cric-new-nav {
+      display: flex !important;
+      flex: 1 1 0 !important;
+      min-height: 0 !important;
+      height: auto !important;
+      max-height: none !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      gap: 0 !important;
+      justify-content: space-evenly !important;
+      overflow: hidden !important;
+    }
+    html
+      body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact
+      #madicPhoneDrawer
+      > .madic-cric-new-nav
+      > a {
+      flex: 1 1 0 !important;
+      min-height: 0 !important;
+      height: auto !important;
+      max-height: 52px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100% !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    html
+      body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact
+      #madicPhoneDrawer
+      > .madic-cric-new-nav
+      > .madic-nav-divider {
+      flex: 0 0 1px !important;
+      height: 1px !important;
+      min-height: 0 !important;
+      margin: 2px 0 !important;
+      padding: 0 !important;
+      width: 100% !important;
+    }
+    html
+      body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact
+      #madicPhoneDrawer
+      > .madic-unified-foot {
+      display: none !important;
+    }
+    html
+      body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact
+      #madicPhoneDrawer
+      > .madic-display-tools {
+      flex: 0 0 auto !important;
+      margin: 0 !important;
+      padding: 2px 0 !important;
+      gap: 3px !important;
+      width: 100% !important;
+      min-height: 0 !important;
+      flex-direction: column !important;
+      align-items: center !important;
+    }
+    html
+      body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact
+      #madicPhoneDrawer
+      .madic-display-tools
+      :is(.madic-collapse, .madic-theme-trigger) {
+      height: clamp(26px, 6dvh, 40px) !important;
+      min-height: 0 !important;
+      width: 40px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    html
+      body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact
+      #madicPhoneDrawer
+      .madic-theme-control {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    html
+      body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact
+      #madicPhoneDrawer
+      .madic-cric-new-nav
+      > a
+      svg {
+      width: clamp(16px, 3.5dvh, 22px) !important;
+      height: clamp(16px, 3.5dvh, 22px) !important;
+      flex: none !important;
+    }
+  }
+}
 @layer madicCompactAppearance {
-@media (max-width:900px) {
-html body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact #madicPhoneDrawer #madicThemeOptions:popover-open {
- position:fixed!important; inset:auto!important; left:var(--madic-popup-x)!important; top:var(--madic-popup-y)!important;
- margin:0!important; width:156px!important; min-width:0!important; max-width:calc(100vw - 90px)!important;
- max-height:calc(100dvh - 16px)!important; overflow-y:auto!important; box-sizing:border-box!important;
-}
-html body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact #madicPhoneDrawer #madicThemeOptions::backdrop {background:transparent!important;pointer-events:none!important;}
-}
+  @media (max-width: 900px) {
+    html
+      body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact
+      #madicPhoneDrawer
+      #madicThemeOptions:popover-open {
+      position: fixed !important;
+      inset: auto !important;
+      left: var(--madic-popup-x) !important;
+      top: var(--madic-popup-y) !important;
+      margin: 0 !important;
+      width: 156px !important;
+      min-width: 0 !important;
+      max-width: calc(100vw - 90px) !important;
+      max-height: calc(100dvh - 16px) !important;
+      overflow-y: auto !important;
+      box-sizing: border-box !important;
+    }
+    html
+      body.madic-unified[data-page="messagerie-cric"].madic-sidebar-compact
+      #madicPhoneDrawer
+      #madicThemeOptions::backdrop {
+      background: transparent !important;
+      pointer-events: none !important;
+    }
+  }
 }
 @layer madicHeaderSizing {
-@media(max-width:900px) {
-body.madic-unified[data-page="messagerie-cric"] .madic-cric-standard-header .toplinks {display:flex!important;flex-wrap:nowrap!important;min-width:max-content!important;gap:4px!important;}
-body.madic-unified[data-page="messagerie-cric"] .madic-cric-standard-header .madic-lang-controls {display:flex!important;flex-flow:row nowrap!important;width:auto!important;min-width:max-content!important;flex:0 0 auto!important;gap:4px!important;padding:0!important;margin:0!important;}
-body.madic-unified[data-page="messagerie-cric"] .madic-cric-standard-header .madic-lang-controls button {box-sizing:border-box!important;width:44px!important;min-width:44px!important;max-width:44px!important;height:40px!important;min-height:40px!important;flex:0 0 44px!important;padding:0!important;margin:0!important;}
-body.madic-unified[data-page="messagerie-cric"] .madic-cric-standard-header .madic-top-notification {width:40px!important;min-width:40px!important;height:40px!important;flex:0 0 40px!important;padding:0!important;}
-body.madic-unified[data-page="messagerie-cric"] .madic-cric-standard-header .madic-header-profile {min-width:0!important;}
-body.madic-unified[data-page="messagerie-cric"] .madic-cric-standard-header .madic-header-profile-copy {min-width:0!important;overflow:hidden!important;}
-body.madic-unified[data-page="messagerie-cric"] .madic-cric-standard-header .madic-header-profile-copy strong {overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;}
-}
-@media(max-width:480px) {
-body.madic-unified[data-page="messagerie-cric"] .madic-cric-standard-header {grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto auto!important;}
-body.madic-unified[data-page="messagerie-cric"] .madic-cric-standard-header .madic-header-title {grid-area:1/1/2/2!important;}
-body.madic-unified[data-page="messagerie-cric"] .madic-cric-standard-header .toplinks {grid-area:1/2/2/3!important;}
-body.madic-unified[data-page="messagerie-cric"] .madic-cric-standard-header .madic-header-profile {grid-area:2/1/3/3!important;justify-self:end!important;max-width:100%!important;}
-body.madic-unified[data-page="messagerie-cric"] .madic-cric-standard-header .madic-header-search {grid-area:3/1/4/3!important;}
-}
+  @media (max-width: 900px) {
+    body.madic-unified[data-page="messagerie-cric"]
+      .madic-cric-standard-header
+      .toplinks {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      min-width: max-content !important;
+      gap: 4px !important;
+    }
+    body.madic-unified[data-page="messagerie-cric"]
+      .madic-cric-standard-header
+      .madic-lang-controls {
+      display: flex !important;
+      flex-flow: row nowrap !important;
+      width: auto !important;
+      min-width: max-content !important;
+      flex: 0 0 auto !important;
+      gap: 4px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    body.madic-unified[data-page="messagerie-cric"]
+      .madic-cric-standard-header
+      .madic-lang-controls
+      button {
+      box-sizing: border-box !important;
+      width: 44px !important;
+      min-width: 44px !important;
+      max-width: 44px !important;
+      height: 40px !important;
+      min-height: 40px !important;
+      flex: 0 0 44px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    body.madic-unified[data-page="messagerie-cric"]
+      .madic-cric-standard-header
+      .madic-top-notification {
+      width: 40px !important;
+      min-width: 40px !important;
+      height: 40px !important;
+      flex: 0 0 40px !important;
+      padding: 0 !important;
+    }
+    body.madic-unified[data-page="messagerie-cric"]
+      .madic-cric-standard-header
+      .madic-header-profile {
+      min-width: 0 !important;
+    }
+    body.madic-unified[data-page="messagerie-cric"]
+      .madic-cric-standard-header
+      .madic-header-profile-copy {
+      min-width: 0 !important;
+      overflow: hidden !important;
+    }
+    body.madic-unified[data-page="messagerie-cric"]
+      .madic-cric-standard-header
+      .madic-header-profile-copy
+      strong {
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+    }
+  }
+  @media (max-width: 480px) {
+    body.madic-unified[data-page="messagerie-cric"]
+      .madic-cric-standard-header {
+      grid-template-columns: minmax(0, 1fr) auto !important;
+      grid-template-rows: auto auto auto !important;
+    }
+    body.madic-unified[data-page="messagerie-cric"]
+      .madic-cric-standard-header
+      .madic-header-title {
+      grid-area: 1/1/2/2 !important;
+    }
+    body.madic-unified[data-page="messagerie-cric"]
+      .madic-cric-standard-header
+      .toplinks {
+      grid-area: 1/2/2/3 !important;
+    }
+    body.madic-unified[data-page="messagerie-cric"]
+      .madic-cric-standard-header
+      .madic-header-profile {
+      grid-area: 2/1/3/3 !important;
+      justify-self: end !important;
+      max-width: 100% !important;
+    }
+    body.madic-unified[data-page="messagerie-cric"]
+      .madic-cric-standard-header
+      .madic-header-search {
+      grid-area: 3/1/4/3 !important;
+    }
+  }
 }
 :root {
   font-family:
@@ -79,8 +435,8 @@ body.madic-unified[data-page="messagerie-cric"] .madic-cric-standard-header .mad
     -apple-system,
     Segoe UI,
     sans-serif;
-  color:var(--madic-text);
-  background:var(--madic-bg);
+  color: var(--madic-text);
+  background: var(--madic-bg);
 }
 * {
   box-sizing: border-box;
@@ -88,17 +444,17 @@ body.madic-unified[data-page="messagerie-cric"] .madic-cric-standard-header .mad
 body {
   margin: 0;
   min-height: 100vh;
-  background:var(--madic-bg);
+  background: var(--madic-bg);
 }
 a {
-  color:var(--madic-text);
+  color: var(--madic-text);
 }
 header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 22px max(24px, calc((100vw - 1100px) / 2));
-  border-bottom:1px solid var(--madic-border);
+  border-bottom: 1px solid var(--madic-border);
   gap: 12px;
 }
 header a {
@@ -107,11 +463,11 @@ header a {
 .brand {
   font-size: 1.5rem;
   font-weight: 800;
-  color:var(--madic-text);
+  color: var(--madic-text);
   letter-spacing: 0.05em;
 }
 .brand span {
-  color:var(--madic-text);
+  color: var(--madic-text);
 }
 .toplinks {
   display: flex;
@@ -128,11 +484,11 @@ main {
   margin: 60px auto;
 }
 .panel {
-  background:var(--madic-surface);
-  border:1px solid var(--madic-border);
-  border-radius:18px;
+  background: var(--madic-surface);
+  border: 1px solid var(--madic-border);
+  border-radius: 18px;
   padding: 30px;
-  box-shadow:none;
+  box-shadow: none;
 }
 .grid {
   display: grid;
@@ -140,10 +496,10 @@ main {
   gap: 18px;
 }
 .muted {
-  color:var(--madic-text-muted);
+  color: var(--madic-text-muted);
 }
 .eyebrow {
-  color:var(--madic-text);
+  color: var(--madic-text);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -166,22 +522,22 @@ input,
 select {
   width: 100%;
   padding: 12px;
-  border:1px solid var(--madic-border);
-  border-radius:9px;
-  background:var(--madic-surface);
-  color:var(--madic-text);
+  border: 1px solid var(--madic-border);
+  border-radius: 9px;
+  background: var(--madic-surface);
+  color: var(--madic-text);
   font: inherit;
 }
 input:focus,
 select:focus {
-  outline:2px solid var(--madic-border);
+  outline: 2px solid var(--madic-border);
 }
 button,
 .btn {
-  background:var(--madic-accent);
-  color:#fff;
-  border:0;
-  border-radius:9px;
+  background: var(--madic-accent);
+  color: #fff;
+  border: 0;
+  border-radius: 9px;
   padding: 12px 17px;
   font-weight: 700;
   cursor: pointer;
@@ -190,15 +546,15 @@ button,
 }
 button:hover,
 .btn:hover {
-  background:var(--madic-accent);
+  background: var(--madic-accent);
 }
 button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
 .secondary {
-  background:var(--madic-surface);
-  color:var(--madic-text);
+  background: var(--madic-surface);
+  color: var(--madic-text);
 }
 .actions {
   display: flex;
@@ -210,36 +566,36 @@ button:disabled {
 .notice {
   margin: 16px 0;
   min-height: 22px;
-  color:var(--madic-text);
+  color: var(--madic-text);
 }
 .ok {
-  color:var(--madic-text);
+  color: var(--madic-text);
 }
 .danger {
-  color:var(--madic-text);
+  color: var(--madic-text);
 }
 .hidden {
   display: none !important;
 }
 table {
-  border-collapse:collapse;
+  border-collapse: collapse;
   width: 100%;
   font-size: 0.9rem;
 }
 td,
 th {
   padding: 11px;
-  border-bottom:1px solid var(--madic-border);
+  border-bottom: 1px solid var(--madic-border);
   text-align: left;
 }
 footer {
   text-align: center;
   padding: 30px;
-  color:var(--madic-text);
+  color: var(--madic-text);
   font-size: 0.85rem;
 }
 small {
-  color:var(--madic-text-muted);
+  color: var(--madic-text-muted);
 }
 code {
   overflow-wrap: anywhere;
@@ -286,7 +642,7 @@ code {
   box-sizing: border-box;
 }
 .madic-msg-divider {
-  border-top:1px solid var(--madic-border);
+  border-top: 1px solid var(--madic-border);
   margin: 18px 0;
 }
 .madic-msg-conversations {
@@ -303,15 +659,15 @@ code {
   width: 100%;
   text-align: left;
   padding: 10px;
-  border:1px solid var(--madic-border);
+  border: 1px solid var(--madic-border);
   background: transparent;
-  border-radius:8px;
+  border-radius: 8px;
   cursor: pointer;
   color: inherit;
 }
 .madic-msg-conversations button[aria-current="true"] {
-  border-color:var(--madic-border);
-  background:var(--madic-accent);
+  border-color: var(--madic-border);
+  background: var(--madic-accent);
 }
 .madic-msg-conversations small {
   display: block;
@@ -321,16 +677,16 @@ code {
 .madic-msg-messages {
   height: 440px;
   overflow-y: auto;
-  border:1px solid var(--madic-border);
-  border-radius:8px;
+  border: 1px solid var(--madic-border);
+  border-radius: 8px;
   padding: 12px;
   margin: 12px 0;
-  background:var(--madic-surface);
+  background: var(--madic-surface);
 }
 .madic-msg-bubble {
   padding: 10px 13px;
-  border:1px solid var(--madic-border);
-  border-radius:10px;
+  border: 1px solid var(--madic-border);
+  border-radius: 10px;
   margin: 8px 0;
   max-width: 85%;
   white-space: pre-wrap;
@@ -338,7 +694,7 @@ code {
 }
 .madic-msg-own {
   margin-left: auto;
-  border-color:var(--madic-border);
+  border-color: var(--madic-border);
 }
 .madic-msg-bubble time {
   display: block;
@@ -379,8 +735,8 @@ code {
 }
 .madic-msg-side,
 .madic-msg-chat {
-  border-radius:18px!important;
-  box-shadow:none;
+  border-radius: 18px !important;
+  box-shadow: none;
   overflow: hidden;
 }
 .madic-msg-side h2,
@@ -396,53 +752,53 @@ code {
   margin: 6px 0;
 }
 .madic-msg-conversations button {
-  border:1px solid var(--madic-border);
-  border-radius:12px;
+  border: 1px solid var(--madic-border);
+  border-radius: 12px;
   padding: 13px 14px;
-  background:var(--madic-accent);
+  background: var(--madic-accent);
   transition:
     border-color 0.18s,
     background 0.18s,
     transform 0.18s;
 }
 .madic-msg-conversations button:hover {
-  border-color:var(--madic-border);
-  background:var(--madic-accent);
+  border-color: var(--madic-border);
+  background: var(--madic-accent);
   transform: translateY(-1px);
 }
 .madic-msg-conversations button[aria-current="true"] {
-  border-color:var(--madic-border);
-  background:var(--madic-accent);
-  box-shadow:none;
+  border-color: var(--madic-border);
+  background: var(--madic-accent);
+  box-shadow: none;
 }
 .madic-msg-conversations .madic-client-group-toggle {
   font-weight: 700;
-  background:var(--madic-surface);
+  background: var(--madic-surface);
 }
 .madic-msg-messages {
   height: clamp(360px, 54vh, 650px);
   padding: 18px;
-  border-radius:14px;
-  border-color:var(--madic-border);
+  border-radius: 14px;
+  border-color: var(--madic-border);
   scrollbar-width: thin;
 }
 .madic-msg-bubble {
   padding: 13px 16px;
-  border-radius:16px 16px 16px 4px;
+  border-radius: 16px 16px 16px 4px;
   max-width: min(85%, 640px);
   line-height: 1.55;
-  background:var(--madic-surface);
+  background: var(--madic-surface);
 }
 .madic-msg-own {
-  border-radius:16px 16px 4px 16px;
-  background:var(--madic-surface);
-  border-color:var(--madic-border);
+  border-radius: 16px 16px 4px 16px;
+  background: var(--madic-surface);
+  border-color: var(--madic-border);
 }
 .madic-msg-side input:focus-visible,
 .madic-msg-side select:focus-visible,
 .madic-msg-chat textarea:focus-visible,
 .madic-msg-wrap button:focus-visible {
-  outline:2px solid var(--madic-border);
+  outline: 2px solid var(--madic-border);
   outline-offset: 2px;
 }
 .madic-msg-chat textarea {
@@ -450,7 +806,7 @@ code {
   resize: vertical;
 }
 .madic-msg-divider {
-  border-color:var(--madic-border);
+  border-color: var(--madic-border);
 }
 @media (max-width: 900px) {
   .madic-msg-layout {
@@ -554,7 +910,7 @@ code {
 #msgStatus {
   margin: 0 0 15px;
   font-size: 0.88rem;
-  color:var(--madic-text);
+  color: var(--madic-text);
 }
 .madic-msg-layout {
   display: grid;
@@ -564,10 +920,10 @@ code {
 }
 .madic-msg-layout > .panel {
   padding: 20px !important;
-  border:1px solid var(--madic-border)!important;
-  border-radius:16px!important;
-  box-shadow:none!important;
-  background:var(--madic-surface)!important;
+  border: 1px solid var(--madic-border) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  background: var(--madic-surface) !important;
   min-width: 0;
 }
 .madic-msg-side h2,
@@ -575,7 +931,7 @@ code {
   margin: 0 0 14px;
   font-size: 1.18rem;
   line-height: 1.35;
-  color:var(--madic-text);
+  color: var(--madic-text);
 }
 .madic-msg-side form {
   gap: 6px;
@@ -587,16 +943,16 @@ code {
 .madic-msg-side input,
 .madic-msg-side select,
 .madic-msg-chat textarea {
-  background:var(--madic-surface)!important;
-  color:var(--madic-text)!important;
-  border:1px solid var(--madic-border)!important;
-  border-radius:10px!important;
+  background: var(--madic-surface) !important;
+  color: var(--madic-text) !important;
+  border: 1px solid var(--madic-border) !important;
+  border-radius: 10px !important;
   min-height: 42px;
   padding: 10px 12px;
 }
 .madic-msg-side input::placeholder,
 .madic-msg-chat textarea::placeholder {
-  color:var(--madic-text-muted);
+  color: var(--madic-text-muted);
 }
 .madic-msg-side form button {
   margin-top: 6px;
@@ -613,7 +969,7 @@ code {
   margin: 0 0 12px !important;
   font-size: 0.76rem !important;
   line-height: 1.4;
-  color:var(--madic-text);
+  color: var(--madic-text);
   opacity: 1 !important;
 }
 #msgConversationSearch {
@@ -635,46 +991,46 @@ code {
   margin: 0 0 7px !important;
 }
 .madic-msg-conversations .madic-client-group-toggle {
-  background:var(--madic-surface)!important;
-  border:1px solid var(--madic-border)!important;
-  color:var(--madic-text)!important;
+  background: var(--madic-surface) !important;
+  border: 1px solid var(--madic-border) !important;
+  color: var(--madic-text) !important;
   font-weight: 650;
   min-height: 44px;
   padding: 10px 12px !important;
   line-height: 1.35;
 }
 .madic-msg-conversations .madic-client-group-toggle:hover {
-  background:var(--madic-surface)!important;
-  color:var(--madic-text)!important;
+  background: var(--madic-surface) !important;
+  color: var(--madic-text) !important;
 }
 .madic-msg-conversations ul {
   margin: 5px 0 10px 12px !important;
   padding-left: 9px !important;
-  border-left:2px solid var(--madic-border);
+  border-left: 2px solid var(--madic-border);
 }
 .madic-msg-conversations ul li {
   margin: 0 0 5px !important;
 }
 .madic-msg-conversations ul button {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
-  border:1px solid var(--madic-border)!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
+  border: 1px solid var(--madic-border) !important;
   padding: 10px 12px !important;
   line-height: 1.35;
   transform: none !important;
   font-weight: 600;
 }
 .madic-msg-conversations ul button:hover {
-  background:var(--madic-accent)!important;
-  border-color:var(--madic-border)!important;
+  background: var(--madic-accent) !important;
+  border-color: var(--madic-border) !important;
 }
 .madic-msg-conversations ul button[aria-current="true"] {
-  background:var(--madic-accent)!important;
-  border-color:var(--madic-border)!important;
-  box-shadow:none!important;
+  background: var(--madic-accent) !important;
+  border-color: var(--madic-border) !important;
+  box-shadow: none !important;
 }
 .madic-msg-conversations ul button small {
-  color:#fff!important;
+  color: #fff !important;
   opacity: 1 !important;
   font-size: 0.77rem;
   line-height: 1.4;
@@ -687,32 +1043,32 @@ code {
   gap: 0;
 }
 #msgCurrentClient {
-  color:var(--madic-text);
+  color: var(--madic-text);
   margin: 0 0 10px;
 }
 .madic-msg-messages {
   height: clamp(330px, 48vh, 580px);
   margin: 4px 0 16px;
   padding: 15px;
-  background:var(--madic-surface)!important;
-  border:1px solid var(--madic-border)!important;
-  border-radius:13px;
+  background: var(--madic-surface) !important;
+  border: 1px solid var(--madic-border) !important;
+  border-radius: 13px;
 }
 .madic-msg-bubble {
   max-width: min(82%, 650px);
   margin: 8px 0;
   padding: 11px 14px;
-  background:var(--madic-surface)!important;
-  border:1px solid var(--madic-border)!important;
-  color:var(--madic-text)!important;
+  background: var(--madic-surface) !important;
+  border: 1px solid var(--madic-border) !important;
+  color: var(--madic-text) !important;
   line-height: 1.48;
 }
 .madic-msg-own {
-  background:var(--madic-surface)!important;
-  border-color:var(--madic-border)!important;
+  background: var(--madic-surface) !important;
+  border-color: var(--madic-border) !important;
 }
 .madic-msg-bubble time {
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
   opacity: 1;
   font-size: 0.74rem;
 }
@@ -766,9 +1122,9 @@ code {
 
 /* SOURCE: madic-footer(20261111-014158).css */
 footer.madic-footer {
-  background:var(--madic-surface);
-  color:var(--madic-text);
-  border-top:1px solid var(--madic-border);
+  background: var(--madic-surface);
+  color: var(--madic-text);
+  border-top: 1px solid var(--madic-border);
   padding: 40px 28px 23px;
   font-size: 0.88rem;
   line-height: 1.6;
@@ -794,22 +1150,22 @@ footer.madic-footer {
   width: 43px;
   height: 43px;
   object-fit: contain;
-  border-radius:9px;
-  background:var(--madic-surface);
+  border-radius: 9px;
+  background: var(--madic-surface);
   padding: 3px;
 }
 .madic-footer-name {
   font-size: 1.15rem;
   font-weight: 800;
-  color:var(--madic-text);
+  color: var(--madic-text);
 }
 .madic-footer-subtitle {
-  color:var(--madic-text);
+  color: var(--madic-text);
   font-size: 0.78rem;
 }
 .madic-footer-desc {
   margin: 12px 0 0;
-  color:var(--madic-text);
+  color: var(--madic-text);
   max-width: 340px;
   font-size: 0.85rem;
 }
@@ -822,16 +1178,16 @@ footer.madic-footer {
   padding-top: 8px;
 }
 .madic-footer-right a {
-  color:var(--madic-text);
+  color: var(--madic-text);
   text-decoration: none;
   font-size: 0.84rem;
 }
 .madic-footer-right a:hover {
   text-decoration: underline;
-  color:var(--madic-text);
+  color: var(--madic-text);
 }
 .madic-footer-unavailable {
-  color:var(--madic-text);
+  color: var(--madic-text);
   font-size: 0.84rem;
 }
 .madic-footer-langs {
@@ -841,25 +1197,25 @@ footer.madic-footer {
 }
 .madic-footer-langs button {
   background: transparent;
-  border:1px solid var(--madic-border);
-  color:#fff;
+  border: 1px solid var(--madic-border);
+  color: #fff;
   padding: 5px 9px;
-  border-radius:7px;
+  border-radius: 7px;
   cursor: pointer;
   font-weight: 700;
   font-size: 0.75rem;
 }
 .madic-footer-langs button[aria-pressed="true"] {
-  background:var(--madic-accent);
-  color:#fff;
-  border-color:var(--madic-border);
+  background: var(--madic-accent);
+  color: #fff;
+  border-color: var(--madic-border);
 }
 .madic-footer-bottom {
   max-width: 1100px;
   margin: 28px auto 0;
   padding-top: 17px;
-  border-top:1px solid var(--madic-border);
-  color:var(--madic-text);
+  border-top: 1px solid var(--madic-border);
+  color: var(--madic-text);
   font-size: 0.78rem;
 }
 
@@ -891,21 +1247,19 @@ footer.madic-footer {
   text-align: left;
 }
 .madic-footer a:focus-visible {
-  outline:3px solid var(--madic-border);
+  outline: 3px solid var(--madic-border);
   outline-offset: 3px;
 }
 
 /* SOURCE: madic-datahubz-modules(20261111-014207).css */
 /* MADIC DataHubz v15 - uniformisation visuelle; aucune logique metier */
 body.madic-unified {
-  
-  
   --madic-line: #29475e;
   --madic-ink: #e8f3fa;
   --madic-muted: #a5b7cc;
   --madic-primary: #38bfd8;
-  color:var(--madic-text);
-  background:var(--madic-bg);
+  color: var(--madic-text);
+  background: var(--madic-bg);
 }
 body.madic-unified .madic-unified-content .panel,
 body.madic-unified .madic-unified-content .madic-cric-card,
@@ -913,26 +1267,26 @@ body.madic-unified .madic-unified-content .madic-home-card,
 body.madic-unified .madic-unified-content .madic-logo-slot,
 body.madic-unified .madic-unified-content .madic-msg-side,
 body.madic-unified .madic-unified-content .madic-msg-chat {
-  background:var(--madic-surface);
-  color:var(--madic-text);
-  border:1px solid var(--madic-border);
-  border-radius:15px;
-  box-shadow:none;
+  background: var(--madic-surface);
+  color: var(--madic-text);
+  border: 1px solid var(--madic-border);
+  border-radius: 15px;
+  box-shadow: none;
 }
 body.madic-unified
   .madic-unified-content
   input:not([type="checkbox"]):not([type="radio"]),
 body.madic-unified .madic-unified-content select,
 body.madic-unified .madic-unified-content textarea {
-  background:var(--madic-surface);
-  color:var(--madic-text);
-  border:1px solid var(--madic-border);
-  border-radius:9px;
+  background: var(--madic-surface);
+  color: var(--madic-text);
+  border: 1px solid var(--madic-border);
+  border-radius: 9px;
 }
 body.madic-unified .madic-unified-content input:focus-visible,
 body.madic-unified .madic-unified-content select:focus-visible,
 body.madic-unified .madic-unified-content textarea:focus-visible {
-  outline:2px solid var(--madic-border);
+  outline: 2px solid var(--madic-border);
   outline-offset: 2px;
 }
 body.madic-unified
@@ -941,36 +1295,36 @@ body.madic-unified
 body.madic-unified .madic-unified-content .btn:not(.secondary),
 body.madic-unified .madic-unified-content .madic-home-link,
 body.madic-unified .madic-unified-content .madic-cric-action {
-  background:var(--madic-accent);
-  color:#fff!important;
-  border-radius:9px;
-  border-color:var(--madic-border);
+  background: var(--madic-accent);
+  color: #fff !important;
+  border-radius: 9px;
+  border-color: var(--madic-border);
 }
 body.madic-unified
   .madic-unified-content
   button:not(.secondary):not([class*="outline"]):hover,
 body.madic-unified .madic-unified-content .btn:not(.secondary):hover {
-  background:var(--madic-accent);
+  background: var(--madic-accent);
 }
 body.madic-unified .madic-unified-content .secondary {
-  background:var(--madic-surface);
-  color:var(--madic-text);
-  border-color:var(--madic-border);
+  background: var(--madic-surface);
+  color: var(--madic-text);
+  border-color: var(--madic-border);
 }
 body.madic-unified .madic-unified-content .muted,
 body.madic-unified .madic-unified-content small,
 body.madic-unified .madic-unified-content .hint {
-  color:var(--madic-text-muted);
+  color: var(--madic-text-muted);
 }
 body.madic-unified .madic-unified-content th,
 body.madic-unified .madic-unified-content .madic-admin-table-wrap thead th {
-  background:var(--madic-surface)!important;
-  color:var(--madic-text)!important;
-  border-color:var(--madic-border);
+  background: var(--madic-surface) !important;
+  color: var(--madic-text) !important;
+  border-color: var(--madic-border);
 }
 body.madic-unified .madic-unified-content td {
-  border-color:var(--madic-border);
-  color:var(--madic-text);
+  border-color: var(--madic-border);
+  color: var(--madic-text);
 }
 body.madic-unified
   .madic-unified-content
@@ -980,34 +1334,34 @@ body.madic-unified
   .madic-unified-content
   .madic-client-messages-list
   button[aria-current="true"] {
-  background:var(--madic-accent);
-  color:#fff;
-  border-color:var(--madic-border);
+  background: var(--madic-accent);
+  color: #fff;
+  border-color: var(--madic-border);
 }
 body.madic-unified .madic-unified-content .madic-msg-messages,
 body.madic-unified .madic-unified-content .madic-client-messages-history {
-  background:var(--madic-surface);
-  border-color:var(--madic-border);
+  background: var(--madic-surface);
+  border-color: var(--madic-border);
 }
 body.madic-unified .madic-unified-content .madic-msg-bubble,
 body.madic-unified .madic-unified-content .madic-client-msg-bubble {
-  background:var(--madic-surface);
-  color:var(--madic-text);
-  border-color:var(--madic-border);
+  background: var(--madic-surface);
+  color: var(--madic-text);
+  border-color: var(--madic-border);
 }
 body.madic-unified .madic-unified-content .madic-msg-own,
 body.madic-unified .madic-unified-content .madic-client-msg-own {
-  background:var(--madic-surface);
-  border-color:var(--madic-border);
+  background: var(--madic-surface);
+  border-color: var(--madic-border);
 }
 body.madic-unified .madic-unified-content .madic-cric-notification {
-  border-color:var(--madic-border);
+  border-color: var(--madic-border);
 }
 body.madic-unified .madic-unified-content .madic-cric-notification time {
-  color:var(--madic-text);
+  color: var(--madic-text);
 }
 body.madic-unified .madic-unified-content a {
-  color:var(--madic-text);
+  color: var(--madic-text);
 }
 body.madic-unified .madic-unified-content [hidden] {
   display: none !important;
@@ -1060,55 +1414,55 @@ body.madic-unified:not([data-page="cric-dashboard"])
     .madic-msg-side,
     .madic-msg-chat
   ) {
-  background:var(--madic-surface);
-  color:var(--madic-text);
-  border-color:var(--madic-border);
-  box-shadow:none;
+  background: var(--madic-surface);
+  color: var(--madic-text);
+  border-color: var(--madic-border);
+  box-shadow: none;
 }
 body.madic-unified:not([data-page="cric-dashboard"])
   .madic-unified-content
   :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
-  background:var(--madic-surface);
-  color:var(--madic-text);
-  border-color:var(--madic-border);
+  background: var(--madic-surface);
+  color: var(--madic-text);
+  border-color: var(--madic-border);
 }
 body.madic-unified:not([data-page="cric-dashboard"])
   .madic-unified-content
   :is(.madic-msg-messages, .madic-client-messages-history) {
-  background:var(--madic-surface);
-  border-color:var(--madic-border);
+  background: var(--madic-surface);
+  border-color: var(--madic-border);
 }
 body.madic-unified:not([data-page="cric-dashboard"])
   .madic-unified-content
   :is(.madic-msg-bubble, .madic-client-msg-bubble) {
-  background:var(--madic-surface);
-  color:var(--madic-text);
-  border-color:var(--madic-border);
+  background: var(--madic-surface);
+  color: var(--madic-text);
+  border-color: var(--madic-border);
 }
 body.madic-unified:not([data-page="cric-dashboard"])
   .madic-unified-content
   :is(.madic-msg-own, .madic-client-msg-own) {
-  background:var(--madic-surface);
-  border-color:var(--madic-border);
+  background: var(--madic-surface);
+  border-color: var(--madic-border);
 }
 body.madic-unified:not([data-page="cric-dashboard"])
   .madic-unified-content
   :is(.muted, small, .hint) {
-  color:var(--madic-text-muted);
+  color: var(--madic-text-muted);
 }
 body.madic-unified:not([data-page="cric-dashboard"])
   .madic-unified-content
   :is(th, .madic-admin-table-wrap thead th) {
-  background:var(--madic-surface)!important;
-  color:var(--madic-text)!important;
-  border-color:var(--madic-border);
+  background: var(--madic-surface) !important;
+  color: var(--madic-text) !important;
+  border-color: var(--madic-border);
 }
 body.madic-unified:not([data-page="cric-dashboard"]) .madic-unified-content td {
-  color:var(--madic-text);
-  border-color:var(--madic-border);
+  color: var(--madic-text);
+  border-color: var(--madic-border);
 }
 body.madic-unified:not([data-page="cric-dashboard"]) .madic-unified-content a {
-  color:var(--madic-text);
+  color: var(--madic-text);
 }
 
 /* SOURCE: madic-presence(2).css */
@@ -1118,30 +1472,30 @@ body.madic-unified:not([data-page="cric-dashboard"]) .madic-unified-content a {
   gap: 0.55rem;
   padding: 0.45rem 0.75rem;
   margin: 0.35rem 0 0.5rem;
-  border-radius:999px;
-  background:var(--madic-surface);
-  color:var(--madic-text);
+  border-radius: 999px;
+  background: var(--madic-surface);
+  color: var(--madic-text);
   font-size: 0.88rem;
   font-weight: 600;
-  border:1px solid var(--madic-border);
+  border: 1px solid var(--madic-border);
 }
 .madic-consultant-presence::before {
   content: "";
   width: 10px;
   height: 10px;
-  border-radius:50%;
-  background:var(--madic-surface);
+  border-radius: 50%;
+  background: var(--madic-surface);
   flex: none;
 }
 .madic-presence--online::before {
-  background:var(--madic-surface);
-  box-shadow:none;
+  background: var(--madic-surface);
+  box-shadow: none;
 }
 .madic-presence--offline::before {
-  background:var(--madic-surface);
+  background: var(--madic-surface);
 }
 .madic-presence--unknown::before {
-  background:var(--madic-surface);
+  background: var(--madic-surface);
 }
 
 .madic-consultant-presence {
@@ -1150,7 +1504,7 @@ body.madic-unified:not([data-page="cric-dashboard"]) .madic-unified-content a {
   flex-wrap: wrap;
 }
 .madic-consultant-presence:focus-visible {
-  outline:2px solid var(--madic-border);
+  outline: 2px solid var(--madic-border);
   outline-offset: 2px;
 }
 
@@ -1189,18 +1543,18 @@ body.madic-unified:not([data-page="cric-dashboard"]) .madic-unified-content a {
   gap: 13px;
   padding: 13px 14px;
   margin: 0 !important;
-  border:1px solid var(--madic-border);
-  border-radius:12px;
-  background:var(--madic-surface);
+  border: 1px solid var(--madic-border);
+  border-radius: 12px;
+  background: var(--madic-surface);
   min-width: 0;
 }
 .madic-attachment-icon {
   flex: 0 0 42px;
   width: 42px;
   height: 46px;
-  border-radius:9px;
-  background:var(--madic-surface);
-  color:var(--madic-text);
+  border-radius: 9px;
+  background: var(--madic-surface);
+  color: var(--madic-text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1265,17 +1619,17 @@ body.madic-unified:not([data-page="cric-dashboard"]) .madic-unified-content a {
   padding: 14px 0;
 }
 .madic-attachment-item {
-  border-radius:15px;
+  border-radius: 15px;
   transition:
     border-color 0.18s,
     background 0.18s;
 }
 .madic-attachment-item:hover {
-  border-color:var(--madic-border);
-  background:var(--madic-surface);
+  border-color: var(--madic-border);
+  background: var(--madic-surface);
 }
 .madic-attachment-actions button:focus-visible {
-  outline:2px solid var(--madic-border);
+  outline: 2px solid var(--madic-border);
   outline-offset: 2px;
 }
 @media (max-width: 480px) {
@@ -1338,48 +1692,48 @@ body.madic-unified:not([data-page="cric-dashboard"]) .madic-unified-content a {
 .madic-message-attachments {
   margin: 10px 0 4px !important;
   padding: 14px !important;
-  border:1px solid var(--madic-border);
-  border-radius:12px;
-  background:var(--madic-surface);
+  border: 1px solid var(--madic-border);
+  border-radius: 12px;
+  background: var(--madic-surface);
 }
 .madic-attachment-heading {
   margin-bottom: 8px;
 }
 .madic-attachment-heading h3 {
   font-size: 0.98rem;
-  color:var(--madic-text);
+  color: var(--madic-text);
 }
 .madic-attachment-count {
-  color:var(--madic-text);
+  color: var(--madic-text);
   opacity: 1;
 }
 .madic-attachment-item {
-  background:var(--madic-surface)!important;
-  border:1px solid var(--madic-border)!important;
-  border-radius:10px!important;
+  background: var(--madic-surface) !important;
+  border: 1px solid var(--madic-border) !important;
+  border-radius: 10px !important;
   padding: 10px 12px !important;
 }
 .madic-attachment-filename {
-  color:var(--madic-text);
+  color: var(--madic-text);
 }
 .madic-attachment-meta,
 .madic-attachment-size {
-  color:var(--madic-text);
+  color: var(--madic-text);
   opacity: 1;
 }
 .madic-attachment-icon {
-  color:var(--madic-text);
-  background:var(--madic-surface);
+  color: var(--madic-text);
+  background: var(--madic-surface);
 }
 .madic-attachment-actions button {
   min-height: 36px;
-  color:#fff!important;
-  background:var(--madic-accent)!important;
-  border:1px solid var(--madic-border)!important;
+  color: #fff !important;
+  background: var(--madic-accent) !important;
+  border: 1px solid var(--madic-border) !important;
 }
 .madic-attachment-actions button:hover {
-  border-color:var(--madic-border)!important;
-  background:var(--madic-accent)!important;
+  border-color: var(--madic-border) !important;
+  background: var(--madic-accent) !important;
 }
 @media (max-width: 520px) {
   .madic-message-attachments {
@@ -1398,8 +1752,8 @@ body.madic-unified {
   --dh-line: #29475e;
   --dh-text: #e8f3fa;
   --dh-accent: #24c6c0;
-  background:var(--madic-bg);
-  color:var(--madic-text);
+  background: var(--madic-bg);
+  color: var(--madic-text);
   min-height: 100vh;
 }
 body.madic-unified .madic-unified-layout {
@@ -1416,9 +1770,9 @@ body.madic-unified .madic-unified-content {
   box-sizing: border-box;
 }
 body.madic-unified .madic-unified-layout > header {
-  border-radius:13px;
-  background:var(--madic-surface);
-  border:1px solid var(--madic-border);
+  border-radius: 13px;
+  background: var(--madic-surface);
+  border: 1px solid var(--madic-border);
   padding: 14px 20px;
   margin-bottom: 22px;
 }
@@ -1432,7 +1786,7 @@ body.madic-unified .madic-unified-content > main {
 body.madic-unified .madic-unified-content .panel {
   box-sizing: border-box;
   max-width: 100%;
-  border-radius:15px;
+  border-radius: 15px;
 }
 body.madic-unified .madic-unified-content table {
   max-width: 100%;
@@ -1483,28 +1837,27 @@ body.madic-unified:not([data-page="cric-dashboard"]) {
   --dh-card: #fff;
   --dh-line: #d9e5f1;
   --dh-text: #143453;
-  
-  
+
   --madic-line: #d9e5f1;
   --madic-ink: #143453;
   --madic-muted: #526b83;
-  background:var(--madic-surface);
-  color:var(--madic-text);
+  background: var(--madic-surface);
+  color: var(--madic-text);
 }
 
 body.madic-unified:not([data-page="cric-dashboard"]) .madic-unified-content {
-  background:var(--madic-bg);
-  color:var(--madic-text);
+  background: var(--madic-bg);
+  color: var(--madic-text);
   padding: 20px clamp(15px, 2.5vw, 36px) 48px;
 }
 body.madic-unified:not([data-page="cric-dashboard"])
   .madic-unified-layout
   > header {
-  background:var(--madic-surface);
-  border:1px solid var(--madic-border);
-  border-radius:12px;
-  box-shadow:none;
-  color:var(--madic-text);
+  background: var(--madic-surface);
+  border: 1px solid var(--madic-border);
+  border-radius: 12px;
+  box-shadow: none;
+  color: var(--madic-text);
 }
 body.madic-unified:not([data-page="cric-dashboard"])
   .madic-unified-content
@@ -1514,7 +1867,7 @@ body.madic-unified:not([data-page="cric-dashboard"])
 body.madic-unified:not([data-page="cric-dashboard"])
   .madic-unified-content
   :is(h1, h2, h3, h4) {
-  color:var(--madic-text);
+  color: var(--madic-text);
 }
 body.madic-unified:not([data-page="cric-dashboard"])
   .madic-unified-content
@@ -1525,53 +1878,53 @@ body.madic-unified:not([data-page="cric-dashboard"])
     .madic-msg-side,
     .madic-msg-chat
   ) {
-  background:var(--madic-surface);
-  color:var(--madic-text);
-  border:1px solid var(--madic-border);
-  border-radius:15px;
-  box-shadow:none;
+  background: var(--madic-surface);
+  color: var(--madic-text);
+  border: 1px solid var(--madic-border);
+  border-radius: 15px;
+  box-shadow: none;
 }
 body.madic-unified:not([data-page="cric-dashboard"])
   .madic-unified-content
   :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
-  background:var(--madic-surface);
-  color:var(--madic-text);
-  border:1px solid var(--madic-border);
-  border-radius:9px;
+  background: var(--madic-surface);
+  color: var(--madic-text);
+  border: 1px solid var(--madic-border);
+  border-radius: 9px;
 }
 body.madic-unified:not([data-page="cric-dashboard"])
   .madic-unified-content
   :is(input, select, textarea)::placeholder {
-  color:var(--madic-text-muted);
+  color: var(--madic-text-muted);
 }
 body.madic-unified:not([data-page="cric-dashboard"])
   .madic-unified-content
   :is(.muted, .hint, small) {
-  color:var(--madic-text-muted);
+  color: var(--madic-text-muted);
 }
 body.madic-unified:not([data-page="cric-dashboard"])
   .madic-unified-content
   :is(th, .madic-admin-table-wrap thead th) {
-  background:var(--madic-surface)!important;
-  color:var(--madic-text)!important;
-  border-color:var(--madic-border);
+  background: var(--madic-surface) !important;
+  color: var(--madic-text) !important;
+  border-color: var(--madic-border);
 }
 body.madic-unified:not([data-page="cric-dashboard"]) .madic-unified-content td {
-  color:var(--madic-text);
-  border-color:var(--madic-border);
+  color: var(--madic-text);
+  border-color: var(--madic-border);
 }
 body.madic-unified:not([data-page="cric-dashboard"]) .madic-unified-content a {
-  color:var(--madic-text);
+  color: var(--madic-text);
 }
 body.madic-unified:not([data-page="cric-dashboard"])
   .madic-unified-content
   :is(button, .btn) {
-  border-radius:9px;
+  border-radius: 9px;
 }
 body.madic-unified:not([data-page="cric-dashboard"])
   .madic-unified-content
   :is(a, button, input, select, textarea, summary):focus-visible {
-  outline:3px solid var(--madic-border);
+  outline: 3px solid var(--madic-border);
   outline-offset: 2px;
 }
 body.madic-unified:not([data-page="cric-dashboard"])
@@ -1592,8 +1945,8 @@ body.madic-unified .madic-unified-layout {
   grid-template-columns: 244px minmax(0, 1fr);
 }
 body.madic-unified .madic-unified-sidebar {
-  background:var(--madic-sidebar);
-  border-right:1px solid var(--madic-border);
+  background: var(--madic-sidebar);
+  border-right: 1px solid var(--madic-border);
   padding: 22px 14px;
   gap: 19px;
   display: flex;
@@ -1610,8 +1963,8 @@ body.madic-unified .madic-unified-brand {
   align-items: center;
   gap: 10px;
   padding: 7px 7px 18px;
-  border-bottom:1px solid var(--madic-border);
-  color:var(--madic-text);
+  border-bottom: 1px solid var(--madic-border);
+  color: var(--madic-text);
 }
 body.madic-unified .madic-unified-monogram {
   display: grid;
@@ -1620,7 +1973,7 @@ body.madic-unified .madic-unified-monogram {
   height: 53px;
   flex: 0 0 53px;
   background: transparent;
-  border-radius:0;
+  border-radius: 0;
 }
 body.madic-unified .madic-unified-monogram img {
   display: block;
@@ -1632,17 +1985,17 @@ body.madic-unified .madic-unified-brand strong {
   display: block;
   font-size: 14px;
   letter-spacing: 0.02em;
-  color:var(--madic-text);
+  color: var(--madic-text);
 }
 body.madic-unified .madic-unified-brand small {
   display: block;
-  color:var(--madic-text-muted);
+  color: var(--madic-text-muted);
   font-size: 11px;
   margin-top: 5px;
 }
 body.madic-unified .madic-unified-caption {
   font-size: 10px;
-  color:var(--madic-text);
+  color: var(--madic-text);
   letter-spacing: 0.18em;
   margin: 5px 12px -12px;
 }
@@ -1658,12 +2011,12 @@ body.madic-unified .madic-unified-sidebar nav a {
   min-height: 43px;
   padding: 10px 12px;
   box-sizing: border-box;
-  border-radius:10px;
+  border-radius: 10px;
   font-size: 0.83rem;
   font-weight: 600;
-  color:#fff!important;
+  color: #fff !important;
   text-decoration: none !important;
-  border:1px solid transparent;
+  border: 1px solid transparent;
   transition:
     background 0.16s ease,
     transform 0.16s ease;
@@ -1685,30 +2038,30 @@ body.madic-unified .madic-unified-sidebar nav .madic-heroicon {
 }
 body.madic-unified .madic-unified-sidebar nav a.madic-v2-group-start {
   margin-top: 12px;
-  border-top:1px solid var(--madic-border);
+  border-top: 1px solid var(--madic-border);
   padding-top: 15px;
 }
 body.madic-unified .madic-unified-sidebar nav a:hover {
-  background:transparent;
+  background: transparent;
   transform: translateX(2px);
 }
 body.madic-unified .madic-unified-sidebar nav a[aria-current="page"] {
-  background:var(--madic-accent);
-  color:#fff!important;
-  border:1px solid var(--madic-border);
-  box-shadow:none;
+  background: var(--madic-accent);
+  color: #fff !important;
+  border: 1px solid var(--madic-border);
+  box-shadow: none;
 }
 body.madic-unified .madic-unified-sidebar nav a:focus-visible {
-  outline:3px solid var(--madic-border);
+  outline: 3px solid var(--madic-border);
   outline-offset: 2px;
 }
 body.madic-unified .madic-unified-foot {
   margin-top: auto;
-  border:1px solid var(--madic-border);
-  border-radius:12px;
+  border: 1px solid var(--madic-border);
+  border-radius: 12px;
   padding: 14px 12px;
-  background:var(--madic-surface);
-  color:var(--madic-text);
+  background: var(--madic-surface);
+  color: var(--madic-text);
   font-size: 11px;
 }
 @media (max-width: 850px) {
@@ -1792,25 +2145,25 @@ body.madic-unified:not([data-page="cric-dashboard"])
   min-height: 62px !important;
   box-sizing: border-box !important;
   padding: 12px 20px !important;
-  background:var(--madic-surface)!important;
-  border:1px solid var(--madic-border)!important;
-  border-radius:13px!important;
+  background: var(--madic-surface) !important;
+  border: 1px solid var(--madic-border) !important;
+  border-radius: 13px !important;
   margin-bottom: 22px !important;
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
 }
 body.madic-unified .madic-cric-standard-header .brand {
   font-size: 22px !important;
   font-weight: 800 !important;
   text-decoration: none !important;
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
   white-space: nowrap;
 }
 body.madic-unified .madic-cric-standard-header .brand span {
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
 }
 body.madic-unified .madic-cric-standard-header .brand small {
   font-size: 0.75em !important;
-  color:var(--madic-text-muted)!important;
+  color: var(--madic-text-muted) !important;
 }
 body.madic-unified .madic-cric-standard-header .toplinks {
   display: flex !important;
@@ -1822,7 +2175,7 @@ body.madic-unified .madic-cric-standard-header .toplinks {
 body.madic-unified .madic-cric-standard-header .toplinks > a {
   font-weight: 700 !important;
   text-decoration: none !important;
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
 }
 body.madic-unified .madic-cric-standard-header .madic-lang-controls {
   display: flex !important;
@@ -1833,10 +2186,10 @@ body.madic-unified .madic-cric-standard-header .madic-lang-controls button {
   min-width: 44px !important;
   min-height: 39px !important;
   padding: 8px 11px !important;
-  border:1px solid var(--madic-border)!important;
-  border-radius:10px!important;
-  background:var(--madic-accent)!important;
-  color:#fff!important;
+  border: 1px solid var(--madic-border) !important;
+  border-radius: 10px !important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
   font-weight: 700 !important;
   cursor: default !important;
   opacity: 1 !important;
@@ -1845,14 +2198,14 @@ body.madic-unified
   .madic-cric-standard-header
   .madic-lang-controls
   button[data-lang="fr"] {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
 }
 body.madic-unified:not([data-page="cric-dashboard"])
   .madic-unified-content
   .madic-cric-standard-header
   a {
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
 }
 /* Conserver les surfaces de travail foncees et y restaurer la lisibilite. */
 body.madic-unified[data-page="messagerie-cric"]
@@ -1861,7 +2214,7 @@ body.madic-unified[data-page="messagerie-cric"]
 body.madic-unified[data-page="profil-professionnel-cric"]
   .madic-unified-content
   :is(.madic-profile-address, .madic-profile-address-section) {
-  color:var(--madic-text);
+  color: var(--madic-text);
 }
 body.madic-unified[data-page="messagerie-cric"]
   .madic-unified-content
@@ -1871,7 +2224,7 @@ body.madic-unified[data-page="profil-professionnel-cric"]
   .madic-unified-content
   :is(.madic-profile-address, .madic-profile-address-section)
   :is(h2, h3, h4, label, small) {
-  color:var(--madic-text-muted);
+  color: var(--madic-text-muted);
 }
 @media (max-width: 850px) {
   body.madic-unified .madic-cric-standard-header {
@@ -1887,9 +2240,9 @@ body.madic-unified[data-page="profil-professionnel-cric"]
 body.madic-unified[data-page="profil-professionnel-cric"]
   .madic-unified-content
   .madic-address-section {
-  background:var(--madic-surface)!important;
-  color:var(--madic-text)!important;
-  border-color:var(--madic-border)!important;
+  background: var(--madic-surface) !important;
+  color: var(--madic-text) !important;
+  border-color: var(--madic-border) !important;
 }
 body.madic-unified[data-page="profil-professionnel-cric"]
   .madic-unified-content
@@ -1899,46 +2252,46 @@ body.madic-unified[data-page="profil-professionnel-cric"]
   .madic-unified-content
   .madic-address-section
   label {
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
   opacity: 1 !important;
 }
 body.madic-unified[data-page="profil-professionnel-cric"]
   .madic-unified-content
   .madic-address-section
   :is(p, .muted, small) {
-  color:var(--madic-text-muted)!important;
+  color: var(--madic-text-muted) !important;
   opacity: 1 !important;
 }
 body.madic-unified[data-page="profil-professionnel-cric"]
   .madic-unified-content
   .madic-address-section
   :is(input, select, textarea) {
-  background:var(--madic-surface)!important;
-  color:var(--madic-text)!important;
-  border:1px solid var(--madic-border)!important;
+  background: var(--madic-surface) !important;
+  color: var(--madic-text) !important;
+  border: 1px solid var(--madic-border) !important;
   opacity: 1 !important;
 }
 body.madic-unified[data-page="profil-professionnel-cric"]
   .madic-unified-content
   .madic-address-section
   :is(input, select, textarea)[readonly] {
-  background:var(--madic-surface)!important;
-  color:var(--madic-text)!important;
+  background: var(--madic-surface) !important;
+  color: var(--madic-text) !important;
   opacity: 1 !important;
 }
 body.madic-unified[data-page="profil-professionnel-cric"]
   .madic-unified-content
   #profileStatus {
-  color:var(--madic-text)!important;
-  background:var(--madic-surface)!important;
-  border-left-color:var(--madic-border)!important;
+  color: var(--madic-text) !important;
+  background: var(--madic-surface) !important;
+  border-left-color: var(--madic-border) !important;
 }
 body.madic-unified[data-page="messagerie-cric"]
   .madic-unified-content
   :is(.madic-msg-side, .madic-msg-chat) {
-  background:var(--madic-surface)!important;
-  color:var(--madic-text)!important;
-  border-color:var(--madic-border)!important;
+  background: var(--madic-surface) !important;
+  color: var(--madic-text) !important;
+  border-color: var(--madic-border) !important;
 }
 body.madic-unified[data-page="messagerie-cric"]
   .madic-unified-content
@@ -1951,7 +2304,7 @@ body.madic-unified[data-page="messagerie-cric"]
 body.madic-unified[data-page="messagerie-cric"]
   .madic-unified-content
   .madic-msg-bubble {
-  color:#fff!important;
+  color: #fff !important;
 }
 body.madic-unified[data-page="messagerie-cric"]
   .madic-unified-content
@@ -1960,31 +2313,31 @@ body.madic-unified[data-page="messagerie-cric"]
 body.madic-unified[data-page="messagerie-cric"]
   .madic-unified-content
   #msgAutoRefreshState {
-  color:var(--madic-text-muted)!important;
+  color: var(--madic-text-muted) !important;
   opacity: 1 !important;
 }
 body.madic-unified[data-page="messagerie-cric"]
   .madic-unified-content
   .madic-msg-conversations
   .madic-client-group-toggle {
-  background:var(--madic-surface)!important;
-  border-color:var(--madic-border)!important;
+  background: var(--madic-surface) !important;
+  border-color: var(--madic-border) !important;
 }
 body.madic-unified[data-page="messagerie-cric"]
   .madic-unified-content
   .madic-msg-conversations
   ul
   button {
-  background:var(--madic-accent)!important;
-  border-color:var(--madic-border)!important;
+  background: var(--madic-accent) !important;
+  border-color: var(--madic-border) !important;
 }
 body.madic-unified[data-page="messagerie-cric"]
   .madic-unified-content
   .madic-msg-conversations
   ul
   button[aria-current="true"] {
-  background:var(--madic-accent)!important;
-  border-color:var(--madic-border)!important;
+  background: var(--madic-accent) !important;
+  border-color: var(--madic-border) !important;
 }
 body.madic-unified[data-page="messagerie-cric"]
   .madic-unified-content
@@ -1994,7 +2347,7 @@ body.madic-unified[data-page="messagerie-cric"]
   .madic-unified-content
   .madic-msg-conversations
   small {
-  color:var(--madic-text-muted)!important;
+  color: var(--madic-text-muted) !important;
   opacity: 1 !important;
 }
 body.madic-unified[data-page="messagerie-cric"]
@@ -2007,7 +2360,7 @@ body.madic-unified[data-page="messagerie-cric"]
     .madic-attachment-meta,
     .madic-attachment-size
   ) {
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
   opacity: 1 !important;
 }
 
@@ -2016,20 +2369,20 @@ body.madic-unified[data-page="messagerie-cric"]
 body.madic-unified[data-page="gestion-dossiers-cric"]
   .madic-unified-content
   .madic-stage-hero {
-  color:var(--madic-text);
+  color: var(--madic-text);
 }
 body.madic-unified[data-page="gestion-dossiers-cric"]
   .madic-unified-content
   .madic-stage-hero
   h2 {
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
   opacity: 1 !important;
 }
 body.madic-unified[data-page="gestion-dossiers-cric"]
   .madic-unified-content
   .madic-stage-hero
   :is(p, .madic-stage-kicker) {
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
   opacity: 1 !important;
 }
 body.madic-unified[data-page="gestion-dossiers-cric"]
@@ -2037,7 +2390,7 @@ body.madic-unified[data-page="gestion-dossiers-cric"]
   .madic-stage-stats
   article
   :is(span, small) {
-  color:var(--madic-text-muted)!important;
+  color: var(--madic-text-muted) !important;
   opacity: 1 !important;
 }
 body.madic-unified[data-page="gestion-dossiers-cric"]
@@ -2045,16 +2398,16 @@ body.madic-unified[data-page="gestion-dossiers-cric"]
   .madic-stage-stats
   article
   strong {
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
   opacity: 1 !important;
 }
 body.madic-unified[data-page="gestion-dossiers-cric"]
   .madic-unified-content
   .madic-tools-shortcuts
   a {
-  color:var(--madic-text)!important;
-  background:var(--madic-surface);
-  border-color:var(--madic-border);
+  color: var(--madic-text) !important;
+  background: var(--madic-surface);
+  border-color: var(--madic-border);
   opacity: 1 !important;
   text-decoration: none;
 }
@@ -2066,20 +2419,20 @@ body.madic-unified[data-page="gestion-dossiers-cric"]
   .madic-unified-content
   .madic-tools-shortcuts
   a:focus-visible {
-  color:var(--madic-text)!important;
-  background:var(--madic-surface);
-  border-color:var(--madic-border);
+  color: var(--madic-text) !important;
+  background: var(--madic-surface);
+  border-color: var(--madic-border);
 }
 body.madic-unified[data-page="gestion-dossiers-cric"]
   .madic-unified-content
   .madic-page-lead {
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
   opacity: 1 !important;
 }
 body.madic-unified[data-page="gestion-dossiers-cric"]
   .madic-unified-content
   .cric-return-link {
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
 }
 
 /* Inline HTML styles */
@@ -2088,25 +2441,25 @@ body.madic-unified
   .madic-cric-standard-header
   .madic-lang-controls
   button[data-lang] {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
   cursor: pointer !important;
 }
 body.madic-unified
   .madic-cric-standard-header
   .madic-lang-controls
   button[data-lang].madic-lang-active {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
 }
 
 /* Messagerie: uniformisation du tableau de bord */
 body.madic-unified[data-page="messagerie-cric"] {
-  background:var(--madic-surface);
-  color:var(--madic-text);
+  background: var(--madic-surface);
+  color: var(--madic-text);
 }
 body.madic-unified[data-page="messagerie-cric"] .madic-unified-content {
-  background:var(--madic-bg);
+  background: var(--madic-bg);
   min-width: 0;
 }
 body.madic-unified[data-page="messagerie-cric"] .madic-msg-wrap {
@@ -2116,29 +2469,29 @@ body.madic-unified[data-page="messagerie-cric"] .madic-msg-wrap {
   padding: 0 clamp(16px, 2.5vw, 36px);
 }
 body.madic-unified[data-page="messagerie-cric"] .madic-cric-standard-header {
-  background:var(--madic-surface);
-  border-bottom:1px solid var(--madic-border);
+  background: var(--madic-surface);
+  border-bottom: 1px solid var(--madic-border);
 }
 body.madic-unified[data-page="messagerie-cric"] .madic-msg-side,
 body.madic-unified[data-page="messagerie-cric"] .madic-msg-chat {
-  background:var(--madic-surface)!important;
-  color:var(--madic-text)!important;
-  border:1px solid var(--madic-border)!important;
+  background: var(--madic-surface) !important;
+  color: var(--madic-text) !important;
+  border: 1px solid var(--madic-border) !important;
 }
 body.madic-unified[data-page="messagerie-cric"] .madic-header-signout {
-  background:var(--madic-surface)!important;
-  color:var(--madic-text)!important;
-  border:1px solid var(--madic-border)!important;
+  background: var(--madic-surface) !important;
+  color: var(--madic-text) !important;
+  border: 1px solid var(--madic-border) !important;
   padding: 9px 14px;
-  border-radius:9px;
+  border-radius: 9px;
   cursor: pointer;
 }
 body.madic-unified[data-page="messagerie-cric"] .madic-header-signout:hover {
-  background:var(--madic-surface)!important;
+  background: var(--madic-surface) !important;
 }
 body.madic-unified[data-page="messagerie-cric"] .madic-footer {
-  background:var(--madic-surface);
-  color:var(--madic-text);
+  background: var(--madic-surface);
+  color: var(--madic-text);
 }
 body.madic-unified[data-page="messagerie-cric"] [hidden] {
   display: none !important;
@@ -2151,7 +2504,7 @@ body.madic-unified[data-page="messagerie-cric"] .madic-unified-content {
   flex-direction: column;
   min-height: 100vh;
   min-width: 0;
-  background:var(--madic-bg)!important;
+  background: var(--madic-bg) !important;
 }
 body.madic-unified[data-page="messagerie-cric"]
   .madic-unified-layout
@@ -2161,11 +2514,11 @@ body.madic-unified[data-page="messagerie-cric"]
   min-height: 78px !important;
   margin: 0 !important;
   padding: 12px 34px !important;
-  border:0!important;
-  border-bottom:1px solid var(--madic-border)!important;
-  border-radius:0!important;
-  background:var(--madic-surface)!important;
-  box-shadow:none!important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--madic-border) !important;
+  border-radius: 0 !important;
+  background: var(--madic-surface) !important;
+  box-shadow: none !important;
   backdrop-filter: none !important;
 }
 body.madic-unified[data-page="messagerie-cric"]
@@ -2186,11 +2539,11 @@ body.madic-unified[data-page="messagerie-cric"]
   max-width: none;
   margin: 0;
   padding: 40px 34px 23px !important;
-  border-radius:0;
+  border-radius: 0;
   flex-shrink: 0;
-  background:var(--madic-surface)!important;
-  border-top:1px solid var(--madic-border)!important;
-  color:var(--madic-text)!important;
+  background: var(--madic-surface) !important;
+  border-top: 1px solid var(--madic-border) !important;
+  color: var(--madic-text) !important;
   text-align: left;
 }
 body.madic-unified[data-page="messagerie-cric"]
@@ -2216,23 +2569,23 @@ body.madic-unified[data-page="messagerie-cric"]
     .madic-footer-bottom,
     .madic-footer-unavailable
   ) {
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
 }
 body.madic-unified[data-page="messagerie-cric"]
   footer.madic-footer
   .madic-footer-name {
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
 }
 body.madic-unified[data-page="messagerie-cric"]
   footer.madic-footer
   .madic-footer-right
   a {
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
 }
 body.madic-unified[data-page="messagerie-cric"]
   footer.madic-footer
   .madic-footer-bottom {
-  border-top-color:var(--madic-border)!important;
+  border-top-color: var(--madic-border) !important;
 }
 body.madic-unified[data-page="messagerie-cric"] .toplinks #madicMsgLogout {
   display: inline-flex;
@@ -2240,11 +2593,11 @@ body.madic-unified[data-page="messagerie-cric"] .toplinks #madicMsgLogout {
   justify-content: center;
   padding: 6px 4px !important;
   min-height: 38px;
-  border:0!important;
-  border-radius:0!important;
+  border: 0 !important;
+  border-radius: 0 !important;
   background: transparent !important;
-  color:var(--madic-text)!important;
-  box-shadow:none!important;
+  color: var(--madic-text) !important;
+  box-shadow: none !important;
   font: inherit;
   font-weight: 500;
   cursor: pointer;
@@ -2258,7 +2611,7 @@ body.madic-unified[data-page="messagerie-cric"]
 body.madic-unified[data-page="messagerie-cric"]
   .toplinks
   #madicMsgLogout:focus-visible {
-  outline:2px solid var(--madic-border);
+  outline: 2px solid var(--madic-border);
   outline-offset: 3px;
 }
 @media (min-width: 801px) and (max-width: 1080px) {
@@ -2307,11 +2660,11 @@ body.madic-unified[data-page="messagerie-cric"]
   width: 100% !important;
   margin: 0 !important;
   padding: 12px 34px !important;
-  border:0!important;
-  border-bottom:1px solid var(--madic-border)!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  background:var(--madic-surface)!important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--madic-border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: var(--madic-surface) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -2342,10 +2695,10 @@ body.madic-unified[data-page="messagerie-cric"]
   width: 42px;
   height: 42px;
   flex: 0 0 42px;
-  border:1px solid var(--madic-border)!important;
-  border-radius:50%!important;
-  background:var(--madic-surface)!important;
-  color:var(--madic-text)!important;
+  border: 1px solid var(--madic-border) !important;
+  border-radius: 50% !important;
+  background: var(--madic-surface) !important;
+  color: var(--madic-text) !important;
   text-decoration: none !important;
 }
 body.madic-unified[data-page="messagerie-cric"]
@@ -2434,11 +2787,11 @@ html
   margin: 0 !important;
   padding: 12px 34px !important;
   gap: 14px !important;
-  border:0!important;
-  border-bottom:1px solid var(--madic-border)!important;
-  border-radius:0!important;
-  background:var(--madic-surface)!important;
-  box-shadow:none!important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--madic-border) !important;
+  border-radius: 0 !important;
+  background: var(--madic-surface) !important;
+  box-shadow: none !important;
   font:
     14px/1.3 Inter,
     system-ui,
@@ -2456,7 +2809,7 @@ html
   flex: 0 0 auto;
   margin: 0 !important;
   padding: 0 !important;
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
   font: inherit !important;
   font-size: 22px !important;
   font-weight: 850 !important;
@@ -2471,7 +2824,7 @@ html
   > header.madic-cric-standard-header
   > .brand
   > span {
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
 }
 
 html
@@ -2480,7 +2833,7 @@ html
   > header.madic-cric-standard-header
   > .brand
   > small {
-  color:var(--madic-text-muted)!important;
+  color: var(--madic-text-muted) !important;
   font-size: 0.8em !important;
   letter-spacing: inherit !important;
 }
@@ -2518,11 +2871,11 @@ html
   min-height: 36px !important;
   margin: 0 !important;
   padding: 0 !important;
-  border:0!important;
-  border-radius:0!important;
+  border: 0 !important;
+  border-radius: 0 !important;
   background: transparent !important;
-  box-shadow:none!important;
-  color:#fff!important;
+  box-shadow: none !important;
+  color: #fff !important;
   font: inherit !important;
   font-weight: 700 !important;
   white-space: nowrap;
@@ -2549,10 +2902,10 @@ html
   gap: 5px !important;
   margin: 0 !important;
   padding: 0 !important;
-  border:0!important;
-  border-radius:0!important;
+  border: 0 !important;
+  border-radius: 0 !important;
   background: none !important;
-  box-shadow:none!important;
+  box-shadow: none !important;
 }
 
 html
@@ -2568,14 +2921,14 @@ html
   min-width: 40px !important;
   padding: 0 10px !important;
   margin: 0 !important;
-  border:1px solid var(--madic-border)!important;
-  border-radius:9px!important;
-  background:var(--madic-accent)!important;
-  color:#fff!important;
+  border: 1px solid var(--madic-border) !important;
+  border-radius: 9px !important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
   font: inherit !important;
   font-size: 12px !important;
   font-weight: 700 !important;
-  box-shadow:none!important;
+  box-shadow: none !important;
   cursor: pointer;
 }
 
@@ -2586,8 +2939,8 @@ html
   > nav.toplinks
   > .madic-lang-controls
   > button[data-lang][aria-pressed="true"] {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
 }
 
 html
@@ -2607,10 +2960,10 @@ html
   min-height: 36px !important;
   margin: 0 !important;
   padding: 0 !important;
-  border:1px solid var(--madic-border)!important;
-  border-radius:50%!important;
-  background:var(--madic-surface)!important;
-  color:var(--madic-text)!important;
+  border: 1px solid var(--madic-border) !important;
+  border-radius: 50% !important;
+  background: var(--madic-surface) !important;
+  color: var(--madic-text) !important;
   order: 0 !important;
 }
 
@@ -2651,9 +3004,9 @@ html
   min-width: 18px;
   height: 18px;
   padding: 0 4px;
-  border-radius:12px;
-  background:var(--madic-surface);
-  color:var(--madic-text);
+  border-radius: 12px;
+  background: var(--madic-surface);
+  color: var(--madic-text);
   font:
     800 10px/1 Inter,
     system-ui,
@@ -2674,7 +3027,7 @@ html
   > header.madic-cric-standard-header
   > nav.toplinks
   :is(a, button):focus-visible {
-  outline:2px solid var(--madic-border);
+  outline: 2px solid var(--madic-border);
   outline-offset: 2px;
 }
 
@@ -2707,7 +3060,7 @@ html
     height: auto !important;
     padding: 13px !important;
     gap: 10px !important;
-    border-right:0!important;
+    border-right: 0 !important;
   }
 
   html
@@ -2790,8 +3143,8 @@ html
     margin: 0 !important;
     padding: 0 12px !important;
     gap: 9px !important;
-    border:1px solid transparent!important;
-    border-radius:10px!important;
+    border: 1px solid transparent !important;
+    border-radius: 10px !important;
     font:
       700 13px/1.2 Inter,
       system-ui,
@@ -2809,10 +3162,10 @@ html
     > .madic-unified-sidebar
     > nav
     > a[aria-current="page"] {
-    border-color:var(--madic-border)!important;
-    background:var(--madic-accent)!important;
-    color:#fff!important;
-    box-shadow:none;
+    border-color: var(--madic-border) !important;
+    background: var(--madic-accent) !important;
+    color: #fff !important;
+    box-shadow: none;
   }
 
   html
@@ -2966,7 +3319,7 @@ html
   display: block;
   width: 20px;
   height: 20px;
-  color:#fff;
+  color: #fff;
 }
 
 @media screen and (max-width: 850px) {
@@ -3005,7 +3358,7 @@ html
     > header.madic-cric-standard-header
     > .brand
     > small {
-    color:var(--madic-text-muted)!important;
+    color: var(--madic-text-muted) !important;
   }
 
   html
@@ -3063,9 +3416,9 @@ html
     margin: 12px 16px 0 !important;
     padding: 13px 12px 30px !important;
     gap: 0 !important;
-    border:0!important;
-    border-radius:0!important;
-    background:var(--madic-sidebar)!important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: var(--madic-sidebar) !important;
   }
 
   html
@@ -3075,7 +3428,7 @@ html
     > .madic-unified-brand {
     gap: 11px !important;
     padding: 17px 7px 12px !important;
-    border-bottom-color:var(--madic-border);
+    border-bottom-color: var(--madic-border);
   }
 
   html
@@ -3109,7 +3462,7 @@ html
     min-height: 38px !important;
     padding: 9px 12px !important;
     gap: 12px !important;
-    border:0!important;
+    border: 0 !important;
     font:
       600 0.87rem/1.25 Inter,
       system-ui,
@@ -3122,7 +3475,7 @@ html
     > .madic-unified-sidebar
     > nav
     > a[aria-current="page"] {
-    border-inline-start:3px solid var(--madic-border)!important;
+    border-inline-start: 3px solid var(--madic-border) !important;
   }
 }
 
@@ -3154,9 +3507,9 @@ body.madic-unified .madic-unified-layout {
   width: 100%;
 }
 body.madic-unified .madic-unified-layout > header {
-  border-radius:13px;
-  background:var(--madic-surface);
-  border:1px solid var(--madic-border);
+  border-radius: 13px;
+  background: var(--madic-surface);
+  border: 1px solid var(--madic-border);
   padding: 14px 20px;
   margin-bottom: 22px;
 }
@@ -3165,18 +3518,18 @@ body.madic-unified .madic-unified-layout > header {
   }
 }
 body.madic-unified:not() .madic-unified-layout > header {
-  background:var(--madic-surface);
-  border:1px solid var(--madic-border);
-  border-radius:12px;
-  box-shadow:none;
-  color:var(--madic-text);
+  background: var(--madic-surface);
+  border: 1px solid var(--madic-border);
+  border-radius: 12px;
+  box-shadow: none;
+  color: var(--madic-text);
 }
 body.madic-unified .madic-unified-layout {
   grid-template-columns: 244px minmax(0, 1fr);
 }
 body.madic-unified .madic-unified-sidebar {
-  background:var(--madic-sidebar);
-  border-right:1px solid var(--madic-border);
+  background: var(--madic-sidebar);
+  border-right: 1px solid var(--madic-border);
   padding: 22px 14px;
   gap: 19px;
   display: flex;
@@ -3193,8 +3546,8 @@ body.madic-unified .madic-unified-brand {
   align-items: center;
   gap: 10px;
   padding: 7px 7px 18px;
-  border-bottom:1px solid var(--madic-border);
-  color:var(--madic-text);
+  border-bottom: 1px solid var(--madic-border);
+  color: var(--madic-text);
 }
 body.madic-unified .madic-unified-monogram {
   display: grid;
@@ -3203,7 +3556,7 @@ body.madic-unified .madic-unified-monogram {
   height: 53px;
   flex: 0 0 53px;
   background: transparent;
-  border-radius:0;
+  border-radius: 0;
 }
 body.madic-unified .madic-unified-monogram img {
   display: block;
@@ -3215,11 +3568,11 @@ body.madic-unified .madic-unified-brand strong {
   display: block;
   font-size: 14px;
   letter-spacing: 0.02em;
-  color:var(--madic-text);
+  color: var(--madic-text);
 }
 body.madic-unified .madic-unified-brand small {
   display: block;
-  color:var(--madic-text-muted);
+  color: var(--madic-text-muted);
   font-size: 11px;
   margin-top: 5px;
 }
@@ -3235,12 +3588,12 @@ body.madic-unified .madic-unified-sidebar nav a {
   min-height: 43px;
   padding: 10px 12px;
   box-sizing: border-box;
-  border-radius:10px;
+  border-radius: 10px;
   font-size: 0.83rem;
   font-weight: 600;
-  color:#fff!important;
+  color: #fff !important;
   text-decoration: none !important;
-  border:1px solid transparent;
+  border: 1px solid transparent;
   transition:
     background 0.16s ease,
     transform 0.16s ease;
@@ -3262,21 +3615,21 @@ body.madic-unified .madic-unified-sidebar nav .madic-heroicon {
 }
 body.madic-unified .madic-unified-sidebar nav a.madic-v2-group-start {
   margin-top: 12px;
-  border-top:1px solid var(--madic-border);
+  border-top: 1px solid var(--madic-border);
   padding-top: 15px;
 }
 body.madic-unified .madic-unified-sidebar nav a:hover {
-  background:transparent;
+  background: transparent;
   transform: translateX(2px);
 }
 body.madic-unified .madic-unified-sidebar nav a[aria-current="page"] {
-  background:var(--madic-accent);
-  color:#fff!important;
-  border:1px solid var(--madic-border);
-  box-shadow:none;
+  background: var(--madic-accent);
+  color: #fff !important;
+  border: 1px solid var(--madic-border);
+  box-shadow: none;
 }
 body.madic-unified .madic-unified-sidebar nav a:focus-visible {
-  outline:3px solid var(--madic-border);
+  outline: 3px solid var(--madic-border);
   outline-offset: 2px;
 }
 @media (max-width: 850px) {
@@ -3351,11 +3704,11 @@ body.madic-unified:not()
   min-height: 62px !important;
   box-sizing: border-box !important;
   padding: 12px 20px !important;
-  background:var(--madic-surface)!important;
-  border:1px solid var(--madic-border)!important;
-  border-radius:13px!important;
+  background: var(--madic-surface) !important;
+  border: 1px solid var(--madic-border) !important;
+  border-radius: 13px !important;
   margin-bottom: 22px !important;
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
 }
 body.madic-unified .madic-cric-standard-header .toplinks {
   display: flex !important;
@@ -3367,7 +3720,7 @@ body.madic-unified .madic-cric-standard-header .toplinks {
 body.madic-unified .madic-cric-standard-header .toplinks > a {
   font-weight: 700 !important;
   text-decoration: none !important;
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
 }
 body.madic-unified .madic-cric-standard-header .madic-lang-controls {
   display: flex !important;
@@ -3378,10 +3731,10 @@ body.madic-unified .madic-cric-standard-header .madic-lang-controls button {
   min-width: 44px !important;
   min-height: 39px !important;
   padding: 8px 11px !important;
-  border:1px solid var(--madic-border)!important;
-  border-radius:10px!important;
-  background:var(--madic-accent)!important;
-  color:#fff!important;
+  border: 1px solid var(--madic-border) !important;
+  border-radius: 10px !important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
   font-weight: 700 !important;
   cursor: default !important;
   opacity: 1 !important;
@@ -3390,8 +3743,8 @@ body.madic-unified
   .madic-cric-standard-header
   .madic-lang-controls
   button[data-lang="fr"] {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
 }
 body.madic-unified .madic-unified-sidebar nav svg {
   width: 19px;
@@ -3420,22 +3773,22 @@ body.madic-unified .madic-unified-sidebar nav svg {
 .madic-lang-controls button {
   min-width: 44px;
   padding: 8px 12px;
-  border-radius:8px;
-  border:1px solid var(--madic-border);
-  background:var(--madic-accent);
-  color:#fff;
+  border-radius: 8px;
+  border: 1px solid var(--madic-border);
+  background: var(--madic-accent);
+  color: #fff;
   font:
     600 13px system-ui,
     sans-serif;
   cursor: pointer;
 }
 .madic-lang-controls button[aria-pressed="true"] {
-  background:var(--madic-accent);
-  color:#fff;
-  border-color:var(--madic-border);
+  background: var(--madic-accent);
+  color: #fff;
+  border-color: var(--madic-border);
 }
 .madic-lang-controls button:focus-visible {
-  outline:2px solid var(--madic-border);
+  outline: 2px solid var(--madic-border);
   outline-offset: 3px;
 }
 @media (max-width: 650px) {
@@ -3446,17 +3799,17 @@ body.madic-unified .madic-unified-sidebar nav svg {
   }
 }
 body.madic-unified .madic-unified-layout > header {
-  background:var(--madic-surface);
-  border:1px solid var(--madic-border);
-  border-radius:14px;
-  box-shadow:none;
+  background: var(--madic-surface);
+  border: 1px solid var(--madic-border);
+  border-radius: 14px;
+  box-shadow: none;
 }
 body.madic-unified .madic-unified-layout > header {
-  background:var(--madic-surface);
-  border:0;
-  border-bottom:1px solid var(--madic-border);
-  border-radius:0;
-  box-shadow:none;
+  background: var(--madic-surface);
+  border: 0;
+  border-bottom: 1px solid var(--madic-border);
+  border-radius: 0;
+  box-shadow: none;
   margin: 0 -22px 18px;
   padding: 14px 24px;
   min-height: 65px;
@@ -3466,14 +3819,14 @@ body.madic-unified .madic-unified-layout > header {
   gap: 16px;
 }
 body.madic-unified .madic-unified-layout > header .brand {
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
   font-weight: 800;
   letter-spacing: 0.015em;
   text-decoration: none;
   font-size: 1.35rem;
 }
 body.madic-unified .madic-unified-layout > header .brand small {
-  color:var(--madic-text-muted);
+  color: var(--madic-text-muted);
   font-size: 0.8em;
 }
 body.madic-unified .toplinks {
@@ -3482,7 +3835,7 @@ body.madic-unified .toplinks {
   gap: 14px;
 }
 body.madic-unified .toplinks > a {
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
   text-decoration: none;
   font-weight: 700;
 }
@@ -3491,8 +3844,8 @@ body.madic-unified .madic-top-notification {
   place-items: center;
   width: 34px;
   height: 34px;
-  border:1px solid var(--madic-border);
-  border-radius:50%;
+  border: 1px solid var(--madic-border);
+  border-radius: 50%;
   font-size: 1.3rem;
   order: 2;
 }
@@ -3502,14 +3855,14 @@ body.madic-unified .madic-lang-controls {
   align-items: center;
 }
 body.madic-unified .madic-lang-controls button {
-  border-radius:9px;
-  background:var(--madic-accent)!important;
-  color:#fff!important;
+  border-radius: 9px;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
   min-width: 40px;
 }
 body.madic-unified .madic-lang-controls button[aria-pressed="true"] {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
 }
 @media (max-width: 720px) {
   body.madic-unified .madic-unified-layout > header {
@@ -3538,9 +3891,9 @@ body.madic-unified .madic-top-notification-count:not([hidden]) {
   min-width: 18px;
   height: 18px;
   padding: 0 4px;
-  border-radius:12px;
-  background:var(--madic-surface);
-  color:var(--madic-text);
+  border-radius: 12px;
+  background: var(--madic-surface);
+  color: var(--madic-text);
   font-size: 10px;
   font-weight: 800;
   line-height: 1;
@@ -3562,12 +3915,12 @@ body.madic-unified .madic-unified-layout {
 }
 body.madic-unified .madic-unified-layout > header {
   position: relative;
-  background:var(--madic-surface);
-  border-bottom:1px solid var(--cric-stroke);
+  background: var(--madic-surface);
+  border-bottom: 1px solid var(--cric-stroke);
   padding: 15px clamp(18px, 2.5vw, 35px);
   min-height: 72px;
   margin: 0 calc(-1 * clamp(15px, 2.4vw, 38px)) 22px;
-  box-shadow:none;
+  box-shadow: none;
 }
 @media (max-width: 850px) {
   body.madic-unified .madic-unified-layout {
@@ -3615,11 +3968,11 @@ body.madic-unified .madic-unified-layout > header {
   min-height: 78px;
   margin: 0;
   padding: 12px 34px !important;
-  border-radius:0;
-  border:0;
-  border-bottom:1px solid var(--madic-border);
-  background:var(--madic-surface)!important;
-  box-shadow:none;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--madic-border);
+  background: var(--madic-surface) !important;
+  box-shadow: none;
   backdrop-filter: none;
 }
 @media (min-width: 801px) and (max-width: 1080px) {
@@ -3638,11 +3991,11 @@ body.madic-unified .toplinks #cricLogout {
   justify-content: center;
   padding: 6px 4px !important;
   min-height: 38px;
-  border:0!important;
-  border-radius:0!important;
+  border: 0 !important;
+  border-radius: 0 !important;
   background: transparent !important;
-  color:var(--madic-text)!important;
-  box-shadow:none!important;
+  color: var(--madic-text) !important;
+  box-shadow: none !important;
   font: inherit;
   font-weight: 500;
   cursor: pointer;
@@ -3652,7 +4005,7 @@ body.madic-unified .toplinks #cricLogout:hover {
   text-decoration: underline;
 }
 body.madic-unified .toplinks #cricLogout:focus-visible {
-  outline:2px solid var(--madic-border);
+  outline: 2px solid var(--madic-border);
   outline-offset: 3px;
 }
 @media (max-width: 600px) {
@@ -3697,11 +4050,11 @@ html
   margin: 0 !important;
   padding: 12px 34px !important;
   gap: 14px !important;
-  border:0!important;
-  border-bottom:1px solid var(--madic-border)!important;
-  border-radius:0!important;
-  background:var(--madic-surface)!important;
-  box-shadow:none!important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--madic-border) !important;
+  border-radius: 0 !important;
+  background: var(--madic-surface) !important;
+  box-shadow: none !important;
   font:
     14px/1.3 Inter,
     system-ui,
@@ -3718,7 +4071,7 @@ html
   flex: 0 0 auto;
   margin: 0 !important;
   padding: 0 !important;
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
   font: inherit !important;
   font-size: 22px !important;
   font-weight: 850 !important;
@@ -3732,7 +4085,7 @@ html
   > header.madic-cric-standard-header
   > .brand
   > span {
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
 }
 html
   body.madic-unified
@@ -3740,7 +4093,7 @@ html
   > header.madic-cric-standard-header
   > .brand
   > small {
-  color:var(--madic-text-muted)!important;
+  color: var(--madic-text-muted) !important;
   font-size: 0.8em !important;
   letter-spacing: inherit !important;
 }
@@ -3776,11 +4129,11 @@ html
   min-height: 36px !important;
   margin: 0 !important;
   padding: 0 !important;
-  border:0!important;
-  border-radius:0!important;
+  border: 0 !important;
+  border-radius: 0 !important;
   background: transparent !important;
-  box-shadow:none!important;
-  color:#fff!important;
+  box-shadow: none !important;
+  color: #fff !important;
   font: inherit !important;
   font-weight: 700 !important;
   white-space: nowrap;
@@ -3805,10 +4158,10 @@ html
   gap: 5px !important;
   margin: 0 !important;
   padding: 0 !important;
-  border:0!important;
-  border-radius:0!important;
+  border: 0 !important;
+  border-radius: 0 !important;
   background: none !important;
-  box-shadow:none!important;
+  box-shadow: none !important;
 }
 html
   body.madic-unified
@@ -3823,14 +4176,14 @@ html
   min-width: 40px !important;
   padding: 0 10px !important;
   margin: 0 !important;
-  border:1px solid var(--madic-border)!important;
-  border-radius:9px!important;
-  background:var(--madic-accent)!important;
-  color:#fff!important;
+  border: 1px solid var(--madic-border) !important;
+  border-radius: 9px !important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
   font: inherit !important;
   font-size: 12px !important;
   font-weight: 700 !important;
-  box-shadow:none!important;
+  box-shadow: none !important;
   cursor: pointer;
 }
 html
@@ -3840,8 +4193,8 @@ html
   > nav.toplinks
   > .madic-lang-controls
   > button[data-lang][aria-pressed="true"] {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
 }
 html
   body.madic-unified
@@ -3860,10 +4213,10 @@ html
   min-height: 36px !important;
   margin: 0 !important;
   padding: 0 !important;
-  border:1px solid var(--madic-border)!important;
-  border-radius:50%!important;
-  background:var(--madic-surface)!important;
-  color:var(--madic-text)!important;
+  border: 1px solid var(--madic-border) !important;
+  border-radius: 50% !important;
+  background: var(--madic-surface) !important;
+  color: var(--madic-text) !important;
   order: 0 !important;
 }
 html
@@ -3901,9 +4254,9 @@ html
   min-width: 18px;
   height: 18px;
   padding: 0 4px;
-  border-radius:12px;
-  background:var(--madic-surface);
-  color:var(--madic-text);
+  border-radius: 12px;
+  background: var(--madic-surface);
+  color: var(--madic-text);
   font:
     800 10px/1 Inter,
     system-ui,
@@ -3923,7 +4276,7 @@ html
   > header.madic-cric-standard-header
   > nav.toplinks
   :is(a, button):focus-visible {
-  outline:2px solid var(--madic-border);
+  outline: 2px solid var(--madic-border);
   outline-offset: 2px;
 }
 @media screen and (max-width: 1080px) {
@@ -3950,7 +4303,7 @@ html
     height: auto !important;
     padding: 13px !important;
     gap: 10px !important;
-    border-right:0!important;
+    border-right: 0 !important;
   }
   html
     body.madic-unified
@@ -4027,8 +4380,8 @@ html
     margin: 0 !important;
     padding: 0 12px !important;
     gap: 9px !important;
-    border:1px solid transparent!important;
-    border-radius:10px!important;
+    border: 1px solid transparent !important;
+    border-radius: 10px !important;
     font:
       700 13px/1.2 Inter,
       system-ui,
@@ -4045,10 +4398,10 @@ html
     > .madic-unified-sidebar
     > nav
     > a[aria-current="page"] {
-    border-color:var(--madic-border)!important;
-    background:var(--madic-accent)!important;
-    color:#fff!important;
-    box-shadow:none;
+    border-color: var(--madic-border) !important;
+    background: var(--madic-accent) !important;
+    color: #fff !important;
+    box-shadow: none;
   }
   html
     body.madic-unified
@@ -4170,7 +4523,7 @@ html
   display: block;
   width: 20px;
   height: 20px;
-  color:#fff;
+  color: #fff;
 }
 @media screen and (max-width: 850px) {
   html body.madic-unified > .madic-unified-layout {
@@ -4205,7 +4558,7 @@ html
     > header.madic-cric-standard-header
     > .brand
     > small {
-    color:var(--madic-text-muted)!important;
+    color: var(--madic-text-muted) !important;
   }
   html
     body.madic-unified
@@ -4255,9 +4608,9 @@ html
     margin: 12px 16px 0 !important;
     padding: 13px 12px 30px !important;
     gap: 0 !important;
-    border:0!important;
-    border-radius:0!important;
-    background:var(--madic-sidebar)!important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: var(--madic-sidebar) !important;
   }
   html
     body.madic-unified
@@ -4266,7 +4619,7 @@ html
     > .madic-unified-brand {
     gap: 11px !important;
     padding: 17px 7px 12px !important;
-    border-bottom-color:var(--madic-border);
+    border-bottom-color: var(--madic-border);
   }
   html
     body.madic-unified
@@ -4297,7 +4650,7 @@ html
     min-height: 38px !important;
     padding: 9px 12px !important;
     gap: 12px !important;
-    border:0!important;
+    border: 0 !important;
     font:
       600 0.87rem/1.25 Inter,
       system-ui,
@@ -4309,7 +4662,7 @@ html
     > .madic-unified-sidebar
     > nav
     > a[aria-current="page"] {
-    border-inline-start:3px solid var(--madic-border)!important;
+    border-inline-start: 3px solid var(--madic-border) !important;
   }
 }
 @media screen and (max-width: 360px) {
@@ -4321,50 +4674,50 @@ html
   }
 }
 html body.madic-unified .madic-unified-layout {
-  background:var(--madic-bg)!important;
+  background: var(--madic-bg) !important;
   min-height: 100vh !important;
 }
 html body.madic-unified .madic-unified-sidebar {
-  background:var(--madic-sidebar)!important;
-  color:#fff!important;
-  border-right:0!important;
-  box-shadow:none!important;
+  background: var(--madic-sidebar) !important;
+  color: #fff !important;
+  border-right: 0 !important;
+  box-shadow: none !important;
 }
 html body.madic-unified .madic-unified-sidebar .madic-unified-brand {
-  border-bottom:0!important;
+  border-bottom: 0 !important;
   padding-top: 24px !important;
   padding-bottom: 23px !important;
 }
 html body.madic-unified .madic-unified-sidebar .madic-unified-brand strong {
-  color:#fff!important;
+  color: #fff !important;
   font-size: 1.08rem !important;
   letter-spacing: 0.01em !important;
 }
 html body.madic-unified .madic-unified-sidebar .madic-unified-brand small {
-  color:#fff!important;
+  color: #fff !important;
 }
 html body.madic-unified .madic-unified-sidebar .madic-unified-caption {
   font-size: 0.67rem !important;
   letter-spacing: 0.13em !important;
-  color:#fff!important;
+  color: #fff !important;
   padding-left: 18px !important;
 }
 html body.madic-unified .madic-unified-sidebar nav > a {
-  border-radius:11px!important;
+  border-radius: 11px !important;
   margin: 2px 12px !important;
-  color:#fff!important;
+  color: #fff !important;
   min-height: 44px !important;
   font-weight: 550 !important;
   transition: background 0.18s ease !important;
 }
 html body.madic-unified .madic-unified-sidebar nav > a:hover {
-  background:transparent!important;
+  background: transparent !important;
 }
 html body.madic-unified .madic-unified-sidebar nav > a[aria-current="page"] {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
-  border:0!important;
-  box-shadow:none!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 @media (min-width: 901px) {
   html body.madic-unified .madic-unified-layout {
@@ -4398,7 +4751,7 @@ html body.madic-unified .madic-unified-sidebar nav > a[aria-current="page"] {
   }
 }
 html body.madic-unified .madic-unified-sidebar {
-  background:var(--madic-sidebar)!important;
+  background: var(--madic-sidebar) !important;
   gap: 0 !important;
 }
 html body.madic-unified .madic-unified-sidebar > .madic-unified-brand {
@@ -4432,10 +4785,10 @@ html body.madic-unified .madic-nav-tools > summary {
   min-height: 43px !important;
   margin: 0 !important;
   padding: 10px 14px !important;
-  border:0!important;
-  border-radius:10px!important;
+  border: 0 !important;
+  border-radius: 10px !important;
   background: transparent !important;
-  color:#fff!important;
+  color: #fff !important;
   font-size: 14px !important;
   font-weight: 550 !important;
   text-decoration: none !important;
@@ -4443,19 +4796,19 @@ html body.madic-unified .madic-nav-tools > summary {
   box-sizing: border-box !important;
 }
 html body.madic-unified .madic-cric-new-nav > a[aria-current="page"] {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
-  box-shadow:none!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
+  box-shadow: none !important;
 }
 html body.madic-unified .madic-cric-new-nav > a:hover,
 html body.madic-unified .madic-nav-tools > summary:hover {
-  background:transparent!important;
+  background: transparent !important;
 }
 html body.madic-unified .madic-cric-new-nav .madic-nav-icon {
   width: 23px !important;
   height: 23px !important;
   flex: 0 0 23px !important;
-  color:#fff!important;
+  color: #fff !important;
 }
 html body.madic-unified .madic-nav-tools {
   margin: 0 !important;
@@ -4491,7 +4844,7 @@ html body.madic-unified .madic-nav-submenu .madic-nav-icon {
   flex-basis: 16px !important;
 }
 html body.madic-unified .madic-nav-divider {
-  border-top:1px solid var(--madic-border);
+  border-top: 1px solid var(--madic-border);
   margin: 13px 5px 10px;
 }
 html body.madic-unified .madic-header-title,
@@ -4503,16 +4856,16 @@ html body.madic-unified .madic-header-right {
 }
 html body.madic-unified .madic-header-title .brand {
   font-size: 22px !important;
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
   white-space: nowrap;
 }
 html body.madic-unified .madic-header-title .brand span {
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
 }
 html body.madic-unified .madic-header-section {
   padding-left: 20px;
-  border-left:1px solid var(--madic-border);
-  color:var(--madic-text);
+  border-left: 1px solid var(--madic-border);
+  color: var(--madic-text);
   font-weight: 700;
   font-size: 13px;
   white-space: nowrap;
@@ -4526,9 +4879,9 @@ html body.madic-unified .madic-header-search {
   display: flex;
   align-items: center;
   gap: 10px;
-  border:1px solid var(--madic-border);
-  background:var(--madic-surface);
-  border-radius:11px;
+  border: 1px solid var(--madic-border);
+  background: var(--madic-surface);
+  border-radius: 11px;
   padding: 0 12px;
   min-width: 190px;
   width: clamp(220px, 29vw, 440px);
@@ -4544,11 +4897,11 @@ html body.madic-unified .madic-header-search svg {
   stroke-width: 2;
 }
 html body.madic-unified .madic-header-search input {
-  border:0!important;
-  box-shadow:none!important;
-  outline:none!important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
   background: transparent !important;
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
   font-size: 12px !important;
   width: 100%;
   min-width: 0;
@@ -4556,9 +4909,9 @@ html body.madic-unified .madic-header-search input {
   height: 36px !important;
 }
 html body.madic-unified .madic-header-search button {
-  border:0;
+  border: 0;
   background: transparent;
-  color:#fff;
+  color: #fff;
   font-size: 11px;
   padding: 4px;
   cursor: pointer;
@@ -4579,7 +4932,7 @@ html body.madic-unified .madic-header-profile > summary {
   gap: 9px;
   cursor: pointer;
   list-style: none;
-  color:var(--madic-text);
+  color: var(--madic-text);
   font-size: 12px;
   white-space: nowrap;
 }
@@ -4592,11 +4945,11 @@ html
 html body.madic-unified .madic-header-profile-avatar {
   width: 36px;
   height: 36px;
-  border-radius:50%;
+  border-radius: 50%;
   display: grid;
   place-items: center;
-  background:var(--madic-surface);
-  color:var(--madic-text);
+  background: var(--madic-surface);
+  color: var(--madic-text);
   font-size: 11px;
   font-weight: 800;
 }
@@ -4612,17 +4965,17 @@ html body.madic-unified .madic-header-profile-copy strong {
   font-size: 12px;
 }
 html body.madic-unified .madic-header-profile-copy small {
-  color:var(--madic-text-muted);
+  color: var(--madic-text-muted);
   font-size: 11px;
 }
 html body.madic-unified .madic-header-profile-menu {
   position: absolute;
   right: 0;
   top: calc(100% + 13px);
-  background:var(--madic-surface);
-  box-shadow:none;
-  border:1px solid var(--madic-border);
-  border-radius:10px;
+  background: var(--madic-surface);
+  box-shadow: none;
+  border: 1px solid var(--madic-border);
+  border-radius: 10px;
   min-width: 210px;
   z-index: 20;
   padding: 8px;
@@ -4633,17 +4986,17 @@ html body.madic-unified .madic-header-profile-menu > a,
 html body.madic-unified .madic-header-profile-menu > button {
   display: block !important;
   background: transparent !important;
-  color:#fff!important;
+  color: #fff !important;
   text-align: left !important;
-  border:0!important;
-  border-radius:6px!important;
+  border: 0 !important;
+  border-radius: 6px !important;
   padding: 10px !important;
   font-size: 12px !important;
   text-decoration: none !important;
   cursor: pointer;
 }
 html body.madic-unified .madic-header-profile-menu > *:hover {
-  background:var(--madic-surface)!important;
+  background: var(--madic-surface) !important;
 }
 @media (max-width: 1250px) {
   html body.madic-unified .madic-header-search {
@@ -4673,14 +5026,14 @@ html body.madic-unified .madic-header-profile-menu > *:hover {
   }
 }
 html body.madic-unified .madic-header-title .brand span {
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
 }
 html body.madic-unified .madic-unified-layout > .madic-unified-sidebar {
-  background:var(--madic-sidebar)!important;
+  background: var(--madic-sidebar) !important;
 }
 html body.madic-unified .madic-unified-sidebar .madic-unified-brand small {
   font-size: 12px !important;
-  color:#fff!important;
+  color: #fff !important;
 }
 html body.madic-unified .madic-cric-new-nav > a,
 html body.madic-unified .madic-nav-tools > summary {
@@ -4689,13 +5042,13 @@ html body.madic-unified .madic-nav-tools > summary {
   padding: 10px 12px !important;
   font-size: 0.83rem !important;
   font-weight: 600 !important;
-  border:1px solid transparent!important;
-  border-radius:10px!important;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
 }
 html body.madic-unified .madic-cric-new-nav > a[aria-current="page"] {
-  background:var(--madic-accent)!important;
-  border-color:var(--madic-border)!important;
-  box-shadow:none!important;
+  background: var(--madic-accent) !important;
+  border-color: var(--madic-border) !important;
+  box-shadow: none !important;
 }
 html body.madic-unified .madic-cric-new-nav .madic-nav-icon {
   width: 21px !important;
@@ -4845,14 +5198,14 @@ html body.madic-unified .madic-cric-new-nav .madic-nav-icon {
   flex-basis: 19px !important;
 }
 html body.madic-unified .madic-lang-controls button {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
-  border:1px solid var(--madic-border)!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
+  border: 1px solid var(--madic-border) !important;
 }
 html body.madic-unified .madic-lang-controls button[aria-pressed="true"] {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
-  border-color:var(--madic-border)!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
+  border-color: var(--madic-border) !important;
 }
 html body.madic-unified .madic-mobile-nav-toggle {
   display: none !important;
@@ -4878,10 +5231,10 @@ html body.madic-unified .madic-mobile-nav-toggle {
     min-height: 40px !important;
     margin: 4px 0 !important;
     padding: 8px 14px !important;
-    background:var(--madic-surface)!important;
-    color:var(--madic-text)!important;
-    border:1px solid var(--madic-border)!important;
-    border-radius:9px!important;
+    background: var(--madic-surface) !important;
+    color: var(--madic-text) !important;
+    border: 1px solid var(--madic-border) !important;
+    border-radius: 9px !important;
     font-size: 14px !important;
   }
   html body.madic-unified .madic-cric-new-nav {
@@ -5027,10 +5380,10 @@ html[lang^="en"]
   body.madic-unified
   .madic-lang-controls
   button[data-lang="fr"] {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
-  border:1px solid var(--madic-border)!important;
-  box-shadow:none!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
+  border: 1px solid var(--madic-border) !important;
+  box-shadow: none !important;
   opacity: 1 !important;
 }
 html[lang^="fr"] body.madic-unified .madic-lang-controls button[data-lang="fr"],
@@ -5038,10 +5391,10 @@ html[lang^="en"]
   body.madic-unified
   .madic-lang-controls
   button[data-lang="en"] {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
-  border:1px solid var(--madic-border)!important;
-  box-shadow:none!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
+  border: 1px solid var(--madic-border) !important;
+  box-shadow: none !important;
   opacity: 1 !important;
 }
 @media (max-width: 900px) {
@@ -5152,8 +5505,8 @@ html[lang^="en"]
   }
 }
 html body.madic-unified .madic-unified-sidebar {
-  background:var(--madic-sidebar)!important;
-  border-right:1px solid var(--madic-border)!important;
+  background: var(--madic-sidebar) !important;
+  border-right: 1px solid var(--madic-border) !important;
 }
 html body.madic-unified .madic-unified-brand {
   display: flex !important;
@@ -5195,7 +5548,7 @@ html body.madic-unified .madic-cric-new-nav > .madic-nav-tools > summary {
   padding: 10px 9px !important;
   margin: 0 !important;
   gap: 5px !important;
-  border-radius:10px!important;
+  border-radius: 10px !important;
   font-size: 0.83rem !important;
   font-weight: 600 !important;
   line-height: 1.25 !important;
@@ -5230,10 +5583,10 @@ html body.madic-unified .madic-cric-new-nav .madic-nav-icon {
   max-width: 21px !important;
 }
 html body.madic-unified .madic-cric-new-nav > a[aria-current="page"] {
-  background:var(--madic-accent)!important;
-  border:1px solid var(--madic-border)!important;
-  box-shadow:none!important;
-  color:#fff!important;
+  background: var(--madic-accent) !important;
+  border: 1px solid var(--madic-border) !important;
+  box-shadow: none !important;
+  color: #fff !important;
 }
 html body.madic-unified .madic-cric-new-nav > .madic-nav-tools {
   width: 100% !important;
@@ -5372,11 +5725,11 @@ html body.madic-unified .madic-cric-new-nav > .madic-nav-divider {
   margin: 3px 0 !important;
 }
 html body.madic-unified .madic-cric-new-nav > a[aria-current="page"] {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
-  border:1px solid var(--madic-border)!important;
-  border-left:1px solid var(--madic-border)!important;
-  box-shadow:none!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
+  border: 1px solid var(--madic-border) !important;
+  border-left: 1px solid var(--madic-border) !important;
+  box-shadow: none !important;
 }
 @media (max-width: 900px) {
   html body.madic-unified .madic-unified-sidebar .madic-cric-new-nav {
@@ -5483,10 +5836,10 @@ html body.madic-unified .madic-cric-new-nav > .madic-nav-divider {
   margin: 3px 0 !important;
 }
 html body.madic-unified .madic-cric-new-nav > a[aria-current="page"] {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
-  border:1px solid var(--madic-border)!important;
-  box-shadow:none!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
+  border: 1px solid var(--madic-border) !important;
+  box-shadow: none !important;
 }
 @media (max-width: 900px) {
   html body.madic-unified .madic-unified-sidebar .madic-cric-new-nav {
@@ -5596,11 +5949,11 @@ html body.madic-unified .madic-cric-new-nav > .madic-nav-divider {
   margin: 3px 0 !important;
 }
 html body.madic-unified .madic-cric-new-nav > a[aria-current="page"] {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
-  border:1px solid var(--madic-border)!important;
-  border-left:1px solid var(--madic-border)!important;
-  box-shadow:none!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
+  border: 1px solid var(--madic-border) !important;
+  border-left: 1px solid var(--madic-border) !important;
+  box-shadow: none !important;
 }
 @media (max-width: 900px) {
   html body.madic-unified .madic-unified-sidebar .madic-cric-new-nav {
@@ -5645,9 +5998,9 @@ body.madic-unified .madic-unified-layout {
   width: 100%;
 }
 body.madic-unified .madic-unified-layout > header {
-  border-radius:13px;
-  background:var(--madic-surface);
-  border:1px solid var(--madic-border);
+  border-radius: 13px;
+  background: var(--madic-surface);
+  border: 1px solid var(--madic-border);
   padding: 14px 20px;
   margin-bottom: 22px;
 }
@@ -5658,18 +6011,18 @@ body.madic-unified .madic-unified-layout > header {
 body.madic-unified:not([data-page="messagerie-cric"])
   .madic-unified-layout
   > header {
-  background:var(--madic-surface);
-  border:1px solid var(--madic-border);
-  border-radius:12px;
-  box-shadow:none;
-  color:var(--madic-text);
+  background: var(--madic-surface);
+  border: 1px solid var(--madic-border);
+  border-radius: 12px;
+  box-shadow: none;
+  color: var(--madic-text);
 }
 body.madic-unified .madic-unified-layout {
   grid-template-columns: 244px minmax(0, 1fr);
 }
 body.madic-unified .madic-unified-sidebar {
-  background:var(--madic-sidebar);
-  border-right:1px solid var(--madic-border);
+  background: var(--madic-sidebar);
+  border-right: 1px solid var(--madic-border);
   padding: 22px 14px;
   gap: 19px;
   display: flex;
@@ -5686,8 +6039,8 @@ body.madic-unified .madic-unified-brand {
   align-items: center;
   gap: 10px;
   padding: 7px 7px 18px;
-  border-bottom:1px solid var(--madic-border);
-  color:var(--madic-text);
+  border-bottom: 1px solid var(--madic-border);
+  color: var(--madic-text);
 }
 body.madic-unified .madic-unified-monogram {
   display: grid;
@@ -5696,7 +6049,7 @@ body.madic-unified .madic-unified-monogram {
   height: 53px;
   flex: 0 0 53px;
   background: transparent;
-  border-radius:0;
+  border-radius: 0;
 }
 body.madic-unified .madic-unified-monogram img {
   display: block;
@@ -5708,11 +6061,11 @@ body.madic-unified .madic-unified-brand strong {
   display: block;
   font-size: 14px;
   letter-spacing: 0.02em;
-  color:var(--madic-text);
+  color: var(--madic-text);
 }
 body.madic-unified .madic-unified-brand small {
   display: block;
-  color:var(--madic-text-muted);
+  color: var(--madic-text-muted);
   font-size: 11px;
   margin-top: 5px;
 }
@@ -5728,12 +6081,12 @@ body.madic-unified .madic-unified-sidebar nav a {
   min-height: 43px;
   padding: 10px 12px;
   box-sizing: border-box;
-  border-radius:10px;
+  border-radius: 10px;
   font-size: 0.83rem;
   font-weight: 600;
-  color:#fff!important;
+  color: #fff !important;
   text-decoration: none !important;
-  border:1px solid transparent;
+  border: 1px solid transparent;
   transition:
     background 0.16s ease,
     transform 0.16s ease;
@@ -5754,17 +6107,17 @@ body.madic-unified .madic-unified-sidebar nav .madic-heroicon {
   opacity: 0.85;
 }
 body.madic-unified .madic-unified-sidebar nav a:hover {
-  background:transparent;
+  background: transparent;
   transform: translateX(2px);
 }
 body.madic-unified .madic-unified-sidebar nav a[aria-current="page"] {
-  background:var(--madic-accent);
-  color:#fff!important;
-  border:1px solid var(--madic-border);
-  box-shadow:none;
+  background: var(--madic-accent);
+  color: #fff !important;
+  border: 1px solid var(--madic-border);
+  box-shadow: none;
 }
 body.madic-unified .madic-unified-sidebar nav a:focus-visible {
-  outline:3px solid var(--madic-border);
+  outline: 3px solid var(--madic-border);
   outline-offset: 2px;
 }
 @media (max-width: 850px) {
@@ -5839,25 +6192,25 @@ body.madic-unified:not([data-page="messagerie-cric"])
   min-height: 62px !important;
   box-sizing: border-box !important;
   padding: 12px 20px !important;
-  background:var(--madic-surface)!important;
-  border:1px solid var(--madic-border)!important;
-  border-radius:13px!important;
+  background: var(--madic-surface) !important;
+  border: 1px solid var(--madic-border) !important;
+  border-radius: 13px !important;
   margin-bottom: 22px !important;
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
 }
 body.madic-unified .madic-cric-standard-header .brand {
   font-size: 22px !important;
   font-weight: 800 !important;
   text-decoration: none !important;
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
   white-space: nowrap;
 }
 body.madic-unified .madic-cric-standard-header .brand span {
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
 }
 body.madic-unified .madic-cric-standard-header .brand small {
   font-size: 0.75em !important;
-  color:var(--madic-text-muted)!important;
+  color: var(--madic-text-muted) !important;
 }
 body.madic-unified .madic-cric-standard-header .toplinks {
   display: flex !important;
@@ -5869,7 +6222,7 @@ body.madic-unified .madic-cric-standard-header .toplinks {
 body.madic-unified .madic-cric-standard-header .toplinks > a {
   font-weight: 700 !important;
   text-decoration: none !important;
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
 }
 body.madic-unified .madic-cric-standard-header .madic-lang-controls {
   display: flex !important;
@@ -5880,10 +6233,10 @@ body.madic-unified .madic-cric-standard-header .madic-lang-controls button {
   min-width: 44px !important;
   min-height: 39px !important;
   padding: 8px 11px !important;
-  border:1px solid var(--madic-border)!important;
-  border-radius:10px!important;
-  background:var(--madic-accent)!important;
-  color:#fff!important;
+  border: 1px solid var(--madic-border) !important;
+  border-radius: 10px !important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
   font-weight: 700 !important;
   cursor: default !important;
   opacity: 1 !important;
@@ -5892,14 +6245,14 @@ body.madic-unified
   .madic-cric-standard-header
   .madic-lang-controls
   button[data-lang="fr"] {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
 }
 body.madic-unified:not([data-page="messagerie-cric"])
   .madic-unified-content
   .madic-cric-standard-header
   a {
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
 }
 @media (max-width: 850px) {
   body.madic-unified .madic-cric-standard-header {
@@ -5936,22 +6289,22 @@ body.madic-unified .madic-unified-sidebar nav svg {
 .madic-lang-controls button {
   min-width: 44px;
   padding: 8px 12px;
-  border-radius:8px;
-  border:1px solid var(--madic-border);
-  background:var(--madic-accent);
-  color:#fff;
+  border-radius: 8px;
+  border: 1px solid var(--madic-border);
+  background: var(--madic-accent);
+  color: #fff;
   font:
     600 13px system-ui,
     sans-serif;
   cursor: pointer;
 }
 .madic-lang-controls button[aria-pressed="true"] {
-  background:var(--madic-accent);
-  color:#fff;
-  border-color:var(--madic-border);
+  background: var(--madic-accent);
+  color: #fff;
+  border-color: var(--madic-border);
 }
 .madic-lang-controls button:focus-visible {
-  outline:2px solid var(--madic-border);
+  outline: 2px solid var(--madic-border);
   outline-offset: 3px;
 }
 @media (max-width: 650px) {
@@ -5962,17 +6315,17 @@ body.madic-unified .madic-unified-sidebar nav svg {
   }
 }
 body.madic-unified[data-page="messagerie-cric"] .madic-unified-layout > header {
-  background:var(--madic-surface);
-  border:1px solid var(--madic-border);
-  border-radius:14px;
-  box-shadow:none;
+  background: var(--madic-surface);
+  border: 1px solid var(--madic-border);
+  border-radius: 14px;
+  box-shadow: none;
 }
 body.madic-unified[data-page="messagerie-cric"] .madic-unified-layout > header {
-  background:var(--madic-surface);
-  border:0;
-  border-bottom:1px solid var(--madic-border);
-  border-radius:0;
-  box-shadow:none;
+  background: var(--madic-surface);
+  border: 0;
+  border-bottom: 1px solid var(--madic-border);
+  border-radius: 0;
+  box-shadow: none;
   margin: 0 -22px 18px;
   padding: 14px 24px;
   min-height: 65px;
@@ -5985,7 +6338,7 @@ body.madic-unified[data-page="messagerie-cric"]
   .madic-unified-layout
   > header
   .brand {
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
   font-weight: 800;
   letter-spacing: 0.015em;
   text-decoration: none;
@@ -5996,7 +6349,7 @@ body.madic-unified[data-page="messagerie-cric"]
   > header
   .brand
   small {
-  color:var(--madic-text-muted);
+  color: var(--madic-text-muted);
   font-size: 0.8em;
 }
 body.madic-unified[data-page="messagerie-cric"] .madic-top-notification {
@@ -6004,8 +6357,8 @@ body.madic-unified[data-page="messagerie-cric"] .madic-top-notification {
   place-items: center;
   width: 34px;
   height: 34px;
-  border:1px solid var(--madic-border);
-  border-radius:50%;
+  border: 1px solid var(--madic-border);
+  border-radius: 50%;
   font-size: 1.3rem;
   order: 2;
 }
@@ -6015,16 +6368,16 @@ body.madic-unified[data-page="messagerie-cric"] .madic-lang-controls {
   align-items: center;
 }
 body.madic-unified[data-page="messagerie-cric"] .madic-lang-controls button {
-  border-radius:9px;
-  background:var(--madic-accent)!important;
-  color:#fff!important;
+  border-radius: 9px;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
   min-width: 40px;
 }
 body.madic-unified[data-page="messagerie-cric"]
   .madic-lang-controls
   button[aria-pressed="true"] {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
 }
 @media (max-width: 720px) {
   body.madic-unified[data-page="messagerie-cric"]
@@ -6058,9 +6411,9 @@ body.madic-unified[data-page="messagerie-cric"]
   min-width: 18px;
   height: 18px;
   padding: 0 4px;
-  border-radius:12px;
-  background:var(--madic-surface);
-  color:var(--madic-text);
+  border-radius: 12px;
+  background: var(--madic-surface);
+  color: var(--madic-text);
   font-size: 10px;
   font-weight: 800;
   line-height: 1;
@@ -6081,12 +6434,12 @@ body.madic-unified[data-page="messagerie-cric"] .madic-unified-layout {
 }
 body.madic-unified[data-page="messagerie-cric"] .madic-unified-layout > header {
   position: relative;
-  background:var(--madic-surface);
-  border-bottom:1px solid var(--cric-stroke);
+  background: var(--madic-surface);
+  border-bottom: 1px solid var(--cric-stroke);
   padding: 15px clamp(18px, 2.5vw, 35px);
   min-height: 72px;
   margin: 0 calc(-1 * clamp(15px, 2.4vw, 38px)) 22px;
-  box-shadow:none;
+  box-shadow: none;
 }
 @media (max-width: 850px) {
   body.madic-unified[data-page="messagerie-cric"] .madic-unified-layout {
@@ -6119,11 +6472,11 @@ body.madic-unified[data-page="messagerie-cric"] .madic-unified-layout > header {
   min-height: 78px;
   margin: 0;
   padding: 12px 34px !important;
-  border-radius:0;
-  border:0;
-  border-bottom:1px solid var(--madic-border);
-  background:var(--madic-surface)!important;
-  box-shadow:none;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--madic-border);
+  background: var(--madic-surface) !important;
+  box-shadow: none;
   backdrop-filter: none;
 }
 @media (min-width: 801px) and (max-width: 1080px) {
@@ -6181,11 +6534,11 @@ html
   margin: 0 !important;
   padding: 12px 34px !important;
   gap: 14px !important;
-  border:0!important;
-  border-bottom:1px solid var(--madic-border)!important;
-  border-radius:0!important;
-  background:var(--madic-surface)!important;
-  box-shadow:none!important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--madic-border) !important;
+  border-radius: 0 !important;
+  background: var(--madic-surface) !important;
+  box-shadow: none !important;
   font:
     14px/1.3 Inter,
     system-ui,
@@ -6202,7 +6555,7 @@ html
   flex: 0 0 auto;
   margin: 0 !important;
   padding: 0 !important;
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
   font: inherit !important;
   font-size: 22px !important;
   font-weight: 850 !important;
@@ -6216,7 +6569,7 @@ html
   > header.madic-cric-standard-header
   > .brand
   > span {
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
 }
 html
   body.madic-unified[data-page="messagerie-cric"]
@@ -6224,7 +6577,7 @@ html
   > header.madic-cric-standard-header
   > .brand
   > small {
-  color:var(--madic-text-muted)!important;
+  color: var(--madic-text-muted) !important;
   font-size: 0.8em !important;
   letter-spacing: inherit !important;
 }
@@ -6260,11 +6613,11 @@ html
   min-height: 36px !important;
   margin: 0 !important;
   padding: 0 !important;
-  border:0!important;
-  border-radius:0!important;
+  border: 0 !important;
+  border-radius: 0 !important;
   background: transparent !important;
-  box-shadow:none!important;
-  color:#fff!important;
+  box-shadow: none !important;
+  color: #fff !important;
   font: inherit !important;
   font-weight: 700 !important;
   white-space: nowrap;
@@ -6289,10 +6642,10 @@ html
   gap: 5px !important;
   margin: 0 !important;
   padding: 0 !important;
-  border:0!important;
-  border-radius:0!important;
+  border: 0 !important;
+  border-radius: 0 !important;
   background: none !important;
-  box-shadow:none!important;
+  box-shadow: none !important;
 }
 html
   body.madic-unified[data-page="messagerie-cric"]
@@ -6307,14 +6660,14 @@ html
   min-width: 40px !important;
   padding: 0 10px !important;
   margin: 0 !important;
-  border:1px solid var(--madic-border)!important;
-  border-radius:9px!important;
-  background:var(--madic-accent)!important;
-  color:#fff!important;
+  border: 1px solid var(--madic-border) !important;
+  border-radius: 9px !important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
   font: inherit !important;
   font-size: 12px !important;
   font-weight: 700 !important;
-  box-shadow:none!important;
+  box-shadow: none !important;
   cursor: pointer;
 }
 html
@@ -6324,8 +6677,8 @@ html
   > nav.toplinks
   > .madic-lang-controls
   > button[data-lang][aria-pressed="true"] {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
 }
 html
   body.madic-unified[data-page="messagerie-cric"]
@@ -6344,10 +6697,10 @@ html
   min-height: 36px !important;
   margin: 0 !important;
   padding: 0 !important;
-  border:1px solid var(--madic-border)!important;
-  border-radius:50%!important;
-  background:var(--madic-surface)!important;
-  color:var(--madic-text)!important;
+  border: 1px solid var(--madic-border) !important;
+  border-radius: 50% !important;
+  background: var(--madic-surface) !important;
+  color: var(--madic-text) !important;
   order: 0 !important;
 }
 html
@@ -6385,9 +6738,9 @@ html
   min-width: 18px;
   height: 18px;
   padding: 0 4px;
-  border-radius:12px;
-  background:var(--madic-surface);
-  color:var(--madic-text);
+  border-radius: 12px;
+  background: var(--madic-surface);
+  color: var(--madic-text);
   font:
     800 10px/1 Inter,
     system-ui,
@@ -6407,7 +6760,7 @@ html
   > header.madic-cric-standard-header
   > nav.toplinks
   :is(a, button):focus-visible {
-  outline:2px solid var(--madic-border);
+  outline: 2px solid var(--madic-border);
   outline-offset: 2px;
 }
 @media screen and (max-width: 1080px) {
@@ -6437,7 +6790,7 @@ html
     height: auto !important;
     padding: 13px !important;
     gap: 10px !important;
-    border-right:0!important;
+    border-right: 0 !important;
   }
   html
     body.madic-unified[data-page="messagerie-cric"]
@@ -6514,8 +6867,8 @@ html
     margin: 0 !important;
     padding: 0 12px !important;
     gap: 9px !important;
-    border:1px solid transparent!important;
-    border-radius:10px!important;
+    border: 1px solid transparent !important;
+    border-radius: 10px !important;
     font:
       700 13px/1.2 Inter,
       system-ui,
@@ -6532,10 +6885,10 @@ html
     > .madic-unified-sidebar
     > nav
     > a[aria-current="page"] {
-    border-color:var(--madic-border)!important;
-    background:var(--madic-accent)!important;
-    color:#fff!important;
-    box-shadow:none;
+    border-color: var(--madic-border) !important;
+    background: var(--madic-accent) !important;
+    color: #fff !important;
+    box-shadow: none;
   }
   html
     body.madic-unified[data-page="messagerie-cric"]
@@ -6672,7 +7025,7 @@ html
   display: block;
   width: 20px;
   height: 20px;
-  color:#fff;
+  color: #fff;
 }
 @media screen and (max-width: 850px) {
   html body.madic-unified[data-page="messagerie-cric"] > .madic-unified-layout {
@@ -6707,7 +7060,7 @@ html
     > header.madic-cric-standard-header
     > .brand
     > small {
-    color:var(--madic-text-muted)!important;
+    color: var(--madic-text-muted) !important;
   }
   html
     body.madic-unified[data-page="messagerie-cric"]
@@ -6760,9 +7113,9 @@ html
     margin: 12px 16px 0 !important;
     padding: 13px 12px 30px !important;
     gap: 0 !important;
-    border:0!important;
-    border-radius:0!important;
-    background:var(--madic-sidebar)!important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: var(--madic-sidebar) !important;
   }
   html
     body.madic-unified[data-page="messagerie-cric"]
@@ -6771,7 +7124,7 @@ html
     > .madic-unified-brand {
     gap: 11px !important;
     padding: 17px 7px 12px !important;
-    border-bottom-color:var(--madic-border);
+    border-bottom-color: var(--madic-border);
   }
   html
     body.madic-unified[data-page="messagerie-cric"]
@@ -6802,7 +7155,7 @@ html
     min-height: 38px !important;
     padding: 9px 12px !important;
     gap: 12px !important;
-    border:0!important;
+    border: 0 !important;
     font:
       600 0.87rem/1.25 Inter,
       system-ui,
@@ -6814,7 +7167,7 @@ html
     > .madic-unified-sidebar
     > nav
     > a[aria-current="page"] {
-    border-inline-start:3px solid var(--madic-border)!important;
+    border-inline-start: 3px solid var(--madic-border) !important;
   }
 }
 @media screen and (max-width: 360px) {
@@ -6826,20 +7179,20 @@ html
   }
 }
 html body.madic-unified[data-page="messagerie-cric"] .madic-unified-layout {
-  background:var(--madic-bg)!important;
+  background: var(--madic-bg) !important;
   min-height: 100vh !important;
 }
 html body.madic-unified[data-page="messagerie-cric"] .madic-unified-sidebar {
-  background:var(--madic-sidebar)!important;
-  color:#fff!important;
-  border-right:0!important;
-  box-shadow:none!important;
+  background: var(--madic-sidebar) !important;
+  color: #fff !important;
+  border-right: 0 !important;
+  box-shadow: none !important;
 }
 html
   body.madic-unified[data-page="messagerie-cric"]
   .madic-unified-sidebar
   .madic-unified-brand {
-  border-bottom:0!important;
+  border-bottom: 0 !important;
   padding-top: 24px !important;
   padding-bottom: 23px !important;
 }
@@ -6848,7 +7201,7 @@ html
   .madic-unified-sidebar
   .madic-unified-brand
   strong {
-  color:#fff!important;
+  color: #fff !important;
   font-size: 1.08rem !important;
   letter-spacing: 0.01em !important;
 }
@@ -6857,7 +7210,7 @@ html
   .madic-unified-sidebar
   .madic-unified-brand
   small {
-  color:#fff!important;
+  color: #fff !important;
 }
 html
   body.madic-unified[data-page="messagerie-cric"]
@@ -6865,7 +7218,7 @@ html
   .madic-unified-caption {
   font-size: 0.67rem !important;
   letter-spacing: 0.13em !important;
-  color:#fff!important;
+  color: #fff !important;
   padding-left: 18px !important;
 }
 html
@@ -6873,9 +7226,9 @@ html
   .madic-unified-sidebar
   nav
   > a {
-  border-radius:11px!important;
+  border-radius: 11px !important;
   margin: 2px 12px !important;
-  color:#fff!important;
+  color: #fff !important;
   min-height: 44px !important;
   font-weight: 550 !important;
   transition: background 0.18s ease !important;
@@ -6885,24 +7238,24 @@ html
   .madic-unified-sidebar
   nav
   > a:hover {
-  background:transparent!important;
+  background: transparent !important;
 }
 html
   body.madic-unified[data-page="messagerie-cric"]
   .madic-unified-sidebar
   nav
   > a[aria-current="page"] {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
-  border:0!important;
-  box-shadow:none!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 html
   body.madic-unified[data-page="messagerie-cric"]
   .madic-cric-standard-header {
-  background:var(--madic-surface)!important;
-  border-bottom:1px solid var(--madic-border)!important;
-  box-shadow:none!important;
+  background: var(--madic-surface) !important;
+  border-bottom: 1px solid var(--madic-border) !important;
+  box-shadow: none !important;
 }
 html
   body.madic-unified[data-page="messagerie-cric"]
@@ -6949,7 +7302,7 @@ html
   }
 }
 html body.madic-unified[data-page="messagerie-cric"] .madic-unified-sidebar {
-  background:var(--madic-sidebar)!important;
+  background: var(--madic-sidebar) !important;
   gap: 0 !important;
 }
 html
@@ -7000,10 +7353,10 @@ html
   min-height: 43px !important;
   margin: 0 !important;
   padding: 10px 14px !important;
-  border:0!important;
-  border-radius:10px!important;
+  border: 0 !important;
+  border-radius: 10px !important;
   background: transparent !important;
-  color:#fff!important;
+  color: #fff !important;
   font-size: 14px !important;
   font-weight: 550 !important;
   text-decoration: none !important;
@@ -7014,9 +7367,9 @@ html
   body.madic-unified[data-page="messagerie-cric"]
   .madic-cric-new-nav
   > a[aria-current="page"] {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
-  box-shadow:none!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
+  box-shadow: none !important;
 }
 html
   body.madic-unified[data-page="messagerie-cric"]
@@ -7026,7 +7379,7 @@ html
   body.madic-unified[data-page="messagerie-cric"]
   .madic-nav-tools
   > summary:hover {
-  background:transparent!important;
+  background: transparent !important;
 }
 html
   body.madic-unified[data-page="messagerie-cric"]
@@ -7035,7 +7388,7 @@ html
   width: 23px !important;
   height: 23px !important;
   flex: 0 0 23px !important;
-  color:#fff!important;
+  color: #fff !important;
 }
 html body.madic-unified[data-page="messagerie-cric"] .madic-nav-tools {
   margin: 0 !important;
@@ -7080,11 +7433,11 @@ html body.madic-unified[data-page="messagerie-cric"] .madic-nav-submenu > a {
   display: flex;
   align-items: center;
   gap: 9px;
-  color:#fff;
+  color: #fff;
   text-decoration: none;
   padding: 8px 10px;
   font-size: 12px;
-  border-radius:8px;
+  border-radius: 8px;
 }
 html
   body.madic-unified[data-page="messagerie-cric"]
@@ -7095,7 +7448,7 @@ html
   flex-basis: 16px !important;
 }
 html body.madic-unified[data-page="messagerie-cric"] .madic-nav-divider {
-  border-top:1px solid var(--madic-border);
+  border-top: 1px solid var(--madic-border);
   margin: 13px 5px 10px;
 }
 html
@@ -7107,11 +7460,11 @@ html
   gap: 18px !important;
   margin: 0 !important;
   padding: 10px 24px !important;
-  border-radius:0!important;
+  border-radius: 0 !important;
   min-height: 72px !important;
-  background:var(--madic-surface)!important;
-  border:0!important;
-  border-bottom:1px solid var(--madic-border)!important;
+  background: var(--madic-surface) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--madic-border) !important;
   box-sizing: border-box !important;
 }
 html body.madic-unified[data-page="messagerie-cric"] .madic-header-title,
@@ -7126,7 +7479,7 @@ html
   .madic-header-title
   .brand {
   font-size: 22px !important;
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
   white-space: nowrap;
 }
 html
@@ -7134,12 +7487,12 @@ html
   .madic-header-title
   .brand
   span {
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
 }
 html body.madic-unified[data-page="messagerie-cric"] .madic-header-section {
   padding-left: 20px;
-  border-left:1px solid var(--madic-border);
-  color:var(--madic-text);
+  border-left: 1px solid var(--madic-border);
+  color: var(--madic-text);
   font-weight: 700;
   font-size: 13px;
   white-space: nowrap;
@@ -7153,9 +7506,9 @@ html body.madic-unified[data-page="messagerie-cric"] .madic-header-search {
   display: flex;
   align-items: center;
   gap: 10px;
-  border:1px solid var(--madic-border);
-  background:var(--madic-surface);
-  border-radius:11px;
+  border: 1px solid var(--madic-border);
+  background: var(--madic-surface);
+  border-radius: 11px;
   padding: 0 12px;
   min-width: 190px;
   width: clamp(220px, 29vw, 440px);
@@ -7174,11 +7527,11 @@ html
   body.madic-unified[data-page="messagerie-cric"]
   .madic-header-search
   input {
-  border:0!important;
-  box-shadow:none!important;
-  outline:none!important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
   background: transparent !important;
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
   font-size: 12px !important;
   width: 100%;
   min-width: 0;
@@ -7189,9 +7542,9 @@ html
   body.madic-unified[data-page="messagerie-cric"]
   .madic-header-search
   button {
-  border:0;
+  border: 0;
   background: transparent;
-  color:#fff;
+  color: #fff;
   font-size: 11px;
   padding: 4px;
   cursor: pointer;
@@ -7218,7 +7571,7 @@ html
   gap: 9px;
   cursor: pointer;
   list-style: none;
-  color:var(--madic-text);
+  color: var(--madic-text);
   font-size: 12px;
   white-space: nowrap;
 }
@@ -7233,11 +7586,11 @@ html
   .madic-header-profile-avatar {
   width: 36px;
   height: 36px;
-  border-radius:50%;
+  border-radius: 50%;
   display: grid;
   place-items: center;
-  background:var(--madic-surface);
-  color:var(--madic-text);
+  background: var(--madic-surface);
+  color: var(--madic-text);
   font-size: 11px;
   font-weight: 800;
 }
@@ -7261,7 +7614,7 @@ html
   body.madic-unified[data-page="messagerie-cric"]
   .madic-header-profile-copy
   small {
-  color:var(--madic-text-muted);
+  color: var(--madic-text-muted);
   font-size: 11px;
 }
 html
@@ -7270,10 +7623,10 @@ html
   position: absolute;
   right: 0;
   top: calc(100% + 13px);
-  background:var(--madic-surface);
-  box-shadow:none;
-  border:1px solid var(--madic-border);
-  border-radius:10px;
+  background: var(--madic-surface);
+  box-shadow: none;
+  border: 1px solid var(--madic-border);
+  border-radius: 10px;
   min-width: 210px;
   z-index: 20;
   padding: 8px;
@@ -7290,10 +7643,10 @@ html
   > button {
   display: block !important;
   background: transparent !important;
-  color:#fff!important;
+  color: #fff !important;
   text-align: left !important;
-  border:0!important;
-  border-radius:6px!important;
+  border: 0 !important;
+  border-radius: 6px !important;
   padding: 10px !important;
   font-size: 12px !important;
   text-decoration: none !important;
@@ -7303,7 +7656,7 @@ html
   body.madic-unified[data-page="messagerie-cric"]
   .madic-header-profile-menu
   > *:hover {
-  background:var(--madic-surface)!important;
+  background: var(--madic-surface) !important;
 }
 @media (max-width: 1250px) {
   html body.madic-unified[data-page="messagerie-cric"] .madic-header-search {
@@ -7342,13 +7695,13 @@ html
   .madic-header-title
   .brand
   span {
-  color:var(--madic-text)!important;
+  color: var(--madic-text) !important;
 }
 html
   body.madic-unified[data-page="messagerie-cric"]
   .madic-unified-layout
   > .madic-unified-sidebar {
-  background:var(--madic-sidebar)!important;
+  background: var(--madic-sidebar) !important;
 }
 html
   body.madic-unified[data-page="messagerie-cric"]
@@ -7356,7 +7709,7 @@ html
   .madic-unified-brand
   small {
   font-size: 12px !important;
-  color:#fff!important;
+  color: #fff !important;
 }
 html body.madic-unified[data-page="messagerie-cric"] .madic-cric-new-nav > a,
 html
@@ -7368,16 +7721,16 @@ html
   padding: 10px 12px !important;
   font-size: 0.83rem !important;
   font-weight: 600 !important;
-  border:1px solid transparent!important;
-  border-radius:10px!important;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
 }
 html
   body.madic-unified[data-page="messagerie-cric"]
   .madic-cric-new-nav
   > a[aria-current="page"] {
-  background:var(--madic-accent)!important;
-  border-color:var(--madic-border)!important;
-  box-shadow:none!important;
+  background: var(--madic-accent) !important;
+  border-color: var(--madic-border) !important;
+  box-shadow: none !important;
 }
 html
   body.madic-unified[data-page="messagerie-cric"]
@@ -7593,17 +7946,17 @@ html
   body.madic-unified[data-page="messagerie-cric"]
   .madic-lang-controls
   button {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
-  border:1px solid var(--madic-border)!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
+  border: 1px solid var(--madic-border) !important;
 }
 html
   body.madic-unified[data-page="messagerie-cric"]
   .madic-lang-controls
   button[aria-pressed="true"] {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
-  border-color:var(--madic-border)!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
+  border-color: var(--madic-border) !important;
 }
 html body.madic-unified[data-page="messagerie-cric"] .madic-mobile-nav-toggle {
   display: none !important;
@@ -7637,10 +7990,10 @@ html body.madic-unified[data-page="messagerie-cric"] .madic-mobile-nav-toggle {
     min-height: 40px !important;
     margin: 4px 0 !important;
     padding: 8px 14px !important;
-    background:var(--madic-surface)!important;
-    color:var(--madic-text)!important;
-    border:1px solid var(--madic-border)!important;
-    border-radius:9px!important;
+    background: var(--madic-surface) !important;
+    color: var(--madic-text) !important;
+    border: 1px solid var(--madic-border) !important;
+    border-radius: 9px !important;
     font-size: 14px !important;
   }
   html body.madic-unified[data-page="messagerie-cric"] .madic-cric-new-nav {
@@ -7826,10 +8179,10 @@ html[lang^="en"]
   body.madic-unified[data-page="messagerie-cric"]
   .madic-lang-controls
   button[data-lang="fr"] {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
-  border:1px solid var(--madic-border)!important;
-  box-shadow:none!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
+  border: 1px solid var(--madic-border) !important;
+  box-shadow: none !important;
   opacity: 1 !important;
 }
 html[lang^="fr"]
@@ -7840,10 +8193,10 @@ html[lang^="en"]
   body.madic-unified[data-page="messagerie-cric"]
   .madic-lang-controls
   button[data-lang="en"] {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
-  border:1px solid var(--madic-border)!important;
-  box-shadow:none!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
+  border: 1px solid var(--madic-border) !important;
+  box-shadow: none !important;
   opacity: 1 !important;
 }
 @media (max-width: 900px) {
@@ -7977,8 +8330,8 @@ html[lang^="en"]
   }
 }
 html body.madic-unified[data-page="messagerie-cric"] .madic-unified-sidebar {
-  background:var(--madic-sidebar)!important;
-  border-right:1px solid var(--madic-border)!important;
+  background: var(--madic-sidebar) !important;
+  border-right: 1px solid var(--madic-border) !important;
 }
 html body.madic-unified[data-page="messagerie-cric"] .madic-unified-brand {
   display: flex !important;
@@ -8030,7 +8383,7 @@ html
   padding: 10px 9px !important;
   margin: 0 !important;
   gap: 5px !important;
-  border-radius:10px!important;
+  border-radius: 10px !important;
   font-size: 0.83rem !important;
   font-weight: 600 !important;
   line-height: 1.25 !important;
@@ -8075,10 +8428,10 @@ html
   body.madic-unified[data-page="messagerie-cric"]
   .madic-cric-new-nav
   > a[aria-current="page"] {
-  background:var(--madic-accent)!important;
-  border:1px solid var(--madic-border)!important;
-  box-shadow:none!important;
-  color:#fff!important;
+  background: var(--madic-accent) !important;
+  border: 1px solid var(--madic-border) !important;
+  box-shadow: none !important;
+  color: #fff !important;
 }
 html
   body.madic-unified[data-page="messagerie-cric"]
@@ -8268,11 +8621,11 @@ html
   body.madic-unified[data-page="messagerie-cric"]
   .madic-cric-new-nav
   > a[aria-current="page"] {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
-  border:1px solid var(--madic-border)!important;
-  border-left:1px solid var(--madic-border)!important;
-  box-shadow:none!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
+  border: 1px solid var(--madic-border) !important;
+  border-left: 1px solid var(--madic-border) !important;
+  box-shadow: none !important;
 }
 @media (max-width: 900px) {
   html
@@ -8321,9 +8674,9 @@ html
   header.madic-cric-standard-header
   .madic-lang-controls
   button[data-lang] {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
-  border:1px solid var(--madic-border)!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
+  border: 1px solid var(--madic-border) !important;
   opacity: 1 !important;
 }
 html
@@ -8331,9 +8684,9 @@ html
   header.madic-cric-standard-header
   .madic-lang-controls
   button[data-lang][aria-pressed="true"] {
-  background:var(--madic-accent)!important;
-  color:#fff!important;
-  border-color:var(--madic-border)!important;
+  background: var(--madic-accent) !important;
+  color: #fff !important;
+  border-color: var(--madic-border) !important;
 }
 
 /* Phone drawer: existing navigation, no duplicate links. */
@@ -8406,12 +8759,12 @@ html body.madic-unified[data-page="messagerie-cric"] .madic-phone-shade {
     padding: 0 !important;
     background: transparent !important;
     color: inherit !important;
-    border:0!important;
+    border: 0 !important;
     cursor: pointer !important;
   }
   html body.madic-unified[data-page="messagerie-cric"] .madic-phone-close {
     align-self: flex-end !important;
-    color:var(--madic-text)!important;
+    color: var(--madic-text) !important;
     font-size: 32px !important;
   }
   html
@@ -8434,7 +8787,7 @@ html body.madic-unified[data-page="messagerie-cric"] .madic-phone-shade {
     margin: 0 !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
-    background:var(--madic-sidebar)!important;
+    background: var(--madic-sidebar) !important;
     transform: translateX(-105%);
     visibility: hidden;
     transition:
@@ -8503,7 +8856,7 @@ html body.madic-unified[data-page="messagerie-cric"] .madic-phone-shade {
     display: block !important;
     position: fixed !important;
     inset: 0 !important;
-    background:var(--madic-surface)!important;
+    background: var(--madic-surface) !important;
     z-index: 10001 !important;
   }
   html body.madic-unified[data-page="messagerie-cric"].madic-phone-open {
@@ -8548,9 +8901,9 @@ html body.madic-unified[data-page="messagerie-cric"] .madic-phone-shade {
     display: inline-flex !important;
     visibility: visible !important;
     opacity: 1 !important;
-    color:var(--madic-text)!important;
-    background:var(--madic-surface)!important;
-    border-radius:8px!important;
+    color: var(--madic-text) !important;
+    background: var(--madic-surface) !important;
+    border-radius: 8px !important;
     flex: 0 0 44px !important;
   }
   html
@@ -8561,32 +8914,32 @@ html body.madic-unified[data-page="messagerie-cric"] .madic-phone-shade {
     visibility: visible !important;
     align-items: center;
     gap: 5px;
-    color:var(--madic-text)!important;
+    color: var(--madic-text) !important;
   }
   html body.madic-unified[data-page="messagerie-cric"] #madicPhoneDrawer {
-    background:var(--madic-sidebar)!important;
-    color:#fff!important;
+    background: var(--madic-sidebar) !important;
+    color: #fff !important;
   }
   html
     body.madic-unified[data-page="messagerie-cric"]
     #madicPhoneDrawer
     .madic-phone-close {
-    color:#fff!important;
+    color: #fff !important;
   }
   html
     body.madic-unified[data-page="messagerie-cric"]
     #madicPhoneDrawer
     nav
     :is(a, summary) {
-    color:#fff!important;
+    color: #fff !important;
   }
   html
     body.madic-unified[data-page="messagerie-cric"]
     #madicPhoneDrawer
     nav
     a[aria-current="page"] {
-    background:var(--madic-accent)!important;
-    color:#fff!important;
+    background: var(--madic-accent) !important;
+    color: #fff !important;
   }
 }
 
@@ -8595,7 +8948,7 @@ html body.madic-unified[data-page="messagerie-cric"] .madic-phone-shade {
     body.madic-unified[data-page="messagerie-cric"]
     .madic-unified-layout
     > .madic-unified-sidebar#madicPhoneDrawer {
-    background:var(--madic-sidebar)!important;
+    background: var(--madic-sidebar) !important;
   }
   html
     body.madic-unified[data-page="messagerie-cric"]
@@ -8608,7 +8961,7 @@ html body.madic-unified[data-page="messagerie-cric"] .madic-phone-shade {
     > .madic-unified-sidebar#madicPhoneDrawer
     nav
     :is(a, summary, span, svg) {
-    color:#fff!important;
+    color: #fff !important;
   }
   html
     body.madic-unified[data-page="messagerie-cric"]
@@ -8623,7 +8976,7 @@ html body.madic-unified[data-page="messagerie-cric"] .madic-phone-shade {
     nav
     a[aria-current="page"]
     :is(span, svg) {
-    color:#fff!important;
+    color: #fff !important;
   }
   html
     body.madic-unified[data-page="messagerie-cric"]
@@ -8948,14 +9301,13 @@ html
   align-items: center;
   justify-content: center;
   gap: 7px;
-  
-  
+
   border: 1px solid var(--madic-border) !important;
   border-radius: 7px !important;
   padding: 8px !important;
   min-height: 36px;
   cursor: pointer;
-  
+
   font-size: 13px !important;
 }
 html
@@ -8968,7 +9320,6 @@ html
   #madicPhoneDrawer
   .madic-display-tools
   button[aria-pressed="true"] {
-  
 }
 html
   body.madic-unified[data-page="messagerie-cric"]
@@ -8993,10 +9344,9 @@ html
   z-index: 100;
   min-width: 132px;
   padding: 5px;
-  
+
   border: 1px solid var(--madic-border);
   border-radius: 9px;
-  
 }
 html
   body.madic-unified[data-page="messagerie-cric"]
@@ -9454,46 +9804,292 @@ html
   color: #ffffff !important;
 }
 
-html body.madic-unified[data-page="messagerie-cric"] .madic-footer-bottom {border-color:var(--madic-border)!important;}
-html body.madic-unified[data-page="messagerie-cric"] .madic-header-search svg {stroke:var(--madic-text)!important;fill:none!important;}
-html body.madic-unified[data-page="messagerie-cric"] #madicPhoneDrawer .madic-cric-new-nav > a {border:0!important;}
-html body.madic-unified[data-page="messagerie-cric"] .madic-phone-shade {background:rgba(15,23,42,.6)!important;}
-html body.madic-unified[data-page="messagerie-cric"] .madic-header-profile-menu a {color:var(--madic-text)!important;}
+html body.madic-unified[data-page="messagerie-cric"] .madic-footer-bottom {
+  border-color: var(--madic-border) !important;
+}
+html body.madic-unified[data-page="messagerie-cric"] .madic-header-search svg {
+  stroke: var(--madic-text) !important;
+  fill: none !important;
+}
+html
+  body.madic-unified[data-page="messagerie-cric"]
+  #madicPhoneDrawer
+  .madic-cric-new-nav
+  > a {
+  border: 0 !important;
+}
+html body.madic-unified[data-page="messagerie-cric"] .madic-phone-shade {
+  background: rgba(15, 23, 42, 0.6) !important;
+}
+html
+  body.madic-unified[data-page="messagerie-cric"]
+  .madic-header-profile-menu
+  a {
+  color: var(--madic-text) !important;
+}
 
-html body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(#madic-unused-b):not(#madic-unused-c):not(#madic-unused-d) .madic-header-search button { background:var(--madic-accent) !important;color:#fff !important;border-color:transparent !important;box-shadow:none !important; }
+html
+  body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(
+    #madic-unused-b
+  ):not(#madic-unused-c):not(#madic-unused-d)
+  .madic-header-search
+  button {
+  background: var(--madic-accent) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
 
-html body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(#madic-unused-b):not(#madic-unused-c):not(#madic-unused-d) .madic-unified-content :is(.panel,.metric,.madic-cric-card,.madic-cric-table,.madic-admin-section-group) { background:var(--madic-surface) !important;color:var(--madic-text) !important;border-color:var(--madic-border) !important;box-shadow:none !important; }
+html
+  body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(
+    #madic-unused-b
+  ):not(#madic-unused-c):not(#madic-unused-d)
+  .madic-unified-content
+  :is(
+    .panel,
+    .metric,
+    .madic-cric-card,
+    .madic-cric-table,
+    .madic-admin-section-group
+  ) {
+  background: var(--madic-surface) !important;
+  color: var(--madic-text) !important;
+  border-color: var(--madic-border) !important;
+  box-shadow: none !important;
+}
 
-html body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(#madic-unused-b):not(#madic-unused-c):not(#madic-unused-d) .madic-unified-content :is(h1,h2,h3,h4,strong,td,th,label) { color:var(--madic-text) !important; }
+html
+  body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(
+    #madic-unused-b
+  ):not(#madic-unused-c):not(#madic-unused-d)
+  .madic-unified-content
+  :is(h1, h2, h3, h4, strong, td, th, label) {
+  color: var(--madic-text) !important;
+}
 
-html body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(#madic-unused-b):not(#madic-unused-c):not(#madic-unused-d) .madic-unified-content :is(.muted,.metric span,small,.hint) { color:var(--madic-text-muted) !important; }
+html
+  body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(
+    #madic-unused-b
+  ):not(#madic-unused-c):not(#madic-unused-d)
+  .madic-unified-content
+  :is(.muted, .metric span, small, .hint) {
+  color: var(--madic-text-muted) !important;
+}
 
-html body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(#madic-unused-b):not(#madic-unused-c):not(#madic-unused-d) .madic-header-search input { background:var(--madic-surface) !important;color:var(--madic-text) !important; }
+html
+  body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(
+    #madic-unused-b
+  ):not(#madic-unused-c):not(#madic-unused-d)
+  .madic-header-search
+  input {
+  background: var(--madic-surface) !important;
+  color: var(--madic-text) !important;
+}
 
-html body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(#madic-unused-b):not(#madic-unused-c):not(#madic-unused-d) .madic-header-search svg { stroke:var(--madic-text) !important; }
+html
+  body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(
+    #madic-unused-b
+  ):not(#madic-unused-c):not(#madic-unused-d)
+  .madic-header-search
+  svg {
+  stroke: var(--madic-text) !important;
+}
 
-html body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(#madic-unused-b):not(#madic-unused-c):not(#madic-unused-d) #madicPhoneDrawer .madic-cric-new-nav a { background:transparent !important;color:#fff !important;box-shadow:none !important;border-color:transparent !important; }
+html
+  body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(
+    #madic-unused-b
+  ):not(#madic-unused-c):not(#madic-unused-d)
+  #madicPhoneDrawer
+  .madic-cric-new-nav
+  a {
+  background: transparent !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
 
-html body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(#madic-unused-b):not(#madic-unused-c):not(#madic-unused-d) #madicPhoneDrawer .madic-cric-new-nav a:is(.active,.is-active,[aria-current="page"],[aria-current="true"],[aria-selected="true"]) { background:var(--madic-accent) !important;color:#fff !important;box-shadow:none !important;border-color:transparent !important; }
+html
+  body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(
+    #madic-unused-b
+  ):not(#madic-unused-c):not(#madic-unused-d)
+  #madicPhoneDrawer
+  .madic-cric-new-nav
+  a:is(
+    .active,
+    .is-active,
+    [aria-current="page"],
+    [aria-current="true"],
+    [aria-selected="true"]
+  ) {
+  background: var(--madic-accent) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
 
-html body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(#madic-unused-b):not(#madic-unused-c):not(#madic-unused-d) [data-admin-section] { background:var(--madic-surface) !important;color:var(--madic-text) !important;border-color:var(--madic-border) !important;box-shadow:none !important; }
+html
+  body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(
+    #madic-unused-b
+  ):not(#madic-unused-c):not(#madic-unused-d)
+  [data-admin-section] {
+  background: var(--madic-surface) !important;
+  color: var(--madic-text) !important;
+  border-color: var(--madic-border) !important;
+  box-shadow: none !important;
+}
 
-html body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(#madic-unused-b):not(#madic-unused-c):not(#madic-unused-d) [data-admin-section]:is(.active,.is-active,[aria-current="page"],[aria-current="true"],[aria-selected="true"]) { background:var(--madic-accent) !important;color:#fff !important;border-color:transparent !important;box-shadow:none !important; }
+html
+  body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(
+    #madic-unused-b
+  ):not(#madic-unused-c):not(#madic-unused-d)
+  [data-admin-section]:is(
+    .active,
+    .is-active,
+    [aria-current="page"],
+    [aria-current="true"],
+    [aria-selected="true"]
+  ) {
+  background: var(--madic-accent) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
 
-html body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(#madic-unused-b):not(#madic-unused-c):not(#madic-unused-d) [data-admin-section]::before { content:none !important; }
+html
+  body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(
+    #madic-unused-b
+  ):not(#madic-unused-c):not(#madic-unused-d)
+  [data-admin-section]::before {
+  content: none !important;
+}
 
-html body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(#madic-unused-b):not(#madic-unused-c):not(#madic-unused-d) [data-admin-section]::after { content:none !important; }
+html
+  body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(
+    #madic-unused-b
+  ):not(#madic-unused-c):not(#madic-unused-d)
+  [data-admin-section]::after {
+  content: none !important;
+}
 
-html body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(#madic-unused-b):not(#madic-unused-c):not(#madic-unused-d) #madicPhoneDrawer { background:var(--madic-sidebar) !important;box-shadow:none !important; }
+html
+  body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(
+    #madic-unused-b
+  ):not(#madic-unused-c):not(#madic-unused-d)
+  #madicPhoneDrawer {
+  background: var(--madic-sidebar) !important;
+  box-shadow: none !important;
+}
 
-html body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(#madic-unused-b):not(#madic-unused-c):not(#madic-unused-d) #madicPhoneDrawer :is(nav a,nav summary) {background:transparent!important;color:#fff!important;border:0!important;box-shadow:none!important;}
-html body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(#madic-unused-b):not(#madic-unused-c):not(#madic-unused-d) #madicPhoneDrawer :is(nav a,nav summary):is([aria-current="page"],.active,.is-active) {background:var(--madic-accent)!important;color:#fff!important;}
-html body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(#madic-unused-b):not(#madic-unused-c):not(#madic-unused-d) #madicPhoneDrawer :is(nav a,nav summary)::before, html body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(#madic-unused-b):not(#madic-unused-c):not(#madic-unused-d) #madicPhoneDrawer :is(nav a,nav summary)::after {content:none!important;}
-html body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(#madic-unused-b):not(#madic-unused-c):not(#madic-unused-d) #madicPhoneDrawer .madic-theme-control {position:relative;}
-html body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(#madic-unused-b):not(#madic-unused-c):not(#madic-unused-d) #madicPhoneDrawer #madicThemeOptions {bottom:44px;}
-@media(min-width:901px){html body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(#madic-unused-b):not(#madic-unused-c):not(#madic-unused-d).madic-sidebar-compact #madicPhoneDrawer nav summary > span, html body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(#madic-unused-b):not(#madic-unused-c):not(#madic-unused-d).madic-sidebar-compact #madicPhoneDrawer nav summary > svg:last-child {display:none!important;} html body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(#madic-unused-b):not(#madic-unused-c):not(#madic-unused-d).madic-sidebar-compact #madicPhoneDrawer nav summary {justify-content:center!important;padding:10px 0!important;}}
-
+html
+  body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(
+    #madic-unused-b
+  ):not(#madic-unused-c):not(#madic-unused-d)
+  #madicPhoneDrawer
+  :is(nav a, nav summary) {
+  background: transparent !important;
+  color: #fff !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html
+  body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(
+    #madic-unused-b
+  ):not(#madic-unused-c):not(#madic-unused-d)
+  #madicPhoneDrawer
+  :is(nav a, nav summary):is([aria-current="page"], .active, .is-active) {
+  background: var(--madic-accent) !important;
+  color: #fff !important;
+}
+html
+  body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(
+    #madic-unused-b
+  ):not(#madic-unused-c):not(#madic-unused-d)
+  #madicPhoneDrawer
+  :is(nav a, nav summary)::before,
+html
+  body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(
+    #madic-unused-b
+  ):not(#madic-unused-c):not(#madic-unused-d)
+  #madicPhoneDrawer
+  :is(nav a, nav summary)::after {
+  content: none !important;
+}
+html
+  body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(
+    #madic-unused-b
+  ):not(#madic-unused-c):not(#madic-unused-d)
+  #madicPhoneDrawer
+  .madic-theme-control {
+  position: relative;
+}
+html
+  body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(
+    #madic-unused-b
+  ):not(#madic-unused-c):not(#madic-unused-d)
+  #madicPhoneDrawer
+  #madicThemeOptions {
+  bottom: 44px;
+}
+@media (min-width: 901px) {
+  html
+    body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(
+      #madic-unused-b
+    ):not(#madic-unused-c):not(#madic-unused-d).madic-sidebar-compact
+    #madicPhoneDrawer
+    nav
+    summary
+    > span,
+  html
+    body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(
+      #madic-unused-b
+    ):not(#madic-unused-c):not(#madic-unused-d).madic-sidebar-compact
+    #madicPhoneDrawer
+    nav
+    summary
+    > svg:last-child {
+    display: none !important;
+  }
+  html
+    body.madic-unified[data-page="messagerie-cric"]:not(#madic-unused-a):not(
+      #madic-unused-b
+    ):not(#madic-unused-c):not(#madic-unused-d).madic-sidebar-compact
+    #madicPhoneDrawer
+    nav
+    summary {
+    justify-content: center !important;
+    padding: 10px 0 !important;
+  }
+}
 
 /* MADIC - largeur du menu ouvert */
-@media(max-width:900px) { html body.madic-unified[data-page="messagerie-cric"]:not(.madic-sidebar-compact) #madicPhoneDrawer:not(#madic-unused-a):not(#madic-unused-a):not(#madic-unused-a):not(#madic-unused-a):not(#madic-unused-a):not(#madic-unused-a):not(#madic-unused-a):not(#madic-unused-a) {width:min(240px,82vw)!important;min-width:0!important;max-width:min(240px,82vw)!important;} }
-@media(min-width:901px) { html body.madic-unified[data-page="messagerie-cric"]:not(.madic-sidebar-compact) .madic-unified-layout {grid-template-columns:232px minmax(0,1fr)!important;} html body.madic-unified[data-page="messagerie-cric"]:not(.madic-sidebar-compact) #madicPhoneDrawer:not(#madic-unused-a):not(#madic-unused-a):not(#madic-unused-a):not(#madic-unused-a):not(#madic-unused-a):not(#madic-unused-a):not(#madic-unused-a):not(#madic-unused-a) {width:232px!important;min-width:232px!important;max-width:232px!important;} }
+@media (max-width: 900px) {
+  html
+    body.madic-unified[data-page="messagerie-cric"]:not(.madic-sidebar-compact)
+    #madicPhoneDrawer:not(#madic-unused-a):not(#madic-unused-a):not(
+      #madic-unused-a
+    ):not(#madic-unused-a):not(#madic-unused-a):not(#madic-unused-a):not(
+      #madic-unused-a
+    ):not(#madic-unused-a) {
+    width: min(240px, 82vw) !important;
+    min-width: 0 !important;
+    max-width: min(240px, 82vw) !important;
+  }
+}
+@media (min-width: 901px) {
+  html
+    body.madic-unified[data-page="messagerie-cric"]:not(.madic-sidebar-compact)
+    .madic-unified-layout {
+    grid-template-columns: 232px minmax(0, 1fr) !important;
+  }
+  html
+    body.madic-unified[data-page="messagerie-cric"]:not(.madic-sidebar-compact)
+    #madicPhoneDrawer:not(#madic-unused-a):not(#madic-unused-a):not(
+      #madic-unused-a
+    ):not(#madic-unused-a):not(#madic-unused-a):not(#madic-unused-a):not(
+      #madic-unused-a
+    ):not(#madic-unused-a) {
+    width: 232px !important;
+    min-width: 232px !important;
+    max-width: 232px !important;
+  }
+}

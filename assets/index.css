@@ -596,27 +596,125 @@ footer.madic-footer a:focus-visible {
 }
 
 /* MADIC appearance: same SVG and selection as CRIC dashboard. */
-body > header.public-header .madic-theme-control {position:relative; flex:0 0 auto; z-index:20;}
-body > header.public-header .madic-theme-trigger, body > header.public-header #madicThemeOptions button {display:flex; align-items:center; justify-content:center; gap:10px; margin:0; padding:10px; border:1px solid var(--madic-border); border-radius:8px; background:transparent; color:var(--madic-text); box-shadow:none; font:inherit; cursor:pointer;}
-body > header.public-header .madic-theme-trigger {width:44px;height:44px;}
-body > header.public-header #madicThemeOptions {position:absolute; top:calc(100% + 6px); right:0; width:156px; padding:7px; display:grid; gap:4px; background:var(--madic-sidebar); border:1px solid var(--madic-border); border-radius:10px; box-shadow:none;}
-body > header.public-header #madicThemeOptions[hidden] {display:none!important;}
-body > header.public-header #madicThemeOptions button {width:100%; justify-content:flex-start; color:#fff; font-weight:600;}
-body > header.public-header #madicThemeOptions button[aria-pressed="true"] {background:var(--madic-accent);color:#fff;}
-body > header.public-header .madic-theme-control svg {width:20px;height:20px;flex:none;}
-body > header.public-header .madic-theme-control button:focus-visible {outline:2px solid var(--madic-accent);outline-offset:2px;}
+body > header.public-header .madic-theme-control {
+  position: relative;
+  flex: 0 0 auto;
+  z-index: 20;
+}
+body > header.public-header .madic-theme-trigger,
+body > header.public-header #madicThemeOptions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--madic-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--madic-text);
+  box-shadow: none;
+  font: inherit;
+  cursor: pointer;
+}
+body > header.public-header .madic-theme-trigger {
+  width: 44px;
+  height: 44px;
+}
+body > header.public-header #madicThemeOptions {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 156px;
+  padding: 7px;
+  display: grid;
+  gap: 4px;
+  background: var(--madic-sidebar);
+  border: 1px solid var(--madic-border);
+  border-radius: 10px;
+  box-shadow: none;
+}
+body > header.public-header #madicThemeOptions[hidden] {
+  display: none !important;
+}
+body > header.public-header #madicThemeOptions button {
+  width: 100%;
+  justify-content: flex-start;
+  color: #fff;
+  font-weight: 600;
+}
+body > header.public-header #madicThemeOptions button[aria-pressed="true"] {
+  background: var(--madic-accent);
+  color: #fff;
+}
+body > header.public-header .madic-theme-control svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+body > header.public-header .madic-theme-control button:focus-visible {
+  outline: 2px solid var(--madic-accent);
+  outline-offset: 2px;
+}
 
 /* Header: navigation below the brand and language controls on phones. */
-body > header.public-header > nav {display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;}
-body > header.public-header > nav > .public-brand {grid-column:1;grid-row:1;min-width:0;}
-body > header.public-header > nav > .public-controls {grid-column:3;grid-row:1;display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-end;width:auto;gap:8px;}
-body > header.public-header > nav > .navlink {grid-column:2;grid-row:1;}
-@media(max-width:760px){
- body > header.public-header > nav {grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px 14px;}
- body > header.public-header > nav > .public-controls {grid-column:2;grid-row:1;gap:6px;}
- body > header.public-header > nav > .navlink {grid-column:1 / -1;grid-row:2;justify-self:start;}
- body > header.public-header .public-brand {font-size:14px;gap:6px;line-height:1.2;}
- body > header.public-header .public-brand img {width:32px;height:32px;flex:none;}
- body > header.public-header .madic-theme-trigger {width:40px;height:40px;}
- body > header.public-header .index-language-switch button {padding:7px 8px;min-width:0;}
+body > header.public-header > nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+}
+body > header.public-header > nav > .public-brand {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+body > header.public-header > nav > .public-controls {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  width: auto;
+  gap: 8px;
+}
+body > header.public-header > nav > .navlink {
+  grid-column: 2;
+  grid-row: 1;
+}
+@media (max-width: 760px) {
+  body > header.public-header > nav {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 12px 14px;
+  }
+  body > header.public-header > nav > .public-controls {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 6px;
+  }
+  body > header.public-header > nav > .navlink {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+  }
+  body > header.public-header .public-brand {
+    font-size: 14px;
+    gap: 6px;
+    line-height: 1.2;
+  }
+  body > header.public-header .public-brand img {
+    width: 32px;
+    height: 32px;
+    flex: none;
+  }
+  body > header.public-header .madic-theme-trigger {
+    width: 40px;
+    height: 40px;
+  }
+  body > header.public-header .index-language-switch button {
+    padding: 7px 8px;
+    min-width: 0;
+  }
 }

@@ -64,36 +64,91 @@
 (function () {
   "use strict";
   const root = document.documentElement;
-  const control = document.querySelector('.madic-theme-control');
-  const trigger = control.querySelector('.madic-theme-trigger');
-  const menu = control.querySelector('#madicThemeOptions');
-  const choices = Array.from(menu.querySelectorAll('button'));
-  const media = window.matchMedia('(prefers-color-scheme: dark)');
-  const key = 'madic-admin-theme';
-  let theme = 'system';
-  function read() { try { const value = localStorage.getItem(key); theme = ['system','light','dark'].includes(value) ? value : 'system'; } catch(e) {} }
+  const control = document.querySelector(".madic-theme-control");
+  const trigger = control.querySelector(".madic-theme-trigger");
+  const menu = control.querySelector("#madicThemeOptions");
+  const choices = Array.from(menu.querySelectorAll("button"));
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const key = "madic-admin-theme";
+  let theme = "system";
+  function read() {
+    try {
+      const value = localStorage.getItem(key);
+      theme = ["system", "light", "dark"].includes(value) ? value : "system";
+    } catch (e) {}
+  }
   function render() {
-    const resolved = theme === 'system' ? (media.matches ? 'dark' : 'light') : theme;
+    const resolved =
+      theme === "system" ? (media.matches ? "dark" : "light") : theme;
     root.dataset.madicTheme = resolved;
     root.dataset.madicAppearance = resolved;
     root.dataset.authTheme = resolved;
-    choices.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeChoice === theme)));
-    const icon = choices.find(b => b.dataset.themeChoice === theme).querySelector('svg').cloneNode(true);
-    trigger.replaceChild(icon, trigger.querySelector('svg'));
+    choices.forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.themeChoice === theme)),
+    );
+    const icon = choices
+      .find((b) => b.dataset.themeChoice === theme)
+      .querySelector("svg")
+      .cloneNode(true);
+    trigger.replaceChild(icon, trigger.querySelector("svg"));
     const meta = document.querySelector('meta[name="theme-color"]');
-    if(meta) meta.content = resolved === 'dark' ? '#1F2937' : '#FFFFFF';
+    if (meta) meta.content = resolved === "dark" ? "#1F2937" : "#FFFFFF";
   }
-  function refresh() { read(); render(); }
-  function open(value) { menu.hidden = !value; trigger.setAttribute('aria-expanded', String(value)); }
-  function translate() { const en = root.lang.indexOf('en') === 0; trigger.title = en ? 'Appearance' : 'Apparence'; trigger.setAttribute('aria-label', trigger.title); choices.forEach((b,i) => b.querySelector('span').textContent = (en ? ['System','Light','Dark'] : ['Système','Clair','Sombre'])[i]); }
-  trigger.addEventListener('click', () => open(menu.hidden));
-  choices.forEach(b => b.addEventListener('click', () => { theme = b.dataset.themeChoice; try { localStorage.setItem(key, theme); } catch(e) {} render(); open(false); trigger.focus(); }));
-  document.addEventListener('click', e => { if(!control.contains(e.target)) open(false); });
-  document.addEventListener('keydown', e => { if(e.key === 'Escape' && !menu.hidden) { open(false); trigger.focus(); } });
-  if(typeof media.addEventListener === 'function') media.addEventListener('change', render); else if(typeof media.addListener === 'function') media.addListener(render);
-  window.addEventListener('storage', e => { if(e.key === key || e.key === null) refresh(); });
-  window.addEventListener('focus', refresh); window.addEventListener('pageshow', refresh);
-  document.addEventListener('visibilitychange', () => { if(!document.hidden) refresh(); });
-  new MutationObserver(translate).observe(root, {attributes:true,attributeFilter:['lang']});
-  refresh(); translate();
+  function refresh() {
+    read();
+    render();
+  }
+  function open(value) {
+    menu.hidden = !value;
+    trigger.setAttribute("aria-expanded", String(value));
+  }
+  function translate() {
+    const en = root.lang.indexOf("en") === 0;
+    trigger.title = en ? "Appearance" : "Apparence";
+    trigger.setAttribute("aria-label", trigger.title);
+    choices.forEach(
+      (b, i) =>
+        (b.querySelector("span").textContent = (
+          en ? ["System", "Light", "Dark"] : ["Système", "Clair", "Sombre"]
+        )[i]),
+    );
+  }
+  trigger.addEventListener("click", () => open(menu.hidden));
+  choices.forEach((b) =>
+    b.addEventListener("click", () => {
+      theme = b.dataset.themeChoice;
+      try {
+        localStorage.setItem(key, theme);
+      } catch (e) {}
+      render();
+      open(false);
+      trigger.focus();
+    }),
+  );
+  document.addEventListener("click", (e) => {
+    if (!control.contains(e.target)) open(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !menu.hidden) {
+      open(false);
+      trigger.focus();
+    }
+  });
+  if (typeof media.addEventListener === "function")
+    media.addEventListener("change", render);
+  else if (typeof media.addListener === "function") media.addListener(render);
+  window.addEventListener("storage", (e) => {
+    if (e.key === key || e.key === null) refresh();
+  });
+  window.addEventListener("focus", refresh);
+  window.addEventListener("pageshow", refresh);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refresh();
+  });
+  new MutationObserver(translate).observe(root, {
+    attributes: true,
+    attributeFilter: ["lang"],
+  });
+  refresh();
+  translate();
 })();

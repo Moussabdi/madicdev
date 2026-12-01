@@ -39,7 +39,7 @@ const getGestionCricAdmin = (() => {
         await loadScript(cdn + path, 8000);
         if (typeof window.supabase?.createClient === "function") return;
       } catch (error) {
-        console.warn("Gestion CRIC – SDK Supabase", error);
+        console.warn("Gestion CRIC - SDK Supabase", error);
       }
     }
     throw new Error(
@@ -53,7 +53,7 @@ const getGestionCricAdmin = (() => {
     try {
       await loadScript("assets/config.js", 8000);
     } catch (error) {
-      console.error("Gestion CRIC – configuration", error);
+      console.error("Gestion CRIC - configuration", error);
       throw new Error("Configuration Supabase manquante.", {
         cause: "configuration",
       });
@@ -217,7 +217,7 @@ const getGestionCricAdmin = (() => {
         fail(
           "Impossible de charger les comptes CRIC. Rechargez la page pour réessayer.",
         );
-        console.error("Gestion CRIC – comptes", error);
+        console.error("Gestion CRIC - comptes", error);
       }
       return;
     }
@@ -568,7 +568,7 @@ const getGestionCricAdmin = (() => {
   } catch (error) {
     const detail = error?.message || String(error);
     if (main) {
-      console.error("Gestion CRIC – vérification des droits", error);
+      console.error("Gestion CRIC - vérification des droits", error);
       fail(
         ["configuration", "startup", "timeout"].includes(error?.cause)
           ? detail

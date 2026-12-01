@@ -1185,16 +1185,25 @@ for (const [buttonId, contentId, hintId, openText] of [
       .single();
     if (profileError) throw profileError;
     if (profile) {
-    const accountLabel = document.querySelector('.madic-client-account-label');
-    if (accountLabel) {
-      const name = [profile.first_name, profile.last_name].filter(Boolean).join(' ');
-      if (name) { accountLabel.dataset.clientName = name; accountLabel.textContent = name; accountLabel.title = name; }
-    }
-    const accountNumber = document.querySelector('.madic-account-number');
-    const number = profile.client_number ?? profile.client_code;
-    if (accountNumber && number) { accountNumber.textContent = String(number); accountNumber.hidden = false; }
-
-
+      const accountLabel = document.querySelector(
+        ".madic-client-account-label",
+      );
+      if (accountLabel) {
+        const name = [profile.first_name, profile.last_name]
+          .filter(Boolean)
+          .join(" ");
+        if (name) {
+          accountLabel.dataset.clientName = name;
+          accountLabel.textContent = name;
+          accountLabel.title = name;
+        }
+      }
+      const accountNumber = document.querySelector(".madic-account-number");
+      const number = profile.client_number ?? profile.client_code;
+      if (accountNumber && number) {
+        accountNumber.textContent = String(number);
+        accountNumber.hidden = false;
+      }
     }
     // Avatars locaux selon le genre declare dans le profil. Aucune donnee envoyee a Gravatar.
     const updateClientAvatar = (gender) => {
@@ -3742,20 +3751,216 @@ for (const [buttonId, contentId, hintId, openText] of [
 })();
 
 /* Mobile client navigation; existing account and language handlers retained. */
-(function(){
- const init=()=>{const header=document.querySelector('body > .madic-client-header'), drawer=document.querySelector('.madic-side-nav'), trigger=document.querySelector('.madic-client-phone-trigger'), close=document.querySelector('.madic-client-phone-close'), shade=document.querySelector('.madic-client-phone-shade'), account=document.querySelector('.madic-client-phone-account'), links=header?.querySelector('.toplinks'), search=document.querySelector('.madic-client-phone-search'); if(!header||!drawer||!trigger||!close||!shade)return;
- const mobile=matchMedia('(max-width:900px)');
- function toggle(open){open=!!open&&mobile.matches;document.body.classList.toggle('madic-client-phone-open',open);trigger.setAttribute('aria-expanded',String(open));shade.hidden=!open;drawer.inert=mobile.matches&&!open;if(open)close.focus();}
- trigger.addEventListener('click',()=>toggle(true));close.addEventListener('click',()=>{toggle(false);trigger.focus();});shade.addEventListener('click',()=>toggle(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);links?.classList.remove('madic-client-account-open');}});mobile.addEventListener('change',()=>toggle(false));drawer.addEventListener('click',e=>{if(e.target.closest('a[href]'))toggle(false);});account?.addEventListener('click',()=>{const open=links?.classList.toggle('madic-client-account-open');account.setAttribute('aria-expanded',String(!!open));});
- function lang(){const en=document.documentElement.lang.startsWith('en');close.setAttribute('aria-label',en?'Close menu':'Fermer le menu');search.querySelector('input').placeholder=en?'Search your space...':'Rechercher dans votre espace...';search.querySelector('button').textContent=en?'Search':'Rechercher';const accountLabel=account.querySelector('.madic-client-account-label'); accountLabel.textContent=accountLabel.dataset.clientName || 'Client';drawer.querySelector('.madic-side-brand strong').textContent=en?'MADIC PORTAL':'MADIC PORTAIL';}new MutationObserver(lang).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});lang();toggle(false);
- search.addEventListener('submit',e=>{e.preventDefault();const q=search.querySelector('input').value.trim().toLowerCase();if(!q)return;const a=[...drawer.querySelectorAll('.madic-side-links a[href]')].find(a=>a.textContent.toLowerCase().includes(q));if(a)location.href=a.href;else toggle(true);});};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
+(function () {
+  const init = () => {
+    const header = document.querySelector("body > .madic-client-header"),
+      drawer = document.querySelector(".madic-side-nav"),
+      trigger = document.querySelector(".madic-client-phone-trigger"),
+      close = document.querySelector(".madic-client-phone-close"),
+      shade = document.querySelector(".madic-client-phone-shade"),
+      account = document.querySelector(".madic-client-phone-account"),
+      links = header?.querySelector(".toplinks"),
+      search = document.querySelector(".madic-client-phone-search");
+    if (!header || !drawer || !trigger || !close || !shade) return;
+    const mobile = matchMedia("(max-width:900px)");
+    function toggle(open) {
+      open = !!open && mobile.matches;
+      document.body.classList.toggle("madic-client-phone-open", open);
+      trigger.setAttribute("aria-expanded", String(open));
+      shade.hidden = !open;
+      drawer.inert = mobile.matches && !open;
+      if (open) close.focus();
+    }
+    trigger.addEventListener("click", () => toggle(true));
+    close.addEventListener("click", () => {
+      toggle(false);
+      trigger.focus();
+    });
+    shade.addEventListener("click", () => toggle(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        toggle(false);
+        links?.classList.remove("madic-client-account-open");
+      }
+    });
+    mobile.addEventListener("change", () => toggle(false));
+    drawer.addEventListener("click", (e) => {
+      if (e.target.closest("a[href]")) toggle(false);
+    });
+    account?.addEventListener("click", () => {
+      const open = links?.classList.toggle("madic-client-account-open");
+      account.setAttribute("aria-expanded", String(!!open));
+    });
+    function lang() {
+      const en = document.documentElement.lang.startsWith("en");
+      close.setAttribute("aria-label", en ? "Close menu" : "Fermer le menu");
+      search.querySelector("input").placeholder = en
+        ? "Search your space..."
+        : "Rechercher dans votre espace...";
+      search.querySelector("button").textContent = en ? "Search" : "Rechercher";
+      const accountLabel = account.querySelector(".madic-client-account-label");
+      accountLabel.textContent = accountLabel.dataset.clientName || "Client";
+      drawer.querySelector(".madic-side-brand strong").textContent = en
+        ? "MADIC PORTAL"
+        : "MADIC PORTAIL";
+    }
+    new MutationObserver(lang).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["lang"],
+    });
+    lang();
+    toggle(false);
+    search.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = search.querySelector("input").value.trim().toLowerCase();
+      if (!q) return;
+      const a = [...drawer.querySelectorAll(".madic-side-links a[href]")].find(
+        (a) => a.textContent.toLowerCase().includes(q),
+      );
+      if (a) location.href = a.href;
+      else toggle(true);
+    });
+  };
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
 
 /* MADIC client: display preferences, independent of business logic. */
-(()=>{function init(){const d=document.querySelector('#madicClientDrawer'),c=d?.querySelector('.madic-collapse'),t=d?.querySelector('.madic-theme-trigger'),m=d?.querySelector('#madicThemeOptions');if(!c||!t||!m)return;
-const read=(k,v)=>{try{return localStorage.getItem(k)||v}catch{return v}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};let compact=read('madic-client-sidebar','expanded')==='compact',theme=read('madic-admin-theme','light');const media=matchMedia('(prefers-color-scheme:dark)');
-function close(){if(m.matches(':popover-open'))m.hidePopover();m.hidden=true;t.setAttribute('aria-expanded','false')}
-function apply(){document.body.classList.toggle('madic-client-compact',compact);c.setAttribute('aria-expanded',String(!compact));const en=document.documentElement.lang.startsWith('en');c.title=c.ariaLabel=compact?(en?'Expand menu':'Développer le menu'):(en?'Collapse menu':'Réduire le menu');c.querySelector('span').textContent=c.title;t.ariaLabel=en?'Appearance':'Apparence';document.documentElement.dataset.madicTheme=theme==='system'?(media.matches?'dark':'light'):theme;m.querySelectorAll('[data-theme-choice]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.themeChoice===theme));b.querySelector('span').textContent=({system:en?'System':'Système',light:en?'Light':'Clair',dark:en?'Dark':'Sombre'})[b.dataset.themeChoice]});}
-c.addEventListener('click',()=>{close();compact=!compact;save('madic-client-sidebar',compact?'compact':'expanded');apply()});t.addEventListener('click',()=>{if(!m.hidden){close();return}m.hidden=false;m.setAttribute('popover','manual');m.showPopover();const a=t.getBoundingClientRect(),r=d.getBoundingClientRect();m.style.setProperty('--madic-popup-x',Math.max(4,Math.min(compact?r.right+4:r.left+8,innerWidth-160))+'px');m.style.setProperty('--madic-popup-y',Math.max(4,Math.min(a.bottom-m.offsetHeight,innerHeight-m.offsetHeight-4))+'px');t.setAttribute('aria-expanded','true')});m.addEventListener('click',e=>{const b=e.target.closest('[data-theme-choice]');if(b){theme=b.dataset.themeChoice;save('madic-admin-theme',theme);apply();close()}});document.addEventListener('click',e=>{if(!m.contains(e.target)&&!t.contains(e.target))close()});window.addEventListener('resize',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){close();e.stopImmediatePropagation()}},true);media.addEventListener('change',apply);new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});apply();}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
+(() => {
+  function init() {
+    const d = document.querySelector("#madicClientDrawer"),
+      c = d?.querySelector(".madic-collapse"),
+      t = d?.querySelector(".madic-theme-trigger"),
+      m = d?.querySelector("#madicThemeOptions");
+    if (!c || !t || !m) return;
+    const read = (k, v) => {
+        try {
+          return localStorage.getItem(k) || v;
+        } catch {
+          return v;
+        }
+      },
+      save = (k, v) => {
+        try {
+          localStorage.setItem(k, v);
+        } catch {}
+      };
+    let compact = read("madic-client-sidebar", "expanded") === "compact",
+      theme = read("madic-admin-theme", "light");
+    const media = matchMedia("(prefers-color-scheme:dark)");
+    function close() {
+      if (m.matches(":popover-open")) m.hidePopover();
+      m.hidden = true;
+      t.setAttribute("aria-expanded", "false");
+    }
+    function apply() {
+      document.body.classList.toggle("madic-client-compact", compact);
+      c.setAttribute("aria-expanded", String(!compact));
+      const en = document.documentElement.lang.startsWith("en");
+      c.title = c.ariaLabel = compact
+        ? en
+          ? "Expand menu"
+          : "Développer le menu"
+        : en
+          ? "Collapse menu"
+          : "Réduire le menu";
+      c.querySelector("span").textContent = c.title;
+      t.ariaLabel = en ? "Appearance" : "Apparence";
+      document.documentElement.dataset.madicTheme =
+        theme === "system" ? (media.matches ? "dark" : "light") : theme;
+      m.querySelectorAll("[data-theme-choice]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.dataset.themeChoice === theme));
+        b.querySelector("span").textContent = {
+          system: en ? "System" : "Système",
+          light: en ? "Light" : "Clair",
+          dark: en ? "Dark" : "Sombre",
+        }[b.dataset.themeChoice];
+      });
+    }
+    c.addEventListener("click", () => {
+      close();
+      compact = !compact;
+      save("madic-client-sidebar", compact ? "compact" : "expanded");
+      apply();
+    });
+    t.addEventListener("click", () => {
+      if (!m.hidden) {
+        close();
+        return;
+      }
+      m.hidden = false;
+      m.setAttribute("popover", "manual");
+      m.showPopover();
+      const a = t.getBoundingClientRect(),
+        r = d.getBoundingClientRect();
+      m.style.setProperty(
+        "--madic-popup-x",
+        Math.max(
+          4,
+          Math.min(compact ? r.right + 4 : r.left + 8, innerWidth - 160),
+        ) + "px",
+      );
+      m.style.setProperty(
+        "--madic-popup-y",
+        Math.max(
+          4,
+          Math.min(a.bottom - m.offsetHeight, innerHeight - m.offsetHeight - 4),
+        ) + "px",
+      );
+      t.setAttribute("aria-expanded", "true");
+    });
+    m.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-theme-choice]");
+      if (b) {
+        theme = b.dataset.themeChoice;
+        save("madic-admin-theme", theme);
+        apply();
+        close();
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (!m.contains(e.target) && !t.contains(e.target)) close();
+    });
+    window.addEventListener("resize", close);
+    document.addEventListener(
+      "keydown",
+      (e) => {
+        if (e.key === "Escape" && !m.hidden) {
+          close();
+          e.stopImmediatePropagation();
+        }
+      },
+      true,
+    );
+    media.addEventListener("change", apply);
+    new MutationObserver(apply).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["lang"],
+    });
+    apply();
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
 
 /* MADIC - translation of sidebar subtitle only. */
-(()=>{const update=()=>{const el=document.querySelector('.madic-side-brand small');if(el){const value=document.documentElement.lang.toLowerCase().startsWith('en')?'Client space':'Espace client';if(el.textContent!==value)el.textContent=value;}};new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',update,{once:true});else update();})();
+(() => {
+  const update = () => {
+    const el = document.querySelector(".madic-side-brand small");
+    if (el) {
+      const value = document.documentElement.lang.toLowerCase().startsWith("en")
+        ? "Client space"
+        : "Espace client";
+      if (el.textContent !== value) el.textContent = value;
+    }
+  };
+  new MutationObserver(update).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"],
+  });
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", update, { once: true });
+  else update();
+})();

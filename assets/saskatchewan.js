@@ -797,9 +797,24 @@ $("logout").addEventListener("click", async (event) => {
       if (!menu.matches(":popover-open")) return;
       const drawer = document.getElementById("madicPhoneDrawer");
       const anchor = trigger.getBoundingClientRect();
-      const edge = phone.matches ? drawer.offsetWidth : drawer.getBoundingClientRect().right;
-      menu.style.setProperty("--madic-popup-x", Math.max(8, Math.min(edge + 4, innerWidth - menu.offsetWidth - 8)) + "px");
-      menu.style.setProperty("--madic-popup-y", Math.max(8, Math.min(anchor.bottom - menu.offsetHeight, innerHeight - menu.offsetHeight - 8)) + "px");
+      const edge = phone.matches
+        ? drawer.offsetWidth
+        : drawer.getBoundingClientRect().right;
+      menu.style.setProperty(
+        "--madic-popup-x",
+        Math.max(8, Math.min(edge + 4, innerWidth - menu.offsetWidth - 8)) +
+          "px",
+      );
+      menu.style.setProperty(
+        "--madic-popup-y",
+        Math.max(
+          8,
+          Math.min(
+            anchor.bottom - menu.offsetHeight,
+            innerHeight - menu.offsetHeight - 8,
+          ),
+        ) + "px",
+      );
     };
     const open = (v) => {
       if (menu.hasAttribute("popover")) {
@@ -816,10 +831,13 @@ $("logout").addEventListener("click", async (event) => {
     };
     phone.addEventListener("change", () => open(false));
     window.addEventListener("resize", positionMenu);
-    document.getElementById("madicPhoneDrawer").addEventListener("scroll", positionMenu);
+    document
+      .getElementById("madicPhoneDrawer")
+      .addEventListener("scroll", positionMenu);
     new MutationObserver(() => {
-      if (phone.matches && !body.classList.contains("madic-phone-open")) open(false);
-    }).observe(body, {attributes:true, attributeFilter:["class"]});
+      if (phone.matches && !body.classList.contains("madic-phone-open"))
+        open(false);
+    }).observe(body, { attributes: true, attributeFilter: ["class"] });
     collapse.addEventListener("click", () => {
       open(false);
       compact = !compact;
@@ -868,33 +886,89 @@ $("logout").addEventListener("click", async (event) => {
 })();
 
 (() => {
- const root=document.documentElement, field=document.getElementById('madicHeaderSearch');
- const sync=()=>{const en=root.lang.startsWith('en'); field.placeholder=en?'Search this page...':'Rechercher dans cette page...'; field.setAttribute('aria-label',field.placeholder);};
- new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['lang']}); sync();
- document.getElementById('madicHeaderSearchForm').addEventListener('submit',e=>{e.preventDefault();const q=field.value.trim().toLocaleLowerCase(); if(!q)return; const target=[...document.querySelectorAll('main h1,main h2,main h3,main label,main p')].find(el=>el.textContent.toLocaleLowerCase().includes(q)); if(target){target.scrollIntoView({block:'center'});}else{field.setCustomValidity(root.lang.startsWith('en')?'No result on this page.':'Aucun résultat dans cette page.');field.reportValidity();setTimeout(()=>field.setCustomValidity(''),1500);}});
+  const root = document.documentElement,
+    field = document.getElementById("madicHeaderSearch");
+  const sync = () => {
+    const en = root.lang.startsWith("en");
+    field.placeholder = en
+      ? "Search this page..."
+      : "Rechercher dans cette page...";
+    field.setAttribute("aria-label", field.placeholder);
+  };
+  new MutationObserver(sync).observe(root, {
+    attributes: true,
+    attributeFilter: ["lang"],
+  });
+  sync();
+  document
+    .getElementById("madicHeaderSearchForm")
+    .addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = field.value.trim().toLocaleLowerCase();
+      if (!q) return;
+      const target = [
+        ...document.querySelectorAll(
+          "main h1,main h2,main h3,main label,main p",
+        ),
+      ].find((el) => el.textContent.toLocaleLowerCase().includes(q));
+      if (target) {
+        target.scrollIntoView({ block: "center" });
+      } else {
+        field.setCustomValidity(
+          root.lang.startsWith("en")
+            ? "No result on this page."
+            : "Aucun résultat dans cette page.",
+        );
+        field.reportValidity();
+        setTimeout(() => field.setCustomValidity(""), 1500);
+      }
+    });
 })();
 
 /* Header identity: read-only, using the existing authenticated Supabase client. */
 (async () => {
-  const name = document.getElementById('madicHeaderProfileName');
-  const license = document.getElementById('madicHeaderProfileLicense');
+  const name = document.getElementById("madicHeaderProfileName");
+  const license = document.getElementById("madicHeaderProfileLicense");
   if (!name || !license) return;
   try {
     const db = await signOutClient();
-    const {data: auth, error} = await db.auth.getUser();
+    const { data: auth, error } = await db.auth.getUser();
     if (error || !auth?.user) return;
     const uid = auth.user.id;
-    const {data: application, error: appError} = await db.from('madic_cric_applications').select('full_name,license_number,status').eq('user_id',uid).maybeSingle();
+    const { data: application, error: appError } = await db
+      .from("madic_cric_applications")
+      .select("full_name,license_number,status")
+      .eq("user_id", uid)
+      .maybeSingle();
     if (appError) throw appError;
-    const {data: profile} = await db.from('profiles').select('first_name,last_name').eq('id',uid).maybeSingle();
-    const fullName = (application?.full_name || [profile?.first_name,profile?.last_name].filter(Boolean).join(' ') || auth.user.email || '').trim();
+    const { data: profile } = await db
+      .from("profiles")
+      .select("first_name,last_name")
+      .eq("id", uid)
+      .maybeSingle();
+    const fullName = (
+      application?.full_name ||
+      [profile?.first_name, profile?.last_name].filter(Boolean).join(" ") ||
+      auth.user.email ||
+      ""
+    ).trim();
     if (!fullName) return;
     const render = () => {
       name.textContent = fullName;
-      license.textContent = (document.documentElement.lang.startsWith('en') ? 'RCIC' : 'CRIC') + (application?.license_number ? ' ' + application.license_number : '');
+      license.textContent =
+        (document.documentElement.lang.startsWith("en") ? "RCIC" : "CRIC") +
+        (application?.license_number ? " " + application.license_number : "");
     };
-    for (const el of [name,license]) { el.removeAttribute('data-fr'); el.removeAttribute('data-en'); }
-    new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+    for (const el of [name, license]) {
+      el.removeAttribute("data-fr");
+      el.removeAttribute("data-en");
+    }
+    new MutationObserver(render).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["lang"],
+    });
     render();
-  } catch (error) { console.warn('MADIC header identity:',error); }
+  } catch (error) {
+    console.warn("MADIC header identity:", error);
+  }
 })();
