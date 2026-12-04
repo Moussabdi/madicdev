@@ -10902,3 +10902,91 @@ body[data-module] .assessment-item p {
     display: none !important;
   }
 }
+
+/* Independent assessment workspace */
+body[data-module] .assessment-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+body[data-module] .assessment-item {
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+body[data-module] .assessment-item h3 {
+  font-size: 1rem !important;
+}
+body[data-module] .assessment-item p {
+  font-size: 0.9rem;
+}
+body[data-module] .assessment-wide {
+  grid-column: 1/-1;
+}
+body[data-module] .assessment-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+body[data-module] .assessment-metric {
+  border: 1px solid var(--madic-border);
+  background: var(--madic-surface);
+  padding: 12px;
+  border-radius: 8px;
+}
+body[data-module] .assessment-metric strong {
+  display: block;
+  font-size: 1.5rem;
+  color: var(--madic-text);
+}
+body[data-module] .assessment-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+}
+body[data-module] .assessment-filters label {
+  display: grid;
+  gap: 5px;
+  flex: 1;
+  min-width: 140px;
+}
+body[data-module] .assessment-filters select,
+body[data-module] .assessment-filters input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--madic-border);
+  border-radius: 6px;
+}
+body[data-module] .assessment-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+body[data-module] .assessment-table th,
+body[data-module] .assessment-table td {
+  padding: 10px;
+  text-align: start;
+  border-bottom: 1px solid var(--madic-border);
+}
+body[data-module] .assessment-scroll {
+  overflow-x: auto;
+}
+body[data-module] .assessment-nav a:last-child,
+body[data-module] button.assessment-actions {
+  background: var(--madic-accent) !important;
+  color: #fff !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 8px;
+  padding: 9px 15px;
+}
+@media (max-width: 700px) {
+  body[data-module] .assessment-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media print {
+  body[data-module] .assessment-grid {
+    display: block;
+  }
+}

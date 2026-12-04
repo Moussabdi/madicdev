@@ -367,15 +367,19 @@
             ),
             ...fields
               .filter(([k]) =>
-                [
-                  "noc",
-                  "eca",
-                  "ca_months",
-                  "foreign_months",
-                  "fr_date",
-                  "en_date",
-                  "trade",
-                ].includes(k),
+                (fr === "Expérience canadienne"
+                  ? ["noc", "ca_months", "fr_date", "en_date"]
+                  : fr === "Métiers spécialisés (fédéral)"
+                    ? ["noc", "trade", "fr_date", "en_date"]
+                    : [
+                        "noc",
+                        "eca",
+                        "foreign_months",
+                        "fr_date",
+                        "en_date",
+                        "funds",
+                      ]
+                ).includes(k),
               )
               .map(fieldLine),
           ],
@@ -533,17 +537,117 @@
         ],
         "https://noc.esdc.gc.ca/",
       );
-    if (mode === "invitations")
-      card(
-        tr("Rondes officielles", "Official rounds"),
-        [
-          tr(
-            "Aucune ronde importée ni probabilité calculée.",
-            "No rounds imported or probability calculated.",
-          ),
-        ],
-        "https://www.canada.ca/fr/immigration-refugies-citoyennete/organisation/mandat/politiques-directives-operationnelles-ententes-accords/instructions-ministerielles/entree-express-rondes.html",
+    if (mode === "invitations") {
+      const c = card(
+        tr(
+          "Historique national des invitations",
+          "National invitation history",
+        ),
+        [],
       );
+      c.classList.add("assessment-wide");
+      const filters = node("div", "", c, "assessment-filters");
+      const select = (title, options) => {
+        const l = node("label", title, filters);
+        const s = node("select", "", l);
+        for (const [v, t] of options) {
+          const o = node("option", t, s);
+          o.value = v;
+        }
+        return s;
+      };
+      const admin = select(tr("Administration", "Jurisdiction"), [
+        ["federal", tr("Canada - Entrée express", "Canada - Express Entry")],
+        ...regions
+          .filter((r) => r[0] !== "nunavut")
+          .map((r) => [r[0], r[lang === "en" ? 2 : 1] + " - " + r[3]]),
+      ]);
+      const year = select(tr("Année", "Year"), [
+        ["all", tr("Toutes", "All")],
+        ...Array.from({ length: 12 }, (_, i) => [
+          String(new Date().getFullYear() - i),
+          String(new Date().getFullYear() - i),
+        ]),
+      ]);
+      const category = select(tr("Volet ou catégorie", "Stream or category"), [
+        ["all", tr("Toutes", "All")],
+      ]);
+      const period = select(tr("Période", "Period"), [
+        ["all", tr("Toutes les dates", "All dates")],
+        ["90", tr("90 derniers jours", "Last 90 days")],
+      ]);
+      const source = link(
+        tr("Source gouvernementale officielle", "Official government source"),
+        ee,
+        c,
+      );
+      const metrics = node("div", "", c, "assessment-metrics");
+      const chart = node("div", "", c, "assessment-item");
+      const tableWrap = node("div", "", c, "assessment-scroll");
+      const analysis = node("p", "", c);
+      const refresh = () => {
+        const r = regions.find((r) => r[0] === admin.value);
+        source.href =
+          admin.value === "federal"
+            ? "https://www.canada.ca/fr/immigration-refugies-citoyennete/organisation/mandat/politiques-directives-operationnelles-ententes-accords/instructions-ministerielles/entree-express-rondes.html"
+            : admin.value === "quebec"
+              ? "https://www.quebec.ca/immigration/permanente/travailleurs-qualifies/programme-selection-travailleurs-qualifies/invitation"
+              : r[4];
+        metrics.replaceChildren();
+        for (const label of [
+          tr("Pointage client", "Client score"),
+          tr("Seuil moyen", "Mean cutoff"),
+          tr("Seuil minimal", "Minimum cutoff"),
+          tr("Seuil maximal", "Maximum cutoff"),
+          tr("Seuil médian", "Median cutoff"),
+          tr("Écart avec la moyenne", "Gap to mean"),
+          tr("Enregistrements", "Records"),
+          tr("Volume publié", "Published volume"),
+        ]) {
+          const m = node("div", label, metrics, "assessment-metric");
+          node("strong", "-", m);
+        }
+        chart.replaceChildren();
+        node("h3", tr("Évolution des seuils", "Cutoff trends"), chart);
+        node(
+          "p",
+          tr(
+            "Données officielles non synchronisées. Aucun graphique disponible.",
+            "Official data not synchronized. No chart available.",
+          ),
+          chart,
+        );
+        tableWrap.replaceChildren();
+        const table = node("table", "", tableWrap, "assessment-table");
+        const row = node("tr", "", node("thead", "", table));
+        for (const label of [
+          tr("Date / Catégorie", "Date / Category"),
+          tr("Volume", "Volume"),
+          tr("Seuil", "Cutoff"),
+          tr("Écart", "Gap"),
+        ])
+          node("th", label, row);
+        const td = node(
+          "td",
+          tr("Aucune donnée vérifiée disponible", "No verified data available"),
+          node("tr", "", node("tbody", "", table)),
+        );
+        td.colSpan = 4;
+        analysis.textContent = tr(
+          "Synchronisation gouvernementale non configurée. Aucun seuil ni score inventé.",
+          "Government synchronization not configured. No fabricated cutoff or score.",
+        );
+      };
+      admin.value = regions.some(
+        (r) => r[0] === val("province_destination") && r[0] !== "nunavut",
+      )
+        ? val("province_destination")
+        : "federal";
+      for (const s of [admin, year, category, period])
+        s.addEventListener("change", refresh);
+      refresh();
+    }
+
     if (mode === "recommandations") {
       recommendations();
       card(tr("Plan d’action", "Action plan"), [
