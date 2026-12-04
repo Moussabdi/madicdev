@@ -1917,7 +1917,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
-localStorage.setItem("madic-theme", "dark");
+
 
 document.addEventListener("DOMContentLoaded", function () {
   const themeToggle = document.getElementById("theme-toggle");
@@ -1930,6 +1930,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const icon = themeToggle.querySelector("i");
 
   function applyTheme(theme) {
+    document.documentElement.dataset.madicTheme = theme;
     if (theme === "dark") {
       document.body.classList.add("dark-mode");
 
@@ -1953,7 +1954,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  const savedTheme = localStorage.getItem("madic-theme") || "light";
+  const media = matchMedia("(prefers-color-scheme: dark)");
+  const preference = () => localStorage.getItem("madic-admin-theme") || "system";
+  const resolved = () => preference() === "system" ? (media.matches ? "dark" : "light") : preference();
+  const savedTheme = resolved();
+  media.addEventListener("change", () => applyTheme(resolved()));
 
   applyTheme(savedTheme);
 
@@ -1963,6 +1968,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const newTheme = isDark ? "light" : "dark";
 
     localStorage.setItem("madic-theme", newTheme);
+    localStorage.setItem("madic-admin-theme", newTheme);
 
     applyTheme(newTheme);
   });

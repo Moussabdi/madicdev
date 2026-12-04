@@ -14760,3 +14760,15 @@ body > .footer a {
     padding-right: 16px;
   }
 }
+
+/* MADIC palette */
+:root {color-scheme:light;--madic-bg:#F1F5F9 !important;--madic-surface:#FFFFFF !important;--madic-sidebar:#142740 !important;--madic-text:#18324F !important;--madic-text-muted:#52647A !important;--madic-border:#DCE4EE !important;--madic-accent:#287C98 !important;}
+:root[data-madic-theme="dark"] {color-scheme:dark;--madic-bg:#111827 !important;--madic-surface:#1F2937 !important;--madic-sidebar:#0F172A !important;--madic-text:#F1F5F9 !important;--madic-text-muted:#AAB8CA !important;--madic-border:#334155 !important;}
+body, body .madic-unified-layout, body .madic-unified-content {background:var(--madic-bg) !important;color:var(--madic-text) !important;}
+body .madic-cric-standard-header, body .madic-footer, body > .header, body > .footer, body .navbar, body .panel, body .ev-panel, body .assessment-item {background:var(--madic-surface) !important;color:var(--madic-text) !important;border-color:var(--madic-border) !important;box-shadow:none !important;background-image:none !important;}
+body .madic-unified-sidebar {background:var(--madic-sidebar) !important;color:#FFFFFF !important;}
+body input:not([type=checkbox]):not([type=radio]), body select, body textarea {background:var(--madic-surface) !important;color:var(--madic-text) !important;border-color:var(--madic-border) !important;box-shadow:none !important;}
+body .ev-tab.active, body .madic-lang-active {background:var(--madic-accent) !important;color:#FFFFFF !important;border-color:transparent !important;box-shadow:none !important;background-image:none !important;}
+body .madic-unified-sidebar a[data-target] {color:#FFFFFF !important;background:transparent !important;box-shadow:none !important;border-color:transparent !important;}
+body .madic-unified-sidebar a[data-target].active, body .madic-unified-sidebar a[data-target][aria-current=page] {background:var(--madic-accent) !important;}
+body .madic-unified-sidebar a[data-target]::before, body .madic-unified-sidebar a[data-target]::after {box-shadow:none !important;background-image:none !important;}

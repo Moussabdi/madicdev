@@ -10768,3 +10768,137 @@ html
     break-inside: avoid;
   }
 }
+
+/* MADIC palette */
+:root {
+  color-scheme: light;
+  --madic-bg: #f1f5f9 !important;
+  --madic-surface: #ffffff !important;
+  --madic-sidebar: #142740 !important;
+  --madic-text: #18324f !important;
+  --madic-text-muted: #52647a !important;
+  --madic-border: #dce4ee !important;
+  --madic-accent: #287c98 !important;
+}
+:root[data-madic-theme="dark"] {
+  color-scheme: dark;
+  --madic-bg: #111827 !important;
+  --madic-surface: #1f2937 !important;
+  --madic-sidebar: #0f172a !important;
+  --madic-text: #f1f5f9 !important;
+  --madic-text-muted: #aab8ca !important;
+  --madic-border: #334155 !important;
+}
+body,
+body .madic-unified-layout,
+body .madic-unified-content {
+  background: var(--madic-bg) !important;
+  color: var(--madic-text) !important;
+}
+body .madic-cric-standard-header,
+body .madic-footer,
+body > .header,
+body > .footer,
+body .navbar,
+body .panel,
+body .ev-panel,
+body .assessment-item {
+  background: var(--madic-surface) !important;
+  color: var(--madic-text) !important;
+  border-color: var(--madic-border) !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+body .madic-unified-sidebar {
+  background: var(--madic-sidebar) !important;
+  color: #ffffff !important;
+}
+body input:not([type="checkbox"]):not([type="radio"]),
+body select,
+body textarea {
+  background: var(--madic-surface) !important;
+  color: var(--madic-text) !important;
+  border-color: var(--madic-border) !important;
+  box-shadow: none !important;
+}
+body .ev-tab.active,
+body .madic-lang-active {
+  background: var(--madic-accent) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+body .madic-unified-sidebar a[data-target] {
+  color: #ffffff !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+body .madic-unified-sidebar a[data-target].active,
+body .madic-unified-sidebar a[data-target][aria-current="page"] {
+  background: var(--madic-accent) !important;
+}
+body .madic-unified-sidebar a[data-target]::before,
+body .madic-unified-sidebar a[data-target]::after {
+  box-shadow: none !important;
+  background-image: none !important;
+}
+
+body[data-module] #main-content h1 {
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem) !important;
+  margin: 10px 0 16px !important;
+}
+body[data-module] #workspace > .assessment-client {
+  padding: 18px !important;
+  margin: 0 0 14px !important;
+}
+body[data-module] #assessment {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+body[data-module] .assessment-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+body[data-module] .assessment-item {
+  padding: 16px !important;
+}
+body[data-module] .assessment-item h3 {
+  font-size: 1rem;
+  margin: 0 0 8px;
+  color: var(--madic-text);
+}
+body[data-module] .assessment-item p {
+  margin: 5px 0;
+  line-height: 1.5;
+}
+.assessment-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0;
+}
+.assessment-nav a,
+.assessment-nav span {
+  padding: 8px 14px;
+  border: 1px solid var(--madic-border);
+  border-radius: 8px;
+  color: var(--madic-text);
+  background: var(--madic-surface);
+  text-decoration: none;
+}
+.assessment-nav span {
+  opacity: 0.5;
+}
+.assessment-client a {
+  color: var(--madic-accent);
+}
+@media print {
+  .assessment-nav,
+  .assessment-client a {
+    display: none !important;
+  }
+}
