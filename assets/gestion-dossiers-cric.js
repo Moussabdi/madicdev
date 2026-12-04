@@ -79,6 +79,32 @@
     }
     return { c, d };
   };
+  const evaluationButtons = [...document.querySelectorAll("[data-evaluation]")];
+  const syncEvaluation = () => {
+    const ready = Boolean(selectedClient() && selectedDossier());
+    evaluationButtons.forEach((button) => {
+      button.disabled = !ready;
+    });
+  };
+  evaluationButtons.forEach((button) =>
+    button.addEventListener("click", () => {
+      const selected = requireSelection();
+      if (!selected) return;
+      const lang = document.documentElement.lang.startsWith("en") ? "en" : "fr";
+      const params = new URLSearchParams({
+        client: selected.c.id,
+        dossier: selected.d.id,
+        lang,
+      });
+      location.href = `evaluation-${button.dataset.evaluation}-cric.html?${params}`;
+    }),
+  );
+  $("toolClient").addEventListener("change", () =>
+    queueMicrotask(syncEvaluation),
+  );
+  $("toolDossier").addEventListener("change", () =>
+    queueMicrotask(syncEvaluation),
+  );
   $("toolClient").addEventListener("change", () => {
     const select = $("toolDossier");
     select.replaceChildren(option("", "Sélectionner un dossier"));
@@ -238,6 +264,17 @@
     if (requested && state.clients.some((c) => c.id === requested)) {
       $("toolClient").value = requested;
       $("toolClient").dispatchEvent(new Event("change"));
+      const requestedDossier = new URLSearchParams(location.search).get(
+        "dossier",
+      );
+      if (
+        state.dossiers.some(
+          (d) => d.id === requestedDossier && d.client_id === requested,
+        )
+      ) {
+        $("toolDossier").value = requestedDossier;
+        $("toolDossier").dispatchEvent(new Event("change"));
+      }
     }
   } catch (error) {
     status(
