@@ -1823,6 +1823,36 @@
                     />
                     <div class="errorMessage"></div>
                   </div>
+                  <div class="marg-bot">
+                    <label for="econ_spouse" data-i18n="econ.spouse"
+                      >Conjoint accompagnant (oui/non/sans objet)</label
+                    ><select
+                      class="champs-large"
+                      id="econ_spouse"
+                      name="econ_spouse"
+                    >
+                      <option
+                        value=""
+                        data-econ-fr="Sélectionner"
+                        data-econ-en="Select"
+                      >
+                        Sélectionner
+                      </option>
+                      <option value="oui" data-econ-fr="Oui" data-econ-en="Yes">
+                        Oui
+                      </option>
+                      <option value="non" data-econ-fr="Non" data-econ-en="No">
+                        Non
+                      </option>
+                      <option
+                        value="sans_objet"
+                        data-econ-fr="Sans objet"
+                        data-econ-en="Not applicable"
+                      >
+                        Sans objet
+                      </option>
+                    </select>
+                  </div>
                 </fieldset>
                 <fieldset class="form_info_client">
                   <legend data-i18n="form.residentialAddress">
@@ -2283,6 +2313,20 @@
                       <option data-i18n="form.ielts" value="ielts">
                         Oui, j'ai déjà fait le test IELTS
                       </option>
+                      <option
+                        value="ielts_general"
+                        data-econ-fr="IELTS General Training"
+                        data-econ-en="IELTS General Training"
+                      >
+                        IELTS General Training
+                      </option>
+                      <option
+                        value="pte_core"
+                        data-econ-fr="PTE Core"
+                        data-econ-en="PTE Core"
+                      >
+                        PTE Core
+                      </option>
                       <option data-i18n="form.celpip" value="celpip">
                         Oui, j'ai déjà fait le test CELPIP
                       </option>
@@ -2520,6 +2564,250 @@
                       </option>
                     </select>
                   </div>
+                  <div class="marg-bot">
+                    <label for="econ_fr_date" data-i18n="econ.fr_date"
+                      >Date du test de français</label
+                    ><input
+                      class="champs-large"
+                      id="econ_fr_date"
+                      name="econ_fr_date"
+                      type="date"
+                    />
+                  </div>
+                  <div class="marg-bot">
+                    <label for="econ_en_date" data-i18n="econ.en_date"
+                      >Date du test d’anglais</label
+                    ><input
+                      class="champs-large"
+                      id="econ_en_date"
+                      name="econ_en_date"
+                      type="date"
+                    />
+                  </div>
+                  <div class="marg-bot" data-econ-test="fr">
+                    <label
+                      for="econ_raw_fr_listen"
+                      data-econ-fr="Compréhension orale - résultat officiel"
+                      data-econ-en="Listening - official score"
+                      >Compréhension orale - résultat officiel</label
+                    ><input
+                      class="champs-large"
+                      id="econ_raw_fr_listen"
+                      name="econ_raw_fr_listen"
+                      type="number"
+                      min="0"
+                      step="any"
+                    />
+                  </div>
+                  <div class="marg-bot">
+                    <label for="econ_fr_listen" data-i18n="econ.fr_listen"
+                      >Français - Compréhension orale (NCLC/CLB)</label
+                    ><input
+                      class="champs-large"
+                      id="econ_fr_listen"
+                      name="econ_fr_listen"
+                      type="number"
+                      min="0"
+                      max="12"
+                      step="1"
+                    />
+                  </div>
+                  <div class="marg-bot" data-econ-test="fr">
+                    <label
+                      for="econ_raw_fr_read"
+                      data-econ-fr="Compréhension écrite - résultat officiel"
+                      data-econ-en="Reading - official score"
+                      >Compréhension écrite - résultat officiel</label
+                    ><input
+                      class="champs-large"
+                      id="econ_raw_fr_read"
+                      name="econ_raw_fr_read"
+                      type="number"
+                      min="0"
+                      step="any"
+                    />
+                  </div>
+                  <div class="marg-bot">
+                    <label for="econ_fr_read" data-i18n="econ.fr_read"
+                      >Français - Compréhension écrite (NCLC/CLB)</label
+                    ><input
+                      class="champs-large"
+                      id="econ_fr_read"
+                      name="econ_fr_read"
+                      type="number"
+                      min="0"
+                      max="12"
+                      step="1"
+                    />
+                  </div>
+                  <div class="marg-bot" data-econ-test="fr">
+                    <label
+                      for="econ_raw_fr_speak"
+                      data-econ-fr="Expression orale - résultat officiel"
+                      data-econ-en="Speaking - official score"
+                      >Expression orale - résultat officiel</label
+                    ><input
+                      class="champs-large"
+                      id="econ_raw_fr_speak"
+                      name="econ_raw_fr_speak"
+                      type="number"
+                      min="0"
+                      step="any"
+                    />
+                  </div>
+                  <div class="marg-bot">
+                    <label for="econ_fr_speak" data-i18n="econ.fr_speak"
+                      >Français - Expression orale (NCLC/CLB)</label
+                    ><input
+                      class="champs-large"
+                      id="econ_fr_speak"
+                      name="econ_fr_speak"
+                      type="number"
+                      min="0"
+                      max="12"
+                      step="1"
+                    />
+                  </div>
+                  <div class="marg-bot" data-econ-test="fr">
+                    <label
+                      for="econ_raw_fr_write"
+                      data-econ-fr="Expression écrite - résultat officiel"
+                      data-econ-en="Writing - official score"
+                      >Expression écrite - résultat officiel</label
+                    ><input
+                      class="champs-large"
+                      id="econ_raw_fr_write"
+                      name="econ_raw_fr_write"
+                      type="number"
+                      min="0"
+                      step="any"
+                    />
+                  </div>
+                  <div class="marg-bot">
+                    <label for="econ_fr_write" data-i18n="econ.fr_write"
+                      >Français - Expression écrite (NCLC/CLB)</label
+                    ><input
+                      class="champs-large"
+                      id="econ_fr_write"
+                      name="econ_fr_write"
+                      type="number"
+                      min="0"
+                      max="12"
+                      step="1"
+                    />
+                  </div>
+                  <div class="marg-bot" data-econ-test="en">
+                    <label
+                      for="econ_raw_en_listen"
+                      data-econ-fr="Compréhension orale - résultat officiel"
+                      data-econ-en="Listening - official score"
+                      >Compréhension orale - résultat officiel</label
+                    ><input
+                      class="champs-large"
+                      id="econ_raw_en_listen"
+                      name="econ_raw_en_listen"
+                      type="number"
+                      min="0"
+                      step="any"
+                    />
+                  </div>
+                  <div class="marg-bot">
+                    <label for="econ_en_listen" data-i18n="econ.en_listen"
+                      >Anglais - Compréhension orale (NCLC/CLB)</label
+                    ><input
+                      class="champs-large"
+                      id="econ_en_listen"
+                      name="econ_en_listen"
+                      type="number"
+                      min="0"
+                      max="12"
+                      step="1"
+                    />
+                  </div>
+                  <div class="marg-bot" data-econ-test="en">
+                    <label
+                      for="econ_raw_en_read"
+                      data-econ-fr="Compréhension écrite - résultat officiel"
+                      data-econ-en="Reading - official score"
+                      >Compréhension écrite - résultat officiel</label
+                    ><input
+                      class="champs-large"
+                      id="econ_raw_en_read"
+                      name="econ_raw_en_read"
+                      type="number"
+                      min="0"
+                      step="any"
+                    />
+                  </div>
+                  <div class="marg-bot">
+                    <label for="econ_en_read" data-i18n="econ.en_read"
+                      >Anglais - Compréhension écrite (NCLC/CLB)</label
+                    ><input
+                      class="champs-large"
+                      id="econ_en_read"
+                      name="econ_en_read"
+                      type="number"
+                      min="0"
+                      max="12"
+                      step="1"
+                    />
+                  </div>
+                  <div class="marg-bot" data-econ-test="en">
+                    <label
+                      for="econ_raw_en_speak"
+                      data-econ-fr="Expression orale - résultat officiel"
+                      data-econ-en="Speaking - official score"
+                      >Expression orale - résultat officiel</label
+                    ><input
+                      class="champs-large"
+                      id="econ_raw_en_speak"
+                      name="econ_raw_en_speak"
+                      type="number"
+                      min="0"
+                      step="any"
+                    />
+                  </div>
+                  <div class="marg-bot">
+                    <label for="econ_en_speak" data-i18n="econ.en_speak"
+                      >Anglais - Expression orale (NCLC/CLB)</label
+                    ><input
+                      class="champs-large"
+                      id="econ_en_speak"
+                      name="econ_en_speak"
+                      type="number"
+                      min="0"
+                      max="12"
+                      step="1"
+                    />
+                  </div>
+                  <div class="marg-bot" data-econ-test="en">
+                    <label
+                      for="econ_raw_en_write"
+                      data-econ-fr="Expression écrite - résultat officiel"
+                      data-econ-en="Writing - official score"
+                      >Expression écrite - résultat officiel</label
+                    ><input
+                      class="champs-large"
+                      id="econ_raw_en_write"
+                      name="econ_raw_en_write"
+                      type="number"
+                      min="0"
+                      step="any"
+                    />
+                  </div>
+                  <div class="marg-bot">
+                    <label for="econ_en_write" data-i18n="econ.en_write"
+                      >Anglais - Expression écrite (NCLC/CLB)</label
+                    ><input
+                      class="champs-large"
+                      id="econ_en_write"
+                      name="econ_en_write"
+                      type="number"
+                      min="0"
+                      max="12"
+                      step="1"
+                    />
+                  </div>
                 </fieldset>
                 <fieldset class="form_info_client">
                   <legend data-i18n="form.education">Étude</legend>
@@ -2565,7 +2853,7 @@
                   </div>
                   <div class="marg-bot">
                     <label data-i18n="form.yearsEducation" for="nbr_annee_etude"
-                      >Nombre d’année d’étude :
+                      >Nombre total d’années d’études :
                       <span class="req">* </span>
                     </label>
                     <input
@@ -2577,6 +2865,10 @@
                       required=""
                       type="text"
                     />
+                    <small data-i18n="form.educationEstimate"
+                      >Estimation indicative, modifiable selon votre parcours
+                      réel. Ne constitue pas une EDE.</small
+                    >
                     <div class="errorMessage"></div>
                   </div>
                   <div class="marg-bot">
@@ -2639,7 +2931,7 @@
                     <label
                       data-i18n="form.spouseYearsEducation"
                       for="nbr_annee_etude_epoux"
-                      >Nombre d’année d’étude de votre époux (se): :
+                      >Nombre total d’années d’études de votre époux(se) :
                       <span class="req">* </span>
                     </label>
                     <input
@@ -2651,6 +2943,10 @@
                       required=""
                       type="text"
                     />
+                    <small data-i18n="form.educationEstimate"
+                      >Estimation indicative, modifiable selon votre parcours
+                      réel. Ne constitue pas une EDE.</small
+                    >
                     <div class="errorMessage"></div>
                   </div>
                   <div class="marg-bot">
@@ -2670,6 +2966,115 @@
                       type="text"
                     />
                     <div class="errorMessage"></div>
+                  </div>
+                  <div class="marg-bot">
+                    <label for="econ_eca" data-i18n="econ.eca"
+                      >Équivalence canadienne du diplôme (EDE)</label
+                    ><select class="champs-large" id="econ_eca" name="econ_eca">
+                      <option
+                        value=""
+                        data-econ-fr="Sélectionner"
+                        data-econ-en="Select"
+                      >
+                        Sélectionner
+                      </option>
+                      <option
+                        value="none"
+                        data-econ-fr="Aucune EDE"
+                        data-econ-en="No ECA"
+                      >
+                        Aucune EDE
+                      </option>
+                      <option
+                        value="pending"
+                        data-econ-fr="En cours"
+                        data-econ-en="Pending"
+                      >
+                        En cours
+                      </option>
+                      <option
+                        value="secondary"
+                        data-econ-fr="Secondaire"
+                        data-econ-en="Secondary"
+                      >
+                        Secondaire
+                      </option>
+                      <option
+                        value="one"
+                        data-econ-fr="Diplôme postsecondaire d’un an"
+                        data-econ-en="One-year postsecondary"
+                      >
+                        Diplôme postsecondaire d’un an
+                      </option>
+                      <option
+                        value="two"
+                        data-econ-fr="Diplôme de deux ans"
+                        data-econ-en="Two-year credential"
+                      >
+                        Diplôme de deux ans
+                      </option>
+                      <option
+                        value="bachelor"
+                        data-econ-fr="Baccalauréat ou diplôme de trois ans"
+                        data-econ-en="Bachelor or three-year credential"
+                      >
+                        Baccalauréat ou diplôme de trois ans
+                      </option>
+                      <option
+                        value="twoDegrees"
+                        data-econ-fr="Deux diplômes ou plus"
+                        data-econ-en="Two or more credentials"
+                      >
+                        Deux diplômes ou plus
+                      </option>
+                      <option
+                        value="master"
+                        data-econ-fr="Maîtrise"
+                        data-econ-en="Master’s"
+                      >
+                        Maîtrise
+                      </option>
+                      <option
+                        value="doctor"
+                        data-econ-fr="Doctorat"
+                        data-econ-en="Doctorate"
+                      >
+                        Doctorat
+                      </option>
+                    </select>
+                  </div>
+                  <div class="marg-bot">
+                    <label for="econ_eca_date" data-i18n="econ.eca_date"
+                      >Date du rapport EDE</label
+                    ><input
+                      class="champs-large"
+                      id="econ_eca_date"
+                      name="econ_eca_date"
+                      type="date"
+                    />
+                  </div>
+                  <div class="marg-bot">
+                    <label for="econ_ca_study" data-i18n="econ.ca_study"
+                      >Études au Canada : diplôme, province, durée</label
+                    ><select
+                      class="champs-large"
+                      id="econ_ca_study"
+                      name="econ_ca_study"
+                    >
+                      <option
+                        value=""
+                        data-econ-fr="Sélectionner"
+                        data-econ-en="Select"
+                      >
+                        Sélectionner
+                      </option>
+                      <option value="non" data-econ-fr="Non" data-econ-en="No">
+                        Non
+                      </option>
+                      <option value="oui" data-econ-fr="Oui" data-econ-en="Yes">
+                        Oui
+                      </option>
+                    </select>
                   </div>
                 </fieldset>
                 <fieldset class="form_info_client">
@@ -2829,6 +3234,270 @@
                       type="text"
                     />
                     <div class="errorMessage"></div>
+                  </div>
+                  <div class="marg-bot">
+                    <label for="econ_noc" data-i18n="econ.noc"
+                      >Code CNP 2021 (à confirmer)</label
+                    ><input
+                      class="champs-large"
+                      id="econ_noc"
+                      name="econ_noc"
+                      type="text"
+                      maxlength="500"
+                    />
+                    <p
+                      data-econ-fr="Recherchez le titre officiel dans la nomenclature, puis saisissez le code à cinq chiffres. La sélection reste à confirmer."
+                      data-econ-en="Find the official title in the classification, then enter the five-digit code. Selection remains subject to review."
+                    >
+                      Recherchez le titre officiel dans la nomenclature, puis
+                      saisissez le code à cinq chiffres.
+                    </p>
+                    <a
+                      href="https://noc.esdc.gc.ca/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-econ-fr="Rechercher une profession dans la CNP officielle"
+                      data-econ-en="Search the official NOC"
+                      >Rechercher une profession dans la CNP officielle</a
+                    ><label
+                      for="econ_noc_unknown"
+                      data-econ-fr="Profession introuvable"
+                      data-econ-en="Occupation not found"
+                      >Profession introuvable</label
+                    ><select
+                      id="econ_noc_unknown"
+                      name="econ_noc_unknown"
+                      class="champs-large"
+                    >
+                      <option value="">-</option>
+                      <option
+                        value="oui"
+                        data-econ-fr="Je ne trouve pas ma profession"
+                        data-econ-en="I cannot find my occupation"
+                      >
+                        Je ne trouve pas ma profession
+                      </option>
+                    </select>
+                    <p id="econ-noc-feedback" aria-live="polite"></p>
+                  </div>
+                  <div class="marg-bot">
+                    <label for="econ_ca_months" data-i18n="econ.ca_months"
+                      >Mois de travail qualifié au Canada (3 dernières
+                      années)</label
+                    ><select
+                      class="champs-large"
+                      id="econ_ca_months"
+                      name="econ_ca_months"
+                    >
+                      <option
+                        value=""
+                        data-econ-fr="Sélectionner"
+                        data-econ-en="Select"
+                      >
+                        Sélectionner
+                      </option>
+                      <option value="0">0</option>
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="4">4</option>
+                      <option value="5">5</option>
+                      <option value="6">6</option>
+                      <option value="7">7</option>
+                      <option value="8">8</option>
+                      <option value="9">9</option>
+                      <option value="10">10</option>
+                      <option value="11">11</option>
+                      <option value="12">12</option>
+                      <option value="13">13</option>
+                      <option value="14">14</option>
+                      <option value="15">15</option>
+                      <option value="16">16</option>
+                      <option value="17">17</option>
+                      <option value="18">18</option>
+                      <option value="19">19</option>
+                      <option value="20">20</option>
+                      <option value="21">21</option>
+                      <option value="22">22</option>
+                      <option value="23">23</option>
+                      <option value="24">24</option>
+                      <option value="25">25</option>
+                      <option value="26">26</option>
+                      <option value="27">27</option>
+                      <option value="28">28</option>
+                      <option value="29">29</option>
+                      <option value="30">30</option>
+                      <option value="31">31</option>
+                      <option value="32">32</option>
+                      <option value="33">33</option>
+                      <option value="34">34</option>
+                      <option value="35">35</option>
+                      <option value="36">36</option>
+                    </select>
+                  </div>
+                  <div class="marg-bot">
+                    <label
+                      for="econ_foreign_months"
+                      data-i18n="econ.foreign_months"
+                      >Mois de travail qualifié à l’étranger (10 dernières
+                      années)</label
+                    ><select
+                      class="champs-large"
+                      id="econ_foreign_months"
+                      name="econ_foreign_months"
+                    >
+                      <option
+                        value=""
+                        data-econ-fr="Sélectionner"
+                        data-econ-en="Select"
+                      >
+                        Sélectionner
+                      </option>
+                      <option value="0">0</option>
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="4">4</option>
+                      <option value="5">5</option>
+                      <option value="6">6</option>
+                      <option value="7">7</option>
+                      <option value="8">8</option>
+                      <option value="9">9</option>
+                      <option value="10">10</option>
+                      <option value="11">11</option>
+                      <option value="12">12</option>
+                      <option value="13">13</option>
+                      <option value="14">14</option>
+                      <option value="15">15</option>
+                      <option value="16">16</option>
+                      <option value="17">17</option>
+                      <option value="18">18</option>
+                      <option value="19">19</option>
+                      <option value="20">20</option>
+                      <option value="21">21</option>
+                      <option value="22">22</option>
+                      <option value="23">23</option>
+                      <option value="24">24</option>
+                      <option value="25">25</option>
+                      <option value="26">26</option>
+                      <option value="27">27</option>
+                      <option value="28">28</option>
+                      <option value="29">29</option>
+                      <option value="30">30</option>
+                      <option value="31">31</option>
+                      <option value="32">32</option>
+                      <option value="33">33</option>
+                      <option value="34">34</option>
+                      <option value="35">35</option>
+                      <option value="36">36</option>
+                      <option value="37">37</option>
+                      <option value="38">38</option>
+                      <option value="39">39</option>
+                      <option value="40">40</option>
+                      <option value="41">41</option>
+                      <option value="42">42</option>
+                      <option value="43">43</option>
+                      <option value="44">44</option>
+                      <option value="45">45</option>
+                      <option value="46">46</option>
+                      <option value="47">47</option>
+                      <option value="48">48</option>
+                      <option value="49">49</option>
+                      <option value="50">50</option>
+                      <option value="51">51</option>
+                      <option value="52">52</option>
+                      <option value="53">53</option>
+                      <option value="54">54</option>
+                      <option value="55">55</option>
+                      <option value="56">56</option>
+                      <option value="57">57</option>
+                      <option value="58">58</option>
+                      <option value="59">59</option>
+                      <option value="60">60</option>
+                      <option value="61">61</option>
+                      <option value="62">62</option>
+                      <option value="63">63</option>
+                      <option value="64">64</option>
+                      <option value="65">65</option>
+                      <option value="66">66</option>
+                      <option value="67">67</option>
+                      <option value="68">68</option>
+                      <option value="69">69</option>
+                      <option value="70">70</option>
+                      <option value="71">71</option>
+                      <option value="72">72</option>
+                      <option value="73">73</option>
+                      <option value="74">74</option>
+                      <option value="75">75</option>
+                      <option value="76">76</option>
+                      <option value="77">77</option>
+                      <option value="78">78</option>
+                      <option value="79">79</option>
+                      <option value="80">80</option>
+                      <option value="81">81</option>
+                      <option value="82">82</option>
+                      <option value="83">83</option>
+                      <option value="84">84</option>
+                      <option value="85">85</option>
+                      <option value="86">86</option>
+                      <option value="87">87</option>
+                      <option value="88">88</option>
+                      <option value="89">89</option>
+                      <option value="90">90</option>
+                      <option value="91">91</option>
+                      <option value="92">92</option>
+                      <option value="93">93</option>
+                      <option value="94">94</option>
+                      <option value="95">95</option>
+                      <option value="96">96</option>
+                      <option value="97">97</option>
+                      <option value="98">98</option>
+                      <option value="99">99</option>
+                      <option value="100">100</option>
+                      <option value="101">101</option>
+                      <option value="102">102</option>
+                      <option value="103">103</option>
+                      <option value="104">104</option>
+                      <option value="105">105</option>
+                      <option value="106">106</option>
+                      <option value="107">107</option>
+                      <option value="108">108</option>
+                      <option value="109">109</option>
+                      <option value="110">110</option>
+                      <option value="111">111</option>
+                      <option value="112">112</option>
+                      <option value="113">113</option>
+                      <option value="114">114</option>
+                      <option value="115">115</option>
+                      <option value="116">116</option>
+                      <option value="117">117</option>
+                      <option value="118">118</option>
+                      <option value="119">119</option>
+                      <option value="120">120</option>
+                    </select>
+                  </div>
+                  <div class="marg-bot">
+                    <label for="econ_trade" data-i18n="econ.trade"
+                      >Certificat de qualification canadien</label
+                    ><select
+                      class="champs-large"
+                      id="econ_trade"
+                      name="econ_trade"
+                    >
+                      <option
+                        value=""
+                        data-econ-fr="Sélectionner"
+                        data-econ-en="Select"
+                      >
+                        Sélectionner
+                      </option>
+                      <option value="non" data-econ-fr="Non" data-econ-en="No">
+                        Non
+                      </option>
+                      <option value="oui" data-econ-fr="Oui" data-econ-en="Yes">
+                        Oui
+                      </option>
+                    </select>
                   </div>
                 </fieldset>
                 <fieldset class="form_info_client">
@@ -3832,190 +4501,7 @@
                       Renseignements complémentaires - immigration économique
                     </h3>
                   </div>
-                  <div class="marg-bot">
-                    <label for="econ_noc" data-i18n="econ.noc"
-                      >Code CNP 2021 (à confirmer)</label
-                    ><input
-                      class="champs-large"
-                      id="econ_noc"
-                      name="econ_noc"
-                      type="text"
-                      maxlength="500"
-                    />
-                  </div>
-                  <div class="marg-bot">
-                    <label for="econ_eca" data-i18n="econ.eca"
-                      >Équivalence canadienne du diplôme (EDE)</label
-                    ><input
-                      class="champs-large"
-                      id="econ_eca"
-                      name="econ_eca"
-                      type="text"
-                      maxlength="500"
-                    />
-                  </div>
-                  <div class="marg-bot">
-                    <label for="econ_eca_date" data-i18n="econ.eca_date"
-                      >Date du rapport EDE</label
-                    ><input
-                      class="champs-large"
-                      id="econ_eca_date"
-                      name="econ_eca_date"
-                      type="date"
-                    />
-                  </div>
-                  <div class="marg-bot">
-                    <label for="econ_fr_date" data-i18n="econ.fr_date"
-                      >Date du test de français</label
-                    ><input
-                      class="champs-large"
-                      id="econ_fr_date"
-                      name="econ_fr_date"
-                      type="date"
-                    />
-                  </div>
-                  <div class="marg-bot">
-                    <label for="econ_en_date" data-i18n="econ.en_date"
-                      >Date du test d’anglais</label
-                    ><input
-                      class="champs-large"
-                      id="econ_en_date"
-                      name="econ_en_date"
-                      type="date"
-                    />
-                  </div>
-                  <div class="marg-bot">
-                    <label for="econ_fr_listen" data-i18n="econ.fr_listen"
-                      >Français - Compréhension orale (NCLC/CLB)</label
-                    ><input
-                      class="champs-large"
-                      id="econ_fr_listen"
-                      name="econ_fr_listen"
-                      type="number"
-                      min="0"
-                      max="12"
-                      step="1"
-                    />
-                  </div>
-                  <div class="marg-bot">
-                    <label for="econ_fr_read" data-i18n="econ.fr_read"
-                      >Français - Compréhension écrite (NCLC/CLB)</label
-                    ><input
-                      class="champs-large"
-                      id="econ_fr_read"
-                      name="econ_fr_read"
-                      type="number"
-                      min="0"
-                      max="12"
-                      step="1"
-                    />
-                  </div>
-                  <div class="marg-bot">
-                    <label for="econ_fr_speak" data-i18n="econ.fr_speak"
-                      >Français - Expression orale (NCLC/CLB)</label
-                    ><input
-                      class="champs-large"
-                      id="econ_fr_speak"
-                      name="econ_fr_speak"
-                      type="number"
-                      min="0"
-                      max="12"
-                      step="1"
-                    />
-                  </div>
-                  <div class="marg-bot">
-                    <label for="econ_fr_write" data-i18n="econ.fr_write"
-                      >Français - Expression écrite (NCLC/CLB)</label
-                    ><input
-                      class="champs-large"
-                      id="econ_fr_write"
-                      name="econ_fr_write"
-                      type="number"
-                      min="0"
-                      max="12"
-                      step="1"
-                    />
-                  </div>
-                  <div class="marg-bot">
-                    <label for="econ_en_listen" data-i18n="econ.en_listen"
-                      >Anglais - Compréhension orale (NCLC/CLB)</label
-                    ><input
-                      class="champs-large"
-                      id="econ_en_listen"
-                      name="econ_en_listen"
-                      type="number"
-                      min="0"
-                      max="12"
-                      step="1"
-                    />
-                  </div>
-                  <div class="marg-bot">
-                    <label for="econ_en_read" data-i18n="econ.en_read"
-                      >Anglais - Compréhension écrite (NCLC/CLB)</label
-                    ><input
-                      class="champs-large"
-                      id="econ_en_read"
-                      name="econ_en_read"
-                      type="number"
-                      min="0"
-                      max="12"
-                      step="1"
-                    />
-                  </div>
-                  <div class="marg-bot">
-                    <label for="econ_en_speak" data-i18n="econ.en_speak"
-                      >Anglais - Expression orale (NCLC/CLB)</label
-                    ><input
-                      class="champs-large"
-                      id="econ_en_speak"
-                      name="econ_en_speak"
-                      type="number"
-                      min="0"
-                      max="12"
-                      step="1"
-                    />
-                  </div>
-                  <div class="marg-bot">
-                    <label for="econ_en_write" data-i18n="econ.en_write"
-                      >Anglais - Expression écrite (NCLC/CLB)</label
-                    ><input
-                      class="champs-large"
-                      id="econ_en_write"
-                      name="econ_en_write"
-                      type="number"
-                      min="0"
-                      max="12"
-                      step="1"
-                    />
-                  </div>
-                  <div class="marg-bot">
-                    <label for="econ_ca_months" data-i18n="econ.ca_months"
-                      >Mois de travail qualifié au Canada (3 dernières
-                      années)</label
-                    ><input
-                      class="champs-large"
-                      id="econ_ca_months"
-                      name="econ_ca_months"
-                      type="number"
-                      min="0"
-                      step="1"
-                    />
-                  </div>
-                  <div class="marg-bot">
-                    <label
-                      for="econ_foreign_months"
-                      data-i18n="econ.foreign_months"
-                      >Mois de travail qualifié à l’étranger (10 dernières
-                      années)</label
-                    ><input
-                      class="champs-large"
-                      id="econ_foreign_months"
-                      name="econ_foreign_months"
-                      type="number"
-                      min="0"
-                      step="1"
-                    />
-                  </div>
+
                   <div class="marg-bot">
                     <label for="econ_funds" data-i18n="econ.funds"
                       >Fonds disponibles (CAD)</label
@@ -4033,25 +4519,160 @@
                       for="econ_offer_province"
                       data-i18n="econ.offer_province"
                       >Province de l’offre d’emploi</label
-                    ><input
+                    ><select
                       class="champs-large"
                       id="econ_offer_province"
                       name="econ_offer_province"
-                      type="text"
-                      maxlength="500"
-                    />
+                    >
+                      <option value="">-</option>
+                      <option value="quebec">Québec</option>
+                      <option value="ontario">Ontario</option>
+                      <option
+                        data-i18n="form.britishColumbia"
+                        value="colombie_britanique"
+                      >
+                        Colombie-Britanique
+                      </option>
+                      <option value="saskatchewan">Saskatchewan</option>
+                      <option value="manitoba">Manitoba</option>
+                      <option
+                        data-i18n="form.newBrunswick"
+                        value="nouveau_brunswick"
+                      >
+                        Nouveau-Brunswick
+                      </option>
+                      <option
+                        data-i18n="form.novaScotia"
+                        value="nouvelle_ecosse"
+                      >
+                        Nouvelle-Écosse
+                      </option>
+                      <option
+                        data-i18n="form.pei"
+                        value="ile_du_prince_edouard"
+                      >
+                        Île-du-Prince-Édouard
+                      </option>
+                      <option
+                        data-i18n="form.newfoundland"
+                        value="terre_neuve_et_labrador"
+                      >
+                        Terre-Neuve-et-Labrador
+                      </option>
+                      <option data-i18n="econ.alberta" value="alberta">
+                        Alberta
+                      </option>
+                      <option data-i18n="econ.yukon" value="yukon">
+                        Yukon
+                      </option>
+                      <option
+                        data-i18n="econ.territoires_du_nord_ouest"
+                        value="territoires_du_nord_ouest"
+                      >
+                        Territoires du Nord-Ouest
+                      </option>
+                      <option data-i18n="econ.nunavut" value="nunavut">
+                        Nunavut
+                      </option>
+                    </select>
                   </div>
                   <div class="marg-bot">
                     <label for="econ_offer_hours" data-i18n="econ.offer_hours"
                       >Heures hebdomadaires de l’offre</label
-                    ><input
+                    ><select
                       class="champs-large"
                       id="econ_offer_hours"
                       name="econ_offer_hours"
-                      type="number"
-                      min="0"
-                      step="1"
-                    />
+                    >
+                      <option
+                        value=""
+                        data-econ-fr="Sélectionner"
+                        data-econ-en="Select"
+                      >
+                        Sélectionner
+                      </option>
+                      <option value="0">0</option>
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="4">4</option>
+                      <option value="5">5</option>
+                      <option value="6">6</option>
+                      <option value="7">7</option>
+                      <option value="8">8</option>
+                      <option value="9">9</option>
+                      <option value="10">10</option>
+                      <option value="11">11</option>
+                      <option value="12">12</option>
+                      <option value="13">13</option>
+                      <option value="14">14</option>
+                      <option value="15">15</option>
+                      <option value="16">16</option>
+                      <option value="17">17</option>
+                      <option value="18">18</option>
+                      <option value="19">19</option>
+                      <option value="20">20</option>
+                      <option value="21">21</option>
+                      <option value="22">22</option>
+                      <option value="23">23</option>
+                      <option value="24">24</option>
+                      <option value="25">25</option>
+                      <option value="26">26</option>
+                      <option value="27">27</option>
+                      <option value="28">28</option>
+                      <option value="29">29</option>
+                      <option value="30">30</option>
+                      <option value="31">31</option>
+                      <option value="32">32</option>
+                      <option value="33">33</option>
+                      <option value="34">34</option>
+                      <option value="35">35</option>
+                      <option value="36">36</option>
+                      <option value="37">37</option>
+                      <option value="38">38</option>
+                      <option value="39">39</option>
+                      <option value="40">40</option>
+                      <option value="41">41</option>
+                      <option value="42">42</option>
+                      <option value="43">43</option>
+                      <option value="44">44</option>
+                      <option value="45">45</option>
+                      <option value="46">46</option>
+                      <option value="47">47</option>
+                      <option value="48">48</option>
+                      <option value="49">49</option>
+                      <option value="50">50</option>
+                      <option value="51">51</option>
+                      <option value="52">52</option>
+                      <option value="53">53</option>
+                      <option value="54">54</option>
+                      <option value="55">55</option>
+                      <option value="56">56</option>
+                      <option value="57">57</option>
+                      <option value="58">58</option>
+                      <option value="59">59</option>
+                      <option value="60">60</option>
+                      <option value="61">61</option>
+                      <option value="62">62</option>
+                      <option value="63">63</option>
+                      <option value="64">64</option>
+                      <option value="65">65</option>
+                      <option value="66">66</option>
+                      <option value="67">67</option>
+                      <option value="68">68</option>
+                      <option value="69">69</option>
+                      <option value="70">70</option>
+                      <option value="71">71</option>
+                      <option value="72">72</option>
+                      <option value="73">73</option>
+                      <option value="74">74</option>
+                      <option value="75">75</option>
+                      <option value="76">76</option>
+                      <option value="77">77</option>
+                      <option value="78">78</option>
+                      <option value="79">79</option>
+                      <option value="80">80</option>
+                    </select>
                   </div>
                   <div class="marg-bot">
                     <label
@@ -4066,28 +4687,7 @@
                       maxlength="500"
                     />
                   </div>
-                  <div class="marg-bot">
-                    <label for="econ_spouse" data-i18n="econ.spouse"
-                      >Conjoint accompagnant (oui/non/sans objet)</label
-                    ><input
-                      class="champs-large"
-                      id="econ_spouse"
-                      name="econ_spouse"
-                      type="text"
-                      maxlength="500"
-                    />
-                  </div>
-                  <div class="marg-bot">
-                    <label for="econ_ca_study" data-i18n="econ.ca_study"
-                      >Études au Canada : diplôme, province, durée</label
-                    ><input
-                      class="champs-large"
-                      id="econ_ca_study"
-                      name="econ_ca_study"
-                      type="text"
-                      maxlength="500"
-                    />
-                  </div>
+
                   <div class="marg-bot">
                     <label for="econ_ties" data-i18n="econ.ties"
                       >Liens provinciaux et statut au Canada</label
@@ -4102,36 +4702,61 @@
                   <div class="marg-bot">
                     <label for="econ_nomination" data-i18n="econ.nomination"
                       >Désignation provinciale : province et volet</label
-                    ><input
+                    ><select
                       class="champs-large"
                       id="econ_nomination"
                       name="econ_nomination"
-                      type="text"
-                      maxlength="500"
-                    />
+                    >
+                      <option
+                        value=""
+                        data-econ-fr="Sélectionner"
+                        data-econ-en="Select"
+                      >
+                        Sélectionner
+                      </option>
+                      <option value="non" data-econ-fr="Non" data-econ-en="No">
+                        Non
+                      </option>
+                      <option
+                        value="ee"
+                        data-econ-fr="Entrée express"
+                        data-econ-en="Express Entry"
+                      >
+                        Entrée express
+                      </option>
+                      <option
+                        value="base"
+                        data-econ-fr="Hors Entrée express"
+                        data-econ-en="Non-Express Entry"
+                      >
+                        Hors Entrée express
+                      </option>
+                    </select>
                   </div>
-                  <div class="marg-bot">
-                    <label for="econ_trade" data-i18n="econ.trade"
-                      >Certificat de qualification canadien</label
-                    ><input
-                      class="champs-large"
-                      id="econ_trade"
-                      name="econ_trade"
-                      type="text"
-                      maxlength="500"
-                    />
-                  </div>
+
                   <div class="marg-bot">
                     <label for="econ_business" data-i18n="econ.business"
                       >Expérience entrepreneuriale, actifs et
                       investissement</label
-                    ><input
+                    ><select
                       class="champs-large"
                       id="econ_business"
                       name="econ_business"
-                      type="text"
-                      maxlength="500"
-                    />
+                    >
+                      <option
+                        value=""
+                        data-econ-fr="Sélectionner"
+                        data-econ-en="Select"
+                      >
+                        Sélectionner
+                      </option>
+                      <option value="non" data-econ-fr="Non" data-econ-en="No">
+                        Non
+                      </option>
+                      <option value="oui" data-econ-fr="Oui" data-econ-en="Yes">
+                        Oui
+                      </option>
+                    </select>
                   </div>
                 </fieldset>
                 <fieldset class="form_info_client">

@@ -1196,7 +1196,7 @@ const profileIrccEnglish = Object.freeze({
         [...e.options].forEach((o) => {
           o.selected = Array.isArray(v) && v.includes(o.value);
         });
-      else e.value = v ?? "";
+      else { if (e.tagName === "SELECT" && e.name.startsWith("econ_") && v && ![...e.options].some(o => o.value === String(v))) { const option = new Option(String(v), String(v)); e.add(option); } e.value = v ?? ""; }
       e.dispatchEvent(new Event("change", { bubbles: true }));
     }
   };
@@ -1999,10 +1999,11 @@ const profileIrccEnglish = Object.freeze({
     "form.phd": "Doctorate (PhD)",
     "form.doctor": "Physician",
     "form.pharmacist": "Pharmacist",
-    "form.yearsEducation": "Number of years of education:",
+    "form.yearsEducation": "Total years of education:",
+    "form.educationEstimate": "Indicative estimate, editable to reflect your actual education. Not an ECA.",
     "form.fieldOfStudy": "Your field of study or specialization:",
     "form.spouseEducationLevel": "Your spouse's highest level of education:",
-    "form.spouseYearsEducation": "Your spouse's years of education:",
+    "form.spouseYearsEducation": "Your spouse's total years of education:",
     "form.spouseFieldOfStudy":
       "Your spouse's field of study or specialization:",
     "form.employment": "Work experience / Employment",
@@ -2648,4 +2649,34 @@ const profileIrccEnglish = Object.freeze({
   if (document.readyState === "loading")
     document.addEventListener("DOMContentLoaded", update, { once: true });
   else update();
+})();
+
+// MADIC: estimates only, never overwrite restored answers or guest data.
+(() => {
+  const estimates = { aucun: 0, licence: 15, maitrise: 17, doctorat: 20 };
+  for (const suffix of ["", "_epoux"]) {
+    const level = document.getElementById("niveau_scolarite" + suffix);
+    const years = document.getElementById("nbr_annee_etude" + suffix);
+    if (!level || !years) continue;
+    level.addEventListener("change", (event) => {
+      if (!event.isTrusted || level.disabled || years.disabled || years.readOnly) return;
+      const key = level.value.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      years.value = Object.prototype.hasOwnProperty.call(estimates, key) ? String(estimates[key]) : "";
+      years.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  }
+})();
+
+/* Structured economic intake: existing storage and access controls retained. */
+(() => {
+ const update = () => {
+ const en = document.documentElement.lang.startsWith("en");
+ document.querySelectorAll("[data-econ-fr][data-econ-en]").forEach(e => e.textContent = e.dataset[en ? "econEn" : "econFr"]);
+ const get = id => document.getElementById(id);
+ const conditional = (id, visible) => { const e=get(id); if(e) e.closest(".marg-bot").hidden=!visible && !e.value; };
+ for(const lg of ["fr","en"]) { const active = !!get("question_lang_"+lg)?.value && get("question_lang_"+lg).value !== "aucun"; conditional("econ_"+lg+"_date",active); for(const k of ["listen","read","speak","write"]) {conditional("econ_raw_"+lg+"_"+k,active); conditional("econ_"+lg+"_"+k,active);} }
+ for(const k of ["province","hours","duration"]) conditional("econ_offer_"+k,get("offre_emploi")?.value === "oui_offre");
+ conditional("econ_eca_date", !["","none","pending"].includes(get("econ_eca")?.value));
+ const code=get("econ_noc")?.value.trim(), out=get("econ-noc-feedback"); if(out) out.textContent = /^[0-9][0-5][0-9]{3}$/.test(code) ? (en?"Indicative TEER: ":"FEER indicative : ")+code[1]+(en?" - official code and duties not verified.":" - code officiel et fonctions non vérifiés.") : "";
+ }; document.addEventListener("change",update); document.addEventListener("input",e=>{if(e.target.id==="econ_noc")update();}); new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]}); update();
 })();

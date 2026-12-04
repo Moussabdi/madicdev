@@ -5776,3 +5776,9 @@ body .ev-tab.active, body .madic-lang-active {background:var(--madic-accent) !im
 body .madic-unified-sidebar a[data-target] {color:#FFFFFF !important;background:transparent !important;box-shadow:none !important;border-color:transparent !important;}
 body .madic-unified-sidebar a[data-target].active, body .madic-unified-sidebar a[data-target][aria-current=page] {background:var(--madic-accent) !important;}
 body .madic-unified-sidebar a[data-target]::before, body .madic-unified-sidebar a[data-target]::after {box-shadow:none !important;background-image:none !important;}
+
+@layer madicEconomicPalette {
+html body #madic-step-next, html body #madic-progress-fill {background:var(--madic-accent) !important;color:#fff !important;border-color:transparent !important;box-shadow:none !important;background-image:none !important;}
+html body #page-formulaire :is(input,select,textarea):focus {border-color:var(--madic-border) !important;box-shadow:none !important;outline:2px solid var(--madic-text-muted);outline-offset:2px;}
+html body #page-formulaire .marg-bot[hidden] {display:none !important;}
+}

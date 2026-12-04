@@ -295,12 +295,24 @@
       return c;
     };
     const line = (fr, en, k) => tr(fr, en) + ": " + (val(k) || missing);
-    const fieldLine = ([k, fr, en]) => line(fr, en, "econ_" + k);
+    const fieldLine = ([k, fr, en]) => {
+      if (k === "noc" && val("econ_noc_unknown") === "oui")
+        return (
+          tr(fr, en) +
+          ": " +
+          tr(
+            "Profession introuvable - à vérifier",
+            "Occupation not found - review required",
+          )
+        );
+      return line(fr, en, "econ_" + k);
+    };
     const noOffer = /^(aucun|non|no|none)$/i.test(val("offre_emploi"));
     const absent = fields.filter(
       ([k]) =>
         !val("econ_" + k) &&
         !(noOffer && k.startsWith("offer_")) &&
+        !(k === "eca_date" && ["none", "pending"].includes(val("econ_eca"))) &&
         !(
           /^(en|fr)_/.test(k) &&
           /^(non|no|aucun)$/i.test(val("question_lang_" + k.slice(0, 2)))
@@ -344,6 +356,16 @@
       card(tr("Profil déclaré", "Declared profile"), [
         line("Date de naissance", "Date of birth", "date_naissance"),
         line("Scolarité", "Education", "niveau_scolarite"),
+        line(
+          "Années d’études déclarées",
+          "Declared years of education",
+          "nbr_annee_etude",
+        ),
+        line(
+          "CNP déclarée (à confirmer)",
+          "Declared NOC (to confirm)",
+          "econ_noc",
+        ),
         tr("Âge", "Age") + ": " + (age ?? missing),
         line("Nationalité", "Citizenship", "pays_nationalite"),
         line("Pays de résidence", "Country of residence", "pays_residence"),
@@ -526,10 +548,11 @@
           line("Expérience", "Experience", "nbr_annee_exp"),
           tr("FEER déclaré par le code", "TEER from declared code") +
             ": " +
-            (/^[0-9][0-5][0-9]{3}$/.test(val("econ_noc"))
+            (val("econ_noc_unknown") !== "oui" &&
+            /^[0-9][0-5][0-9]{3}$/.test(val("econ_noc"))
               ? val("econ_noc")[1]
               : missing),
-          line("Code CNP déclaré", "Declared NOC", "econ_noc"),
+          fieldLine(["noc", "Code CNP déclaré", "Declared NOC"]),
           tr(
             "Code et fonctions à valider par le CRIC.",
             "Code and duties require RCIC validation.",
@@ -667,7 +690,7 @@
               ),
             ]
           : []),
-        ...(!val("econ_noc")
+        ...(!val("econ_noc") || val("econ_noc_unknown") === "oui"
           ? [
               tr(
                 "Comparer les fonctions réelles aux descriptions CNP.",
