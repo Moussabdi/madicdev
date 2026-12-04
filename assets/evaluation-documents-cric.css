@@ -10990,3 +10990,12 @@ body[data-module] button.assessment-actions {
     display: block;
   }
 }
+
+/* MADIC - assessment palette */
+body[data-module] .madic-cric-new-nav a[data-target] { background: transparent !important; color: #FFFFFF !important; box-shadow: none !important; background-image: none !important; border-color: transparent !important; }
+body[data-module] .madic-cric-new-nav a[data-target][aria-current="page"] { background: var(--madic-accent) !important; color: #FFFFFF !important; }
+body[data-module] .madic-cric-new-nav a[data-target]::before, body[data-module] .madic-cric-new-nav a[data-target]::after { content: none !important; }
+body[data-module] .assessment-item, body[data-module] .assessment-client, body[data-module] .assessment-table { background: var(--madic-surface) !important; color: var(--madic-text) !important; border-color: var(--madic-border) !important; box-shadow: none !important; }
+body[data-module] .assessment-item p, body[data-module] #status { color: var(--madic-text-muted) !important; }
+body[data-module] .assessment-nav a { background: var(--madic-surface) !important; color: var(--madic-text) !important; border: 1px solid var(--madic-border) !important; box-shadow: none !important; background-image: none !important; }
+body[data-module] .assessment-nav a:last-child { background: var(--madic-accent) !important; color: #FFFFFF !important; border-color: transparent !important; }

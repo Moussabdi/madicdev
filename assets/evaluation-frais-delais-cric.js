@@ -732,10 +732,11 @@
       b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
       b.classList.toggle("madic-lang-active", b.dataset.lang === lang);
     });
-    $("madicHeaderSearch").placeholder =
-      $("madicHeaderSearch").dataset[
-        "madic" + (lang === "en" ? "En" : "Fr") + "Placeholder"
-      ];
+    if ($("madicHeaderSearch"))
+      $("madicHeaderSearch").placeholder =
+        $("madicHeaderSearch").dataset[
+          "madic" + (lang === "en" ? "En" : "Fr") + "Placeholder"
+        ];
     $("status").textContent = authorized
       ? ""
       : failed
@@ -745,16 +746,16 @@
         : lang === "en"
           ? "Verifying access…"
           : "Vérification des accès…";
-    if (authorized) renderAssessment();
     document.querySelectorAll("[data-target]").forEach((a) => {
       const u = new URL(a.dataset.target, location.href);
       u.searchParams.set("lang", lang);
-      if (authorized) {
+      if (params.get("client") && params.get("dossier")) {
         u.searchParams.set("client", params.get("client"));
         u.searchParams.set("dossier", params.get("dossier"));
       }
       a.href = u.href;
     });
+    if (authorized) renderAssessment();
   };
   document.querySelectorAll("[data-lang]").forEach(
     (b) =>
@@ -858,6 +859,12 @@
     failed = true;
   }
   render();
+  if (failed && (!params.get("client") || !params.get("dossier"))) {
+    $("status").textContent = tr(
+      "Sélectionnez un client et un dossier dans Outils CRIC.",
+      "Select a client and case in RCIC Tools.",
+    );
+  }
 })();
 
 (function () {
