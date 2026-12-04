@@ -537,6 +537,53 @@
               Créer les cabinets approuvés, choisir leur formule et administrer
               leurs accès. Les changements sont contrôlés par Supabase.
             </p>
+            <section id="madicOfferEditor" hidden>
+              <h2
+                data-fr="Configuration des offres"
+                data-en="Plan configuration"
+              >
+                Configuration des offres
+              </h2>
+              <p
+                data-fr="Configuration commerciale uniquement. Les droits effectifs existants ne sont pas modifiés."
+                data-en="Commercial configuration only. Existing effective permissions are unchanged."
+              >
+                Configuration commerciale uniquement. Les droits effectifs
+                existants ne sont pas modifiés.
+              </p>
+              <div class="offer-tools">
+                <button
+                  type="button"
+                  id="offerLoad"
+                  data-fr="Actualiser"
+                  data-en="Refresh"
+                >
+                  Actualiser</button
+                ><button
+                  type="button"
+                  id="offerSave"
+                  disabled
+                  data-fr="Enregistrer"
+                  data-en="Save"
+                >
+                  Enregistrer</button
+                ><label
+                  ><input type="checkbox" id="offerDiff" />
+                  <span
+                    data-fr="Afficher uniquement les différences"
+                    data-en="Show differences only"
+                    >Afficher uniquement les différences
+                  </span> </label
+                ><input
+                  type="search"
+                  id="offerSearch"
+                  aria-label="Search / Rechercher"
+                  placeholder="Rechercher / Search"
+                />
+              </div>
+              <p id="offerStatus" role="status" aria-live="polite"></p>
+              <div class="offer-scroll"><table id="offerMatrix"></table></div>
+            </section>
             <p aria-live="polite" id="cricSpaceNotice" role="status"></p>
             <div class="madic-admin-table-tools" data-table="cricSpaceRows">
               <label

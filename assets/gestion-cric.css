@@ -7184,3 +7184,67 @@ html
   background: var(--madic-sidebar) !important;
   box-shadow: none !important;
 }
+
+/* Offer editor: scoped to existing subscription section. */
+#madicOfferEditor {
+  margin: 20px 0;
+  padding: 16px;
+  border: 1px solid var(--madic-border);
+  border-radius: 8px;
+  background: var(--madic-surface);
+  color: var(--madic-text);
+}
+#madicOfferEditor[hidden] {
+  display: none !important;
+}
+#madicOfferEditor .offer-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+#madicOfferEditor .offer-tools label {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#madicOfferEditor input[type="checkbox"] {
+  width: auto;
+}
+#madicOfferEditor .offer-tools input[type="search"] {
+  flex: 1;
+  min-width: 150px;
+}
+#madicOfferEditor .offer-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+#madicOfferEditor table {
+  min-width: 780px;
+  border-collapse: collapse;
+}
+#madicOfferEditor th,
+#madicOfferEditor td {
+  border-bottom: 1px solid var(--madic-border);
+  padding: 10px;
+}
+#madicOfferEditor th {
+  background: var(--madic-bg);
+  color: var(--madic-text);
+}
+#madicOfferEditor select,
+#madicOfferEditor input:not([type="checkbox"]) {
+  width: 100%;
+  min-width: 90px;
+  background: var(--madic-surface);
+  color: var(--madic-text);
+  border: 1px solid var(--madic-border);
+  box-shadow: none;
+}
+#madicOfferEditor button {
+  background: #287c98;
+  color: #fff;
+  box-shadow: none;
+  border: 0;
+}

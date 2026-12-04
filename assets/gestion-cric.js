@@ -1393,3 +1393,695 @@ const getGestionCricAdmin = (() => {
     document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();
+
+(async () => {
+  const root = document.getElementById("madicOfferEditor");
+  if (!root) return;
+  const groups = [
+      [
+        "Environnement professionnel",
+        "Professional environment",
+        [
+          ["f1", "Tableau de bord", "Dashboard", "1111", false],
+          ["f2", "Profil professionnel", "Professional profile", "1111", false],
+          ["f3", "Paramètres", "Settings", "1111", false],
+          [
+            "f4",
+            "Interface bilingue FR/EN",
+            "Bilingual interface",
+            "1111",
+            true,
+          ],
+          [
+            "f5",
+            "Modes Clair, Sombre et Système",
+            "Light, Dark and System modes",
+            "1111",
+            true,
+          ],
+        ],
+      ],
+      [
+        "Gestion des clients",
+        "Client management",
+        [
+          ["f6", "Création de clients", "Create clients", "0111", false],
+          [
+            "f7",
+            "Gestion des profils clients",
+            "Client profiles",
+            "0111",
+            false,
+          ],
+          [
+            "f8",
+            "Invitation au portail client",
+            "Client portal invitations",
+            "0111",
+            false,
+          ],
+          ["f9", "Révocation des accès", "Revoke access", "0111", true],
+        ],
+      ],
+      [
+        "Outil CRIC",
+        "RCIC Tool",
+        [
+          ["f10", "Création de dossiers", "Create cases", "0111", false],
+          ["f11", "Suivi des dossiers", "Case tracking", "0111", false],
+          ["f12", "Gestion des statuts", "Status management", "0111", false],
+          ["f13", "Tableau Kanban", "Kanban board", "0011", false],
+        ],
+      ],
+      [
+        "PDF Immigration automatisé",
+        "Automated immigration PDF",
+        [
+          [
+            "f14",
+            "Accès aux formulaires PDF d’immigration",
+            "Immigration PDF forms",
+            "0???",
+            false,
+          ],
+          [
+            "f15",
+            "Préremplissage des formulaires",
+            "Form prefill",
+            "0???",
+            false,
+          ],
+          ["f16", "Génération des PDF", "PDF generation", "0???", false],
+        ],
+      ],
+      [
+        "Outil Évaluation préliminaire",
+        "Preliminary assessment tool",
+        [
+          [
+            "f17",
+            "Évaluation des programmes d’immigration",
+            "Immigration program assessment",
+            "1111",
+            false,
+          ],
+          [
+            "f18",
+            "Évaluation Québec - PSTQ",
+            "Quebec assessment - PSTQ",
+            "1111",
+            false,
+          ],
+          ["f19", "Calcul des points", "Points calculation", "1111", false],
+          [
+            "f20",
+            "Rapport préliminaire imprimable",
+            "Printable assessment report",
+            "0111",
+            false,
+          ],
+          [
+            "f21",
+            "Préremplissage depuis le profil client",
+            "Prefill from client profile",
+            "0111",
+            false,
+          ],
+        ],
+      ],
+      [
+        "Outil MADIC AI",
+        "MADIC AI Tool",
+        [["f22", "Accès à MADIC AI", "MADIC AI access", "00??", false]],
+      ],
+      [
+        "Contrats et mandats",
+        "Contracts and mandates",
+        [
+          [
+            "f23",
+            "Contrat de consultation initiale",
+            "Initial consultation agreement",
+            "0111",
+            false,
+          ],
+          [
+            "f24",
+            "Contrat de services professionnels",
+            "Professional services agreement",
+            "0111",
+            false,
+          ],
+        ],
+      ],
+      [
+        "Gestion documentaire",
+        "Document management",
+        [
+          ["f25", "Demandes de documents", "Document requests", "0111", false],
+          [
+            "f26",
+            "Transmission de documents",
+            "Document submission",
+            "0111",
+            false,
+          ],
+          [
+            "f27",
+            "Consultation des documents",
+            "View documents",
+            "0111",
+            false,
+          ],
+        ],
+      ],
+      [
+        "Communication et suivi",
+        "Communication and tracking",
+        [
+          ["f28", "Rendez-vous", "Appointments", "0111", false],
+          ["f29", "Messagerie sécurisée", "Secure messaging", "0111", false],
+          ["f30", "Échéances", "Deadlines", "0111", false],
+          [
+            "f31",
+            "Actualités et publications",
+            "News and publications",
+            "0111",
+            false,
+          ],
+        ],
+      ],
+      [
+        "Facturation et finances",
+        "Billing and finance",
+        [
+          ["f32", "Facturation", "Invoicing", "0111", false],
+          ["f33", "Suivi des factures", "Invoice tracking", "0111", false],
+          ["f34", "Gestion financière", "Financial management", "0011", false],
+          [
+            "f35",
+            "Fidéicommis - Modèle 1",
+            "Trust accounting - Model 1",
+            "0011",
+            false,
+          ],
+          [
+            "f36",
+            "Fidéicommis - Modèle 2",
+            "Trust accounting - Model 2",
+            "0011",
+            false,
+          ],
+          [
+            "f37",
+            "Rapprochement des comptes - Modèle 1",
+            "Account reconciliation - Model 1",
+            "00??",
+            false,
+          ],
+          [
+            "f38",
+            "Rapprochement des comptes - Modèle 2",
+            "Account reconciliation - Model 2",
+            "00??",
+            false,
+          ],
+        ],
+      ],
+      [
+        "Portail client",
+        "Client portal",
+        [
+          ["f39", "Tableau de bord client", "Client dashboard", "0111", false],
+          [
+            "f40",
+            "Profil et formulaire client",
+            "Client profile and form",
+            "0111",
+            false,
+          ],
+          ["f41", "Consultation des dossiers", "View cases", "0111", false],
+          ["f42", "Personne de confiance", "Trusted person", "0111", false],
+        ],
+      ],
+      [
+        "Sécurité et collaboration",
+        "Security and collaboration",
+        [
+          [
+            "f43",
+            "Authentification multifacteur (MFA)",
+            "Multifactor authentication (MFA)",
+            "1111",
+            true,
+          ],
+          [
+            "f44",
+            "Gestion des membres du cabinet",
+            "Firm member management",
+            "000?",
+            false,
+          ],
+          [
+            "f45",
+            "Rôles et autorisations",
+            "Roles and permissions",
+            "000?",
+            false,
+          ],
+        ],
+      ],
+    ],
+    defaults = {
+      discovery: {
+        seats: 1,
+        storage: 1,
+        ai_quota: null,
+        demo: true,
+        cases: "demo",
+        client_free: false,
+        features: {
+          f1: "1",
+          f2: "1",
+          f3: "1",
+          f4: "1",
+          f5: "1",
+          f6: "0",
+          f7: "0",
+          f8: "0",
+          f9: "0",
+          f10: "0",
+          f11: "0",
+          f12: "0",
+          f13: "0",
+          f14: "0",
+          f15: "0",
+          f16: "0",
+          f17: "1",
+          f18: "1",
+          f19: "1",
+          f20: "0",
+          f21: "0",
+          f22: "0",
+          f23: "0",
+          f24: "0",
+          f25: "0",
+          f26: "0",
+          f27: "0",
+          f28: "0",
+          f29: "0",
+          f30: "0",
+          f31: "0",
+          f32: "0",
+          f33: "0",
+          f34: "0",
+          f35: "0",
+          f36: "0",
+          f37: "0",
+          f38: "0",
+          f39: "0",
+          f40: "0",
+          f41: "0",
+          f42: "0",
+          f43: "1",
+          f44: "0",
+          f45: "0",
+        },
+      },
+      flex: {
+        seats: 1,
+        storage: 20,
+        ai_quota: null,
+        demo: false,
+        cases: "usage",
+        client_free: true,
+        features: {
+          f1: "1",
+          f2: "1",
+          f3: "1",
+          f4: "1",
+          f5: "1",
+          f6: "1",
+          f7: "1",
+          f8: "1",
+          f9: "1",
+          f10: "1",
+          f11: "1",
+          f12: "1",
+          f13: "0",
+          f14: "?",
+          f15: "?",
+          f16: "?",
+          f17: "1",
+          f18: "1",
+          f19: "1",
+          f20: "1",
+          f21: "1",
+          f22: "0",
+          f23: "1",
+          f24: "1",
+          f25: "1",
+          f26: "1",
+          f27: "1",
+          f28: "1",
+          f29: "1",
+          f30: "1",
+          f31: "1",
+          f32: "1",
+          f33: "1",
+          f34: "0",
+          f35: "0",
+          f36: "0",
+          f37: "0",
+          f38: "0",
+          f39: "1",
+          f40: "1",
+          f41: "1",
+          f42: "1",
+          f43: "1",
+          f44: "0",
+          f45: "0",
+        },
+      },
+      libre: {
+        seats: 1,
+        storage: 20,
+        ai_quota: null,
+        demo: false,
+        cases: "unlimited",
+        client_free: true,
+        features: {
+          f1: "1",
+          f2: "1",
+          f3: "1",
+          f4: "1",
+          f5: "1",
+          f6: "1",
+          f7: "1",
+          f8: "1",
+          f9: "1",
+          f10: "1",
+          f11: "1",
+          f12: "1",
+          f13: "1",
+          f14: "?",
+          f15: "?",
+          f16: "?",
+          f17: "1",
+          f18: "1",
+          f19: "1",
+          f20: "1",
+          f21: "1",
+          f22: "?",
+          f23: "1",
+          f24: "1",
+          f25: "1",
+          f26: "1",
+          f27: "1",
+          f28: "1",
+          f29: "1",
+          f30: "1",
+          f31: "1",
+          f32: "1",
+          f33: "1",
+          f34: "1",
+          f35: "1",
+          f36: "1",
+          f37: "?",
+          f38: "?",
+          f39: "1",
+          f40: "1",
+          f41: "1",
+          f42: "1",
+          f43: "1",
+          f44: "0",
+          f45: "0",
+        },
+      },
+      collective: {
+        seats: 3,
+        storage: 20,
+        ai_quota: null,
+        demo: false,
+        cases: "unlimited",
+        client_free: true,
+        features: {
+          f1: "1",
+          f2: "1",
+          f3: "1",
+          f4: "1",
+          f5: "1",
+          f6: "1",
+          f7: "1",
+          f8: "1",
+          f9: "1",
+          f10: "1",
+          f11: "1",
+          f12: "1",
+          f13: "1",
+          f14: "?",
+          f15: "?",
+          f16: "?",
+          f17: "1",
+          f18: "1",
+          f19: "1",
+          f20: "1",
+          f21: "1",
+          f22: "?",
+          f23: "1",
+          f24: "1",
+          f25: "1",
+          f26: "1",
+          f27: "1",
+          f28: "1",
+          f29: "1",
+          f30: "1",
+          f31: "1",
+          f32: "1",
+          f33: "1",
+          f34: "1",
+          f35: "1",
+          f36: "1",
+          f37: "?",
+          f38: "?",
+          f39: "1",
+          f40: "1",
+          f41: "1",
+          f42: "1",
+          f43: "1",
+          f44: "?",
+          f45: "?",
+        },
+      },
+    },
+    plans = Object.keys(defaults);
+  const $ = (id) => document.getElementById(id),
+    table = $("offerMatrix"),
+    save = $("offerSave");
+  const tr = (fr, en) =>
+    document.documentElement.lang.startsWith("en") ? en : fr;
+  let db,
+    state = structuredClone(defaults),
+    revision = null,
+    dirty = false,
+    busy = false;
+  const status = (fr, en) => {
+    $("offerStatus").textContent = tr(fr, en);
+  };
+  function render() {
+    table.replaceChildren();
+    const head = table.createTHead().insertRow();
+    [
+      tr("Fonctionnalité", "Feature"),
+      tr("Découverte", "Discovery"),
+      "Flex",
+      "Libre",
+      tr("Collectif", "Collective"),
+    ].forEach((t) => {
+      const th = document.createElement("th");
+      th.textContent = t;
+      head.append(th);
+    });
+    const body = table.createTBody();
+    const query = $("offerSearch").value.toLowerCase();
+    function group(fr, en) {
+      const r = body.insertRow();
+      const th = document.createElement("th");
+      th.colSpan = 5;
+      th.textContent = tr(fr, en);
+      r.append(th);
+    }
+    function row(fr, en, get, set, options, locked = false, numeric = false) {
+      const label = tr(fr, en);
+      const values = plans.map(get);
+      if (
+        !label.toLowerCase().includes(query) ||
+        ($("offerDiff").checked && new Set(values).size === 1)
+      )
+        return;
+      const r = body.insertRow();
+      r.insertCell().textContent = label;
+      plans.forEach((p, i) => {
+        const cell = r.insertCell();
+        const el = document.createElement(numeric ? "input" : "select");
+        el.setAttribute("aria-label", label + " " + p);
+        if (numeric) {
+          el.type = "number";
+          el.min = "1";
+          el.max = "1000000";
+          el.step = "1";
+          el.placeholder = tr("À définir", "To be defined");
+        } else options.forEach(([v, f, e]) => el.add(new Option(tr(f, e), v)));
+        el.value = values[i] ?? "";
+        el.disabled = locked || revision === null || busy;
+        el.addEventListener("change", () => {
+          const v = numeric
+            ? el.value === ""
+              ? null
+              : Number(el.value)
+            : el.value;
+          if (
+            numeric &&
+            ((v === null && fr !== "Quota d’utilisation") ||
+              (v !== null && (!Number.isInteger(v) || v < 1 || v > 1000000)))
+          ) {
+            el.value = values[i] ?? "";
+            return;
+          }
+          set(p, v);
+          dirty = true;
+          save.disabled = false;
+          render();
+        });
+        cell.append(el);
+      });
+    }
+    const opts = [
+      ["1", "Activé", "Enabled"],
+      ["0", "Désactivé", "Disabled"],
+      ["?", "À confirmer", "To be confirmed"],
+    ];
+    group("Abonnements et capacités", "Subscriptions and capacity");
+    for (const [key, fr, en] of [
+      ["seats", "Accès professionnels", "Professional seats"],
+      ["storage", "Espace de stockage (Go)", "Storage (GB)"],
+      ["ai_quota", "Quota d’utilisation", "Usage quota"],
+    ])
+      row(
+        fr,
+        en,
+        (p) => state[p][key],
+        (p, v) => (state[p][key] = v),
+        [],
+        false,
+        true,
+      );
+    row(
+      "Dossiers de démonstration",
+      "Demo cases",
+      (p) => String(+state[p].demo),
+      (p, v) => (state[p].demo = v === "1"),
+      opts.slice(0, 2),
+    );
+    row(
+      "Dossiers actifs",
+      "Active cases",
+      (p) => state[p].cases,
+      (p, v) => (state[p].cases = v),
+      [
+        ["demo", "Démonstration", "Demo"],
+        ["usage", "Facturés à l’usage", "Usage based"],
+        ["unlimited", "Sans limite fixe", "No fixed limit"],
+      ],
+    );
+    row(
+      "Accès clients sans frais supplémentaires",
+      "Client access without additional fees",
+      (p) => String(+state[p].client_free),
+      (p, v) => (state[p].client_free = v === "1"),
+      opts.slice(0, 2),
+    );
+    for (const [fr, en, items] of groups) {
+      group(fr, en);
+      for (const [key, f, e, pattern, locked] of items)
+        row(
+          f,
+          e,
+          (p) => state[p].features[key],
+          (p, v) => (state[p].features[key] = v),
+          opts,
+          locked,
+        );
+    }
+    save.disabled = !dirty || busy || revision === null;
+  }
+  async function load() {
+    if (busy) return;
+    if (
+      dirty &&
+      !confirm(tr("Abandonner les modifications ?", "Discard changes?"))
+    )
+      return;
+    busy = true;
+    render();
+    try {
+      const { data, error } = await db.rpc("madic_admin_offer_read");
+      if (error) throw error;
+      state = data.config;
+      revision = data.revision;
+      dirty = false;
+      status("Configuration chargée.", "Configuration loaded.");
+    } catch (e) {
+      revision = null;
+      status(
+        "Configuration indisponible : migration SQL ou authentification MFA requise.",
+        "Configuration unavailable: SQL migration or MFA required.",
+      );
+    } finally {
+      busy = false;
+      render();
+    }
+  }
+  save.addEventListener("click", async () => {
+    if (busy || !dirty || revision === null) return;
+    busy = true;
+    render();
+    try {
+      const { data, error } = await db.rpc("madic_admin_offer_save", {
+        p_config: state,
+        p_revision: revision,
+      });
+      if (error) throw error;
+      revision = data;
+      dirty = false;
+      status(
+        "Configuration commerciale enregistrée.",
+        "Commercial configuration saved.",
+      );
+    } catch (e) {
+      status(
+        "Enregistrement refusé. Actualisez avant de réessayer.",
+        "Save rejected. Refresh before retrying.",
+      );
+    } finally {
+      busy = false;
+      render();
+    }
+  });
+  $("offerLoad").addEventListener("click", load);
+  $("offerDiff").addEventListener("change", render);
+  $("offerSearch").addEventListener("input", render);
+  new MutationObserver(render).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"],
+  });
+  try {
+    const access = await getGestionCricAdmin();
+    if (access?.isOwner !== true) return;
+    db = access.db;
+    root.hidden = false;
+    await load();
+  } catch (e) {
+    root.hidden = true;
+  }
+})();
