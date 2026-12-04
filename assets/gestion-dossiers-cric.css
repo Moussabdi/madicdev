@@ -10711,3 +10711,15 @@ html
   opacity: 0.55;
   cursor: not-allowed;
 }
+
+body.madic-unified[data-page="gestion-dossiers-cric"] .cric-heading {
+  padding: 16px 0 !important;
+  margin: 0 0 12px !important;
+  min-height: 0 !important;
+}
+body.madic-unified[data-page="gestion-dossiers-cric"]
+  .madic-stage-stats
+  article
+  > span {
+  color: var(--madic-text-muted) !important;
+}

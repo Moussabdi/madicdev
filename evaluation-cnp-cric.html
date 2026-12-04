@@ -2,258 +2,584 @@
 <html lang="fr-CA">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="robots" content="noindex,nofollow" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="noindex,nofollow" name="robots" />
+    <link href="img/favicon.png" rel="icon" />
     <title>Profession et CNP | MADIC</title>
-    <link rel="stylesheet" href="assets/evaluation-cnp-cric.css" />
+    <link href="assets/evaluation-cnp-cric.css" rel="stylesheet" />
+    <link href="assets/madic-footer.css" rel="stylesheet" />
   </head>
-  <body data-module="cnp">
-    <aside>
-      <div>
-        <img src="img/logo-madic.svg" alt="MADIC" /><strong class="brandtext">
-          MADIC PORTAIL</strong
-        >
-      </div>
-      <a
-        data-target="gestion-dossiers-cric.html"
-        href="gestion-dossiers-cric.html"
-        ><svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.7"
-          aria-hidden="true"
-        >
-          <path d="M20 12H4m6-6-6 6 6 6" />
-        </svg>
-
-        <span class="navtext" data-fr="Outils CRIC" data-en="RCIC Tools"
-          >Outils CRIC
-        </span> </a
-      ><small
-        class="brandtext"
-        data-fr="OUTILS D’ÉVALUATION"
-        data-en="ASSESSMENT TOOLS"
-        >OUTILS D’ÉVALUATION</small
-      >
-      <nav>
-        <a
-          data-target="evaluation-synthese-cric.html"
-          href="evaluation-synthese-cric.html"
-          title="Synthèse"
-          ><svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            aria-hidden="true"
+  <body
+    class="madic-unified"
+    data-module="cnp"
+    data-page="gestion-dossiers-cric"
+  >
+    <a class="madic-skip-link" href="#main-content"
+      >Aller au contenu principal</a
+    >
+    <div class="madic-unified-layout">
+      <header class="madic-cric-standard-header">
+        <div class="madic-header-title">
+          <button
+            type="button"
+            class="madic-phone-trigger"
+            aria-controls="madicPhoneDrawer"
+            aria-expanded="false"
+            aria-label="Menu"
           >
-            <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />
-          </svg>
-
-          <span class="navtext" data-fr="Synthèse" data-en="Overview"
-            >Synthèse
-          </span> </a
-        ><a
-          data-target="evaluation-federale-cric.html"
-          href="evaluation-federale-cric.html"
-          title="Analyse fédérale"
-          ><svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            aria-hidden="true"
-          >
-            <path d="M3 10h18M5 10v10m7-10v10m7-10v10M2 21h20M12 3l10 5H2z" />
-          </svg>
-
-          <span
-            class="navtext"
-            data-fr="Analyse fédérale"
-            data-en="Federal assessment"
-            >Analyse fédérale
-          </span> </a
-        ><a
-          data-target="evaluation-provinciale-cric.html"
-          href="evaluation-provinciale-cric.html"
-          title="Analyse provinciale"
-          ><svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            aria-hidden="true"
-          >
-            <path d="M12 22s8-7 8-13a8 8 0 1 0-16 0c0 6 8 13 8 13zM12 9h.01" />
-          </svg>
-
-          <span
-            class="navtext"
-            data-fr="Analyse provinciale"
-            data-en="Provincial assessment"
-            >Analyse provinciale
-          </span> </a
-        ><a
-          data-target="evaluation-cnp-cric.html"
-          href="evaluation-cnp-cric.html"
-          title="Profession et CNP"
-          aria-current="page"
-          ><svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            aria-hidden="true"
-          >
-            <path d="M3 7h18v14H3zM8 7V3h8v4" />
-          </svg>
-
-          <span
-            class="navtext"
-            data-fr="Profession et CNP"
-            data-en="Occupation and NOC"
-            >Profession et CNP
-          </span> </a
-        ><a
-          data-target="evaluation-invitations-cric.html"
-          href="evaluation-invitations-cric.html"
-          title="Invitations"
-          ><svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            aria-hidden="true"
-          >
-            <path d="M3 20V4m0 16h18M6 15l5-5 4 3 6-8" />
-          </svg>
-
-          <span class="navtext" data-fr="Invitations" data-en="Invitations"
-            >Invitations
-          </span> </a
-        ><a
-          data-target="evaluation-recommandations-cric.html"
-          href="evaluation-recommandations-cric.html"
-          title="Recommandations"
-          ><svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            aria-hidden="true"
-          >
-            <path d="M4 20l6-6-4-4 6-6h8m-4-4 4 4-4 4" />
-          </svg>
-
-          <span
-            class="navtext"
-            data-fr="Recommandations"
-            data-en="Recommendations"
-            >Recommandations
-          </span> </a
-        ><a
-          data-target="evaluation-documents-cric.html"
-          href="evaluation-documents-cric.html"
-          title="Documents requis"
-          ><svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            aria-hidden="true"
-          >
-            <path d="M6 2h9l5 5v15H6zM14 2v6h6" />
-          </svg>
-
-          <span
-            class="navtext"
-            data-fr="Documents requis"
-            data-en="Required documents"
-            >Documents requis
-          </span> </a
-        ><a
-          data-target="evaluation-frais-delais-cric.html"
-          href="evaluation-frais-delais-cric.html"
-          title="Frais et délais"
-          ><svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            aria-hidden="true"
-          >
-            <path d="M3 6h18v14H3zM16 13h5" />
-          </svg>
-
-          <span
-            class="navtext"
-            data-fr="Frais et délais"
-            data-en="Fees and timelines"
-            >Frais et délais
-          </span> </a
-        ><a
-          data-target="evaluation-rapport-cric.html"
-          href="evaluation-rapport-cric.html"
-          title="Rapport professionnel"
-          ><svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            aria-hidden="true"
-          >
-            <path d="M5 2h14v20H5zM8 13l3 3 5-6" />
-          </svg>
-
-          <span
-            class="navtext"
-            data-fr="Rapport professionnel"
-            data-en="Professional report"
-            >Rapport professionnel
-          </span>
-        </a>
-      </nav>
-      <div class="controls">
-        <button id="collapse" aria-label="Réduire / Collapse">☰</button>
-      </div>
-    </aside>
-    <div class="layout">
-      <header>
-        <strong>MADIC PORTAIL</strong>
-        <div>
-          <button id="fr">FR</button> <button id="en">EN</button>
-          <select id="theme" aria-label="Apparence / Appearance">
-            <option value="system" data-fr="Système" data-en="System">
-              Système
-            </option>
-            <option value="light" data-fr="Clair" data-en="Light">Clair</option>
-            <option value="dark" data-fr="Sombre" data-en="Dark">Sombre</option>
-          </select>
+            <svg
+              viewBox="0 0 24 24"
+              width="24"
+              height="24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+          <a class="brand" href="cric-dashboard.html"
+            >MADIC
+            <span data-madic-fr="PORTAIL" data-madic-en="PORTAL">PORTAIL </span>
+          </a>
         </div>
+        <div class="madic-header-right">
+          <form
+            class="madic-header-search"
+            id="madicHeaderSearchForm"
+            role="search"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m16 16 5 5"></path>
+            </svg>
+            <input
+              id="madicHeaderSearch"
+              type="search"
+              data-madic-fr-placeholder="Rechercher un client, un dossier, un document..."
+              data-madic-en-placeholder="Search clients, cases, documents..."
+              placeholder="Rechercher un client, un dossier, un document..."
+              aria-label="Recherche dans les demandes de services"
+            /><button
+              type="submit"
+              data-madic-fr="Rechercher"
+              data-madic-en="Search"
+            >
+              Rechercher
+            </button>
+          </form>
+          <nav aria-label="Navigation du compte" class="toplinks">
+            <div
+              aria-label="Langue / Language"
+              class="madic-lang-controls"
+              role="group"
+            >
+              <button
+                aria-label="Français"
+                data-lang="fr"
+                title="Français"
+                type="button"
+                aria-pressed="true"
+              >
+                FR
+              </button>
+              <button
+                aria-label="English"
+                data-lang="en"
+                title="English"
+                type="button"
+                aria-pressed="false"
+              >
+                EN
+              </button>
+            </div>
+            <a
+              aria-label="Notifications"
+              class="madic-top-notification"
+              href="cric-dashboard.html#cricNotificationsPanel"
+              title="Notifications"
+            >
+              <span aria-hidden="true"
+                ><svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"
+                  ></path>
+                  <path d="M10 21h4"></path>
+                </svg>
+              </span>
+              <span class="madic-top-notification-count" hidden> </span>
+            </a>
+          </nav>
+          <details class="madic-header-profile">
+            <summary>
+              <span class="madic-header-profile-avatar" aria-hidden="true"
+                >CRIC
+              </span>
+              <span class="madic-header-profile-copy"
+                ><strong id="madicHeaderProfileName">Mon espace</strong
+                ><small id="madicHeaderProfileLicense">CRIC</small>
+              </span>
+              <span aria-hidden="true">⌄ </span>
+            </summary>
+            <div class="madic-header-profile-menu">
+              <a
+                href="profil-professionnel-cric.html"
+                data-madic-fr="Mon profil professionnel"
+                data-madic-en="My professional profile"
+                >Mon profil professionnel</a
+              ><button
+                class="madic-header-signout"
+                data-en="Sign out"
+                data-fr="Déconnexion"
+                data-madic-en="Sign out"
+                data-madic-fr="Déconnexion"
+                id="cricLogout"
+                type="button"
+              >
+                Déconnexion
+              </button>
+            </div>
+          </details>
+        </div>
+        <button
+          class="madic-header-signout"
+          data-en="Sign out"
+          data-fr="Déconnexion"
+          data-madic-en="Sign out"
+          data-madic-fr="Déconnexion"
+          hidden=""
+          id="logout"
+          style="display: none !important"
+          type="button"
+        >
+          Déconnexion
+        </button>
       </header>
-      <main>
-        <small
-          data-fr="Outils CRIC / Immigration économique"
-          data-en="RCIC Tools / Economic immigration"
-          >Outils CRIC / Immigration économique</small
+      <div class="madic-phone-shade" hidden></div>
+      <aside
+        aria-label="Navigation du portail"
+        class="madic-unified-sidebar"
+        id="madicPhoneDrawer"
+      >
+        <button
+          type="button"
+          class="madic-phone-close"
+          aria-label="Fermer le menu / Close menu"
         >
-        <h1 data-fr="Profession et CNP" data-en="Occupation and NOC">
-          Profession et CNP
-        </h1>
-        <p id="status" role="status" aria-live="polite"></p>
-        <div id="workspace" hidden>
-          <section class="panel">
-            <h2 id="client"></h2>
-            <p id="case"></p>
-          </section>
-          <section class="panel" id="assessment"></section>
+          ×
+        </button>
+        <div class="madic-unified-brand">
+          <span class="madic-unified-monogram"
+            ><img alt="Logo MADIC" src="img/logo-madic.svg" />
+          </span>
+          <span
+            ><strong data-madic-fr="MADIC PORTAIL" data-madic-en="MADIC PORTAL"
+              >MADIC PORTAIL</strong
+            ><small data-madic-fr="Espace CRIC" data-madic-en="RCIC workspace"
+              >Espace CRIC</small
+            >
+          </span>
         </div>
-      </main>
-      <footer>© 2026 MAD Immigration Canadienne</footer>
+        <nav class="madic-cric-new-nav" aria-label="Navigation CRIC">
+          <a
+            data-target="gestion-dossiers-cric.html"
+            href="gestion-dossiers-cric.html"
+            ><svg
+              class="madic-nav-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              aria-hidden="true"
+            >
+              <path d="M20 12H4m6-6-6 6 6 6" />
+            </svg>
+
+            <span data-fr="Outils CRIC" data-en="RCIC Tools">Outils CRIC </span>
+          </a>
+          <a
+            data-target="evaluation-synthese-cric.html"
+            href="evaluation-synthese-cric.html"
+            title="Synthèse"
+            ><svg
+              class="madic-nav-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              aria-hidden="true"
+            >
+              <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />
+            </svg>
+
+            <span data-fr="Synthèse" data-en="Overview">Synthèse </span> </a
+          ><a
+            data-target="evaluation-federale-cric.html"
+            href="evaluation-federale-cric.html"
+            title="Analyse fédérale"
+            ><svg
+              class="madic-nav-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              aria-hidden="true"
+            >
+              <path d="M3 10h18M5 10v10m7-10v10m7-10v10M2 21h20M12 3l10 5H2z" />
+            </svg>
+
+            <span data-fr="Analyse fédérale" data-en="Federal assessment"
+              >Analyse fédérale
+            </span> </a
+          ><a
+            data-target="evaluation-provinciale-cric.html"
+            href="evaluation-provinciale-cric.html"
+            title="Analyse provinciale"
+            ><svg
+              class="madic-nav-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 22s8-7 8-13a8 8 0 1 0-16 0c0 6 8 13 8 13zM12 9h.01"
+              />
+            </svg>
+
+            <span data-fr="Analyse provinciale" data-en="Provincial assessment"
+              >Analyse provinciale
+            </span> </a
+          ><a
+            data-target="evaluation-cnp-cric.html"
+            href="evaluation-cnp-cric.html"
+            title="Profession et CNP"
+            aria-current="page"
+            ><svg
+              class="madic-nav-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              aria-hidden="true"
+            >
+              <path d="M3 7h18v14H3zM8 7V3h8v4" />
+            </svg>
+
+            <span data-fr="Profession et CNP" data-en="Occupation and NOC"
+              >Profession et CNP
+            </span> </a
+          ><a
+            data-target="evaluation-invitations-cric.html"
+            href="evaluation-invitations-cric.html"
+            title="Invitations"
+            ><svg
+              class="madic-nav-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              aria-hidden="true"
+            >
+              <path d="M3 20V4m0 16h18M6 15l5-5 4 3 6-8" />
+            </svg>
+
+            <span data-fr="Invitations" data-en="Invitations"
+              >Invitations
+            </span> </a
+          ><a
+            data-target="evaluation-recommandations-cric.html"
+            href="evaluation-recommandations-cric.html"
+            title="Recommandations"
+            ><svg
+              class="madic-nav-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              aria-hidden="true"
+            >
+              <path d="M4 20l6-6-4-4 6-6h8m-4-4 4 4-4 4" />
+            </svg>
+
+            <span data-fr="Recommandations" data-en="Recommendations"
+              >Recommandations
+            </span> </a
+          ><a
+            data-target="evaluation-documents-cric.html"
+            href="evaluation-documents-cric.html"
+            title="Documents requis"
+            ><svg
+              class="madic-nav-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              aria-hidden="true"
+            >
+              <path d="M6 2h9l5 5v15H6zM14 2v6h6" />
+            </svg>
+
+            <span data-fr="Documents requis" data-en="Required documents"
+              >Documents requis
+            </span> </a
+          ><a
+            data-target="evaluation-frais-delais-cric.html"
+            href="evaluation-frais-delais-cric.html"
+            title="Frais et délais"
+            ><svg
+              class="madic-nav-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              aria-hidden="true"
+            >
+              <path d="M3 6h18v14H3zM16 13h5" />
+            </svg>
+
+            <span data-fr="Frais et délais" data-en="Fees and timelines"
+              >Frais et délais
+            </span> </a
+          ><a
+            data-target="evaluation-rapport-cric.html"
+            href="evaluation-rapport-cric.html"
+            title="Rapport professionnel"
+            ><svg
+              class="madic-nav-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              aria-hidden="true"
+            >
+              <path d="M5 2h14v20H5zM8 13l3 3 5-6" />
+            </svg>
+
+            <span data-fr="Rapport professionnel" data-en="Professional report"
+              >Rapport professionnel
+            </span>
+          </a>
+        </nav>
+        <div
+          class="madic-unified-foot"
+          data-madic-en="Secure MADIC workspace"
+          data-madic-fr="Espace sécurisé MADIC"
+        >
+          Espace sécurisé MADIC
+        </div>
+        <div class="madic-display-tools">
+          <button
+            type="button"
+            class="madic-collapse"
+            aria-expanded="true"
+            aria-controls="madicPhoneDrawer"
+          >
+            <svg
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <path d="M9 4v16m7-12-4 4 4 4" />
+            </svg>
+            <span>Réduire </span>
+          </button>
+          <div class="madic-theme-control">
+            <button
+              type="button"
+              class="madic-theme-trigger"
+              aria-expanded="false"
+              aria-controls="madicThemeOptions"
+              aria-label="Apparence"
+            >
+              <svg
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 3v18m0-16 7 7m-7-1 6 6" />
+              </svg>
+            </button>
+            <div id="madicThemeOptions" hidden>
+              <button
+                type="button"
+                data-theme-choice="system"
+                aria-pressed="false"
+              >
+                <svg
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 3v18m0-16 7 7m-7-1 6 6" />
+                </svg>
+                <span>Système </span></button
+              ><button
+                type="button"
+                data-theme-choice="light"
+                aria-pressed="false"
+              >
+                <svg
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="4" />
+                  <path
+                    d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"
+                  />
+                </svg>
+                <span>Clair </span></button
+              ><button
+                type="button"
+                data-theme-choice="dark"
+                aria-pressed="false"
+              >
+                <svg
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z" />
+                </svg>
+                <span>Sombre </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <div class="madic-unified-content">
+        <main class="cric-shell" id="main-content">
+          <small
+            data-fr="Outils CRIC / Immigration économique"
+            data-en="RCIC Tools / Economic immigration"
+            >Outils CRIC / Immigration économique</small
+          >
+          <h1 data-fr="Profession et CNP" data-en="Occupation and NOC">
+            Profession et CNP
+          </h1>
+          <p id="status" role="status" aria-live="polite"></p>
+          <div id="workspace" hidden>
+            <section class="panel assessment-client">
+              <h2 id="client"></h2>
+              <p id="case"></p>
+            </section>
+            <section class="panel" id="assessment"></section>
+          </div>
+        </main>
+        <footer
+          aria-label="Pied de page MADIC / MADIC footer"
+          class="madic-footer"
+        >
+          <div class="madic-footer-inner">
+            <div class="madic-footer-brand">
+              <div class="madic-footer-brandline">
+                <img
+                  alt="Logo MADIC"
+                  class="madic-footer-logo"
+                  height="43"
+                  src="img/logo-madic.svg"
+                  width="43"
+                />
+                <div>
+                  <div class="madic-footer-name">MADIC</div>
+                  <div
+                    class="madic-footer-subtitle"
+                    data-en="MAD Immigration Canadienne"
+                    data-fr="MAD Immigration Canadienne"
+                  >
+                    MAD Immigration Canadienne
+                  </div>
+                </div>
+              </div>
+              <p
+                class="madic-footer-desc"
+                data-en="A digital platform for Canadian immigration professionals and their clients."
+                data-fr="Une plateforme numérique pour les professionnels de l'immigration canadienne et leurs clients."
+              >
+                Une plateforme numérique pour les professionnels de
+                l'immigration canadienne et leurs clients.
+              </p>
+            </div>
+            <nav aria-label="Liens du pied de page" class="madic-footer-right">
+              <a data-en="Home" data-fr="Accueil" href="index.html">Accueil</a>
+              <a
+                data-en="Privacy policy"
+                data-fr="Confidentialité"
+                href="politique-confidentialite.html"
+                >Confidentialité</a
+              >
+              <a
+                data-en="Terms of use"
+                data-fr="Conditions d'utilisation"
+                href="conditions-utilisation.html"
+                >Conditions d'utilisation</a
+              >
+              <span
+                class="madic-footer-unavailable"
+                data-en="Contact"
+                data-fr="Contact"
+                title="Page à venir / Page coming soon"
+                >Contact
+              </span>
+            </nav>
+          </div>
+          <div class="madic-footer-bottom">
+            © 2026 MAD Immigration Canadienne (MADIC) Inc.
+            <span data-en="All rights reserved." data-fr="Tous droits réservés."
+              >Tous droits réservés.
+            </span>
+          </div>
+        </footer>
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+        <script src="assets/config.js"></script>
+        <script src="assets/madic-footer.js"></script>
+        <script src="assets/evaluation-cnp-cric.js"></script>
+      </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-    <script src="assets/config.js"></script>
-    <script src="assets/evaluation-cnp-cric.js"></script>
   </body>
 </html>

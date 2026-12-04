@@ -2488,7 +2488,7 @@ document.addEventListener("DOMContentLoaded", function () {
   updateExtras();
 
   // Test-specific choices based on the supplied IRCC-style questionnaire.
-  // Scores map to CLB/NCLC 4–10; lower bands map to zero CRS language points.
+  // Scores map to CLB/NCLC 4-10; lower bands map to zero CRS language points.
   const TEST_BANDS = {
     ielts: {
       speaking: [
@@ -2534,44 +2534,44 @@ document.addEventListener("DOMContentLoaded", function () {
     },
     tef: {
       speaking: [
-        ["393–450", 10],
-        ["371–392", 9],
-        ["349–370", 8],
-        ["310–348", 7],
-        ["271–309", 6],
-        ["226–270", 5],
-        ["181–225", 4],
-        ["0–180", 0],
+        ["393-450", 10],
+        ["371-392", 9],
+        ["349-370", 8],
+        ["310-348", 7],
+        ["271-309", 6],
+        ["226-270", 5],
+        ["181-225", 4],
+        ["0-180", 0],
       ],
       listening: [
-        ["316–360", 10],
-        ["298–315", 9],
-        ["280–297", 8],
-        ["249–279", 7],
-        ["217–248", 6],
-        ["181–216", 5],
-        ["145–180", 4],
-        ["0–144", 0],
+        ["316-360", 10],
+        ["298-315", 9],
+        ["280-297", 8],
+        ["249-279", 7],
+        ["217-248", 6],
+        ["181-216", 5],
+        ["145-180", 4],
+        ["0-144", 0],
       ],
       reading: [
-        ["263–300", 10],
-        ["248–262", 9],
-        ["233–247", 8],
-        ["207–232", 7],
-        ["181–206", 6],
-        ["151–180", 5],
-        ["121–150", 4],
-        ["0–120", 0],
+        ["263-300", 10],
+        ["248-262", 9],
+        ["233-247", 8],
+        ["207-232", 7],
+        ["181-206", 6],
+        ["151-180", 5],
+        ["121-150", 4],
+        ["0-120", 0],
       ],
       writing: [
-        ["393–450", 10],
-        ["371–392", 9],
-        ["349–370", 8],
-        ["310–348", 7],
-        ["271–309", 6],
-        ["226–270", 5],
-        ["181–225", 4],
-        ["0–180", 0],
+        ["393-450", 10],
+        ["371-392", 9],
+        ["349-370", 8],
+        ["310-348", 7],
+        ["271-309", 6],
+        ["226-270", 5],
+        ["181-225", 4],
+        ["0-180", 0],
       ],
     },
     celpip: Object.fromEntries(
@@ -2580,7 +2580,7 @@ document.addEventListener("DOMContentLoaded", function () {
         Array.from({ length: 9 }, (_, i) => {
           const n = 12 - i;
           return [String(n), Math.min(10, n)];
-        }).concat([["0–3", 0]]),
+        }).concat([["0-3", 0]]),
       ]),
     ),
   };
@@ -3354,14 +3354,14 @@ $("assessment").addEventListener("reset", () =>
         add(
           "International Skilled Worker: Employment Offer",
           true,
-          "Grille ≥ 60/110, 1 an d’expérience liée dans les 10 dernières années, CLB 4, offre FEER 0–3 et EPA. Vérifier les exclusions professionnelles.",
+          "Grille ≥ 60/110, 1 an d’expérience liée dans les 10 dernières années, CLB 4, offre FEER 0-3 et EPA. Vérifier les exclusions professionnelles.",
           "offer",
         );
       else if (teer <= 3 && sector !== "health")
         add(
           "International Skilled Worker: Employment Offer",
           false,
-          "Nécessite notamment 60 points, un an d’expérience liée, CLB 4, offre FEER 0–3 et EPA.",
+          "Nécessite notamment 60 points, un an d’expérience liée, CLB 4, offre FEER 0-3 et EPA.",
           "offer",
         );
     } else {

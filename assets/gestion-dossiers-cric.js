@@ -389,7 +389,7 @@
     "Préparation des renseignements à partir du profil du client. Les PDF officiels ne sont pas générés à ce stade.":
       "Prepare information from the client profile. Official PDFs are not generated at this stage.",
     "Formulaire IRCC": "IRCC form",
-    "Autre formulaire-à définir": "Other form—to be determined",
+    "Autre formulaire-à définir": "Other form-to be determined",
     "Préparer la fiche de renseignements": "Prepare information sheet",
     "OUTILS CRIC · GESTION CONTRACTUELLE": "RCIC TOOLS · CONTRACT MANAGEMENT",
     "2. Contrats": "2. Contracts",

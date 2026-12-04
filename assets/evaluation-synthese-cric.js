@@ -296,7 +296,28 @@
     };
     const line = (fr, en, k) => tr(fr, en) + ": " + (val(k) || missing);
     const fieldLine = ([k, fr, en]) => line(fr, en, "econ_" + k);
-    const absent = fields.filter(([k]) => !val("econ_" + k));
+    const noOffer = /^(aucun|non|no|none)$/i.test(val("offre_emploi"));
+    const absent = fields.filter(
+      ([k]) =>
+        !val("econ_" + k) &&
+        !(noOffer && k.startsWith("offer_")) &&
+        !(
+          /^(en|fr)_/.test(k) &&
+          /^(non|no|aucun)$/i.test(val("question_lang_" + k.slice(0, 2)))
+        ),
+    );
+    const age = (() => {
+      const d = new Date(val("date_naissance") + "T00:00:00");
+      const n = new Date();
+      return Number.isNaN(+d) || d > n
+        ? null
+        : n.getFullYear() -
+            d.getFullYear() -
+            Number(
+              n.getMonth() < d.getMonth() ||
+                (n.getMonth() === d.getMonth() && n.getDate() < d.getDate()),
+            );
+    })();
     const mode = document.body.dataset.module;
     const ee =
       "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/immigrer-canada/entree-express.html";
@@ -323,6 +344,10 @@
       card(tr("Profil déclaré", "Declared profile"), [
         line("Date de naissance", "Date of birth", "date_naissance"),
         line("Scolarité", "Education", "niveau_scolarite"),
+        tr("Âge", "Age") + ": " + (age ?? missing),
+        line("Nationalité", "Citizenship", "pays_nationalite"),
+        line("Pays de résidence", "Country of residence", "pays_residence"),
+        line("Expérience déclarée", "Declared experience", "nbr_annee_exp"),
         line("Profession", "Occupation", "titre_emploi"),
         line("Destination", "Destination", "province_destination"),
         line("Offre", "Offer", "offre_emploi"),
@@ -396,6 +421,18 @@
       );
     if (mode === "synthese") {
       profile();
+      card(tr("Projet et orientation", "Project and pathway"), [
+        val("province_destination") === "quebec"
+          ? tr(
+              "Destination Québec déclarée : examiner le PSTQ. Les programmes Entrée express exigent une intention de résidence hors Québec.",
+              "Quebec destination declared: review PSTQ. Express Entry requires intent to reside outside Quebec.",
+            )
+          : tr(
+              "Vérifier la destination et les conditions de chaque programme.",
+              "Verify destination and individual program conditions.",
+            ),
+        tr("SCG : non établi", "CRS: not established"),
+      ]);
       recommendations();
     }
     if (mode === "federale") {
@@ -481,6 +518,13 @@
         [
           line("Titre", "Title", "titre_emploi"),
           line("Fonctions", "Duties", "taches_emploi"),
+          line("Emploi actuel", "Current employment", "emploi_actuel"),
+          line("Expérience", "Experience", "nbr_annee_exp"),
+          tr("FEER déclaré par le code", "TEER from declared code") +
+            ": " +
+            (/^[0-9][0-5][0-9]{3}$/.test(val("econ_noc"))
+              ? val("econ_noc")[1]
+              : missing),
           line("Code CNP déclaré", "Declared NOC", "econ_noc"),
           tr(
             "Code et fonctions à valider par le CRIC.",
@@ -498,9 +542,37 @@
             "No rounds imported or probability calculated.",
           ),
         ],
-        ee,
+        "https://www.canada.ca/fr/immigration-refugies-citoyennete/organisation/mandat/politiques-directives-operationnelles-ententes-accords/instructions-ministerielles/entree-express-rondes.html",
       );
-    if (mode === "recommandations") recommendations();
+    if (mode === "recommandations") {
+      recommendations();
+      card(tr("Plan d’action", "Action plan"), [
+        ...(noOffer
+          ? [
+              tr(
+                "Explorer les volets sans offre obligatoire et les employeurs admissibles.",
+                "Explore streams without mandatory offers and eligible employers.",
+              ),
+            ]
+          : []),
+        ...(!val("econ_eca")
+          ? [
+              tr(
+                "Faire confirmer l’équivalence du diplôme étranger si exigée.",
+                "Confirm foreign credential equivalency where required.",
+              ),
+            ]
+          : []),
+        ...(!val("econ_noc")
+          ? [
+              tr(
+                "Comparer les fonctions réelles aux descriptions CNP.",
+                "Compare actual duties with NOC descriptions.",
+              ),
+            ]
+          : []),
+      ]);
+    }
     if (mode === "documents") docs();
     if (mode === "frais-delais") {
       card(
@@ -545,6 +617,21 @@
     document
       .querySelectorAll("[data-fr][data-en]")
       .forEach((el) => (el.textContent = el.dataset[lang]));
+    document
+      .querySelectorAll("[data-madic-fr][data-madic-en]")
+      .forEach(
+        (el) =>
+          (el.textContent =
+            el.dataset["madic" + (lang === "en" ? "En" : "Fr")]),
+      );
+    document.querySelectorAll("[data-lang]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+      b.classList.toggle("madic-lang-active", b.dataset.lang === lang);
+    });
+    $("madicHeaderSearch").placeholder =
+      $("madicHeaderSearch").dataset[
+        "madic" + (lang === "en" ? "En" : "Fr") + "Placeholder"
+      ];
     $("status").textContent = authorized
       ? ""
       : failed
@@ -565,34 +652,14 @@
       a.href = u.href;
     });
   };
-  for (const l of ["fr", "en"])
-    $(l).onclick = () => {
-      lang = l;
-      save("madic_ui_language", l);
-      render();
-    };
-  const media = matchMedia("(prefers-color-scheme: dark)");
-  let theme = read("madic-admin-theme", "system");
-  if (!["system", "light", "dark"].includes(theme)) theme = "system";
-  $("theme").value = theme;
-  const appearance = () =>
-    (document.documentElement.dataset.madicTheme =
-      theme === "system" ? (media.matches ? "dark" : "light") : theme);
-  $("theme").onchange = () => {
-    theme = $("theme").value;
-    save("madic-admin-theme", theme);
-    appearance();
-  };
-  media.addEventListener("change", appearance);
-  appearance();
-  document.body.classList.toggle(
-    "compact",
-    read("madic-cric-sidebar", "expanded") === "collapsed",
+  document.querySelectorAll("[data-lang]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        lang = b.dataset.lang;
+        save("madic_ui_language", lang);
+        render();
+      }),
   );
-  $("collapse").onclick = () => {
-    const v = document.body.classList.toggle("compact");
-    save("madic-cric-sidebar", v ? "collapsed" : "expanded");
-  };
   render();
   try {
     const db =
@@ -605,6 +672,10 @@
       location.replace("connexion-cric.html");
       return;
     }
+    $("logout").onclick = async () => {
+      await db.auth.signOut();
+      location.replace("connexion-cric.html");
+    };
     const uid = auth.user.id;
     const { data: app, error: appError } = await db
       .from("madic_cric_applications")
@@ -683,4 +754,294 @@
     failed = true;
   }
   render();
+})();
+
+(function () {
+  function init() {
+    var logout = document.getElementById("cricLogout");
+    if (logout) {
+      logout.addEventListener("click", function () {
+        var original =
+          document.getElementById("logout") ||
+          document.getElementById("madicMsgLogout");
+        if (original) original.click();
+      });
+    }
+    var form = document.getElementById("madicHeaderSearchForm");
+    if (form)
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var q = document.getElementById("madicHeaderSearch");
+        var value = q ? q.value.trim() : "";
+        window.location.href =
+          "cric-dashboard.html" +
+          (value ? "?search=" + encodeURIComponent(value) : "");
+      });
+    var name = document.getElementById("madicHeaderProfileName");
+    var license = document.getElementById("madicHeaderProfileLicense");
+    if (name && window.getMadicSupabase) {
+      try {
+        window
+          .getMadicSupabase()
+          .auth.getUser()
+          .then(async function (r) {
+            var u = r && r.data && r.data.user;
+            if (!u) return;
+            var m = u.user_metadata || {};
+            var db = window.getMadicSupabase();
+            var result = await db
+              .from("madic_cric_applications")
+              .select("full_name,license_number")
+              .eq("user_id", u.id)
+              .maybeSingle();
+            var a = result.data || {};
+            name.textContent =
+              a.full_name ||
+              m.full_name ||
+              m.name ||
+              u.email ||
+              name.textContent;
+            if (license)
+              license.textContent =
+                "CRIC " + (a.license_number || m.license_number || "");
+          })
+          .catch(function () {});
+      } catch (e) {}
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+
+/* Phone navigation only; existing authentication and business logic unchanged. */
+(() => {
+  const init = () => {
+    const drawer = document.getElementById("madicPhoneDrawer");
+    const trigger = document.querySelector(".madic-phone-trigger");
+    const close = drawer?.querySelector(".madic-phone-close");
+    const shade = document.querySelector(".madic-phone-shade");
+    if (!drawer || !trigger || !close || !shade) return;
+    const mobile = matchMedia("(max-width:900px)");
+    const set = (open, restore = false) => {
+      open = open && mobile.matches;
+      document.body.classList.toggle("madic-phone-open", open);
+      trigger.setAttribute("aria-expanded", String(open));
+      shade.hidden = !open;
+      drawer.inert = mobile.matches && !open;
+      if (open) close.focus();
+      else if (restore && mobile.matches) trigger.focus();
+    };
+    trigger.addEventListener("click", () => set(true));
+    close.addEventListener("click", () => set(false, true));
+    shade.addEventListener("click", () => set(false, true));
+    drawer.addEventListener("click", (e) => {
+      if (e.target.closest("a[href]")) set(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (
+        e.key === "Escape" &&
+        document.getElementById("madicThemeOptions")?.hidden !== false &&
+        document.body.classList.contains("madic-phone-open")
+      )
+        set(false, true);
+    });
+    mobile.addEventListener("change", () => set(false));
+    const lang = () => {
+      const en = document.documentElement.lang.startsWith("en");
+      trigger.setAttribute("aria-label", en ? "Open menu" : "Ouvrir le menu");
+      close.setAttribute("aria-label", en ? "Close menu" : "Fermer le menu");
+    };
+    new MutationObserver(lang).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["lang"],
+    });
+    lang();
+    set(false);
+  };
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  else init();
+})();
+
+/* MADIC display preferences - UI only */
+(() => {
+  const init = () => {
+    const root = document.documentElement,
+      body = document.body,
+      tools = document.querySelector(".madic-display-tools");
+    if (!tools) return;
+    const collapse = tools.querySelector(".madic-collapse"),
+      trigger = tools.querySelector(".madic-theme-trigger"),
+      menu = tools.querySelector("#madicThemeOptions"),
+      choices = [...menu.querySelectorAll("button")],
+      media = matchMedia("(prefers-color-scheme: dark)");
+    const read = (k, d) => {
+      try {
+        return localStorage.getItem(k) || d;
+      } catch {
+        return d;
+      }
+    };
+    const save = (k, v) => {
+      try {
+        localStorage.setItem(k, v);
+      } catch {}
+    };
+    let compact = read("madic-cric-sidebar", "expanded") === "collapsed",
+      theme = read("madic-admin-theme", "system");
+    if (!["system", "light", "dark"].includes(theme)) theme = "system";
+    let renderedLanguage;
+    let renderedTheme;
+    const render = () => {
+      renderedLanguage = root.lang;
+      const en = root.lang.startsWith("en");
+      body.classList.toggle("madic-sidebar-compact", compact);
+      root.dataset.madicAppearance =
+        theme === "system" ? (media.matches ? "dark" : "light") : theme;
+      root.dataset.madicTheme = root.dataset.madicAppearance;
+      const label = compact
+        ? en
+          ? "Expand"
+          : "Développer"
+        : en
+          ? "Collapse"
+          : "Réduire";
+      collapse.querySelector("span").textContent = label;
+      collapse.title = label;
+      collapse.setAttribute("aria-label", label);
+      collapse.setAttribute("aria-expanded", String(!compact));
+      trigger.title = en ? "Appearance" : "Apparence";
+      trigger.setAttribute("aria-label", trigger.title);
+      choices.forEach((b, i) => {
+        b.querySelector("span").textContent = (
+          en ? ["System", "Light", "Dark"] : ["Système", "Clair", "Sombre"]
+        )[i];
+        b.setAttribute("aria-pressed", String(b.dataset.themeChoice === theme));
+      });
+      if (renderedTheme !== theme)
+        trigger.querySelector("svg").replaceWith(
+          choices
+            .find((b) => b.dataset.themeChoice === theme)
+            .querySelector("svg")
+            .cloneNode(true),
+        );
+      renderedTheme = theme;
+      document
+        .querySelectorAll(
+          "#madicPhoneDrawer nav a, #madicPhoneDrawer nav summary",
+        )
+        .forEach((a) => {
+          a.title = a.textContent.trim();
+          a.setAttribute("aria-label", a.title);
+        });
+    };
+    const phone = matchMedia("(max-width:900px)");
+    const floating = () => compact && typeof menu.showPopover === "function";
+    const positionMenu = () => {
+      if (!menu.matches(":popover-open")) return;
+      const drawer = document.getElementById("madicPhoneDrawer");
+      const anchor = trigger.getBoundingClientRect();
+      const edge = drawer.getBoundingClientRect().right;
+      menu.style.setProperty(
+        "--madic-popup-x",
+        Math.max(8, Math.min(edge + 4, innerWidth - menu.offsetWidth - 8)) +
+          "px",
+      );
+      menu.style.setProperty(
+        "--madic-popup-y",
+        Math.max(
+          8,
+          Math.min(
+            anchor.bottom - menu.offsetHeight,
+            innerHeight - menu.offsetHeight - 8,
+          ),
+        ) + "px",
+      );
+    };
+    const open = (v) => {
+      if (menu.hasAttribute("popover")) {
+        if (menu.matches(":popover-open")) menu.hidePopover();
+        menu.removeAttribute("popover");
+      }
+      menu.hidden = !v;
+      if (v && floating()) {
+        menu.setAttribute("popover", "manual");
+        menu.showPopover();
+        positionMenu();
+      }
+      trigger.setAttribute("aria-expanded", String(v));
+    };
+    if (typeof phone.addEventListener === "function")
+      phone.addEventListener("change", () => open(false));
+    else if (typeof phone.addListener === "function")
+      phone.addListener(() => open(false));
+    window.addEventListener("resize", positionMenu);
+    document
+      .getElementById("madicPhoneDrawer")
+      .addEventListener("scroll", positionMenu);
+    new MutationObserver(() => {
+      if (phone.matches && !body.classList.contains("madic-phone-open"))
+        open(false);
+    }).observe(body, { attributes: true, attributeFilter: ["class"] });
+    collapse.addEventListener("click", () => {
+      open(false);
+      compact = !compact;
+      save("madic-cric-sidebar", compact ? "collapsed" : "expanded");
+      render();
+    });
+    trigger.addEventListener("click", () => open(menu.hidden));
+    choices.forEach((b) =>
+      b.addEventListener("click", () => {
+        theme = b.dataset.themeChoice;
+        save("madic-admin-theme", theme);
+        render();
+        open(false);
+        trigger.focus();
+      }),
+    );
+    document.addEventListener("click", (e) => {
+      if (!e.composedPath().includes(tools)) open(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !menu.hidden) {
+        open(false);
+        trigger.focus();
+      }
+    });
+    if (typeof media.addEventListener === "function")
+      media.addEventListener("change", render);
+    else if (typeof media.addListener === "function") media.addListener(render);
+    const refreshTheme = () => {
+      theme = read("madic-admin-theme", theme);
+      if (!["system", "light", "dark"].includes(theme)) theme = "system";
+      render();
+    };
+    window.addEventListener("focus", refreshTheme);
+    window.addEventListener("pageshow", refreshTheme);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) refreshTheme();
+    });
+    new MutationObserver(() => {
+      if (root.lang !== renderedLanguage) render();
+    }).observe(root, {
+      attributes: true,
+      attributeFilter: ["lang"],
+    });
+    window.addEventListener("storage", (e) => {
+      if (
+        e.key === null ||
+        ["madic-cric-sidebar", "madic-admin-theme"].includes(e.key)
+      ) {
+        compact = read("madic-cric-sidebar", "expanded") === "collapsed";
+        theme = read("madic-admin-theme", "system");
+        if (!["system", "light", "dark"].includes(theme)) theme = "system";
+        render();
+      }
+    });
+    render();
+  };
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  else init();
 })();
