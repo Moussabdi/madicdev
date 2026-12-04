@@ -177,3 +177,90 @@ footer {
     display: grid;
   }
 }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 12px 24px;
+}
+aside {
+  gap: 10px;
+  overflow: visible;
+}
+aside a {
+  padding: 9px 10px;
+}
+aside nav {
+  gap: 2px;
+}
+aside .controls {
+  margin-top: auto;
+}
+main {
+  max-width: 1500px;
+  width: 100%;
+  margin: auto;
+}
+h1 {
+  font-size: 26px;
+  margin: 12px 0;
+}
+h2 {
+  font-size: 19px;
+  margin-top: 0;
+}
+h3 {
+  font-size: 16px;
+}
+.assessment-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+}
+.assessment-item {
+  border: 1px solid var(--madic-border);
+  border-radius: 8px;
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+.assessment-item p {
+  margin: 6px 0;
+  white-space: pre-wrap;
+}
+.assessment-item h3 {
+  margin: 0 0 8px;
+}
+.assessment-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+@media (max-height: 650px) {
+  aside {
+    overflow-y: auto;
+  }
+  aside a {
+    padding: 5px 8px;
+  }
+}
+@media print {
+  aside,
+  header,
+  footer,
+  .assessment-actions {
+    display: none !important;
+  }
+  .layout,
+  body.compact .layout {
+    margin: 0;
+  }
+  main {
+    padding: 0;
+  }
+  .panel,
+  .assessment-item {
+    break-inside: avoid;
+  }
+}

@@ -3406,7 +3406,11 @@
                         value="terre_neuve_et_labrador">
                         Terre-Neuve-et-Labrador
                       </option>
-                    </select>
+                    <option value="alberta" data-i18n="econ.alberta">Alberta</option>
+<option value="yukon" data-i18n="econ.yukon">Yukon</option>
+<option value="territoires_du_nord_ouest" data-i18n="econ.territoires_du_nord_ouest">Territoires du Nord-Ouest</option>
+<option value="nunavut" data-i18n="econ.nunavut">Nunavut</option>
+</select>
                   </div>
                   <div class="marg-bot">
                     <label data-i18n="form.jobOffer" for="offre_emploi"
@@ -4228,7 +4232,34 @@
                       />
                     </div>
                   </div>
-                </fieldset>
+                
+<div class="marg-bot"><h3 data-i18n="econ.title">Renseignements complémentaires — immigration économique</h3></div>
+<div class="marg-bot"><label for="econ_noc" data-i18n="econ.noc">Code CNP 2021 (à confirmer)</label><input class="champs-large" id="econ_noc" name="econ_noc" type="text" maxlength="500" /></div>
+<div class="marg-bot"><label for="econ_eca" data-i18n="econ.eca">Équivalence canadienne du diplôme (EDE)</label><input class="champs-large" id="econ_eca" name="econ_eca" type="text" maxlength="500" /></div>
+<div class="marg-bot"><label for="econ_eca_date" data-i18n="econ.eca_date">Date du rapport EDE</label><input class="champs-large" id="econ_eca_date" name="econ_eca_date" type="date" /></div>
+<div class="marg-bot"><label for="econ_fr_date" data-i18n="econ.fr_date">Date du test de français</label><input class="champs-large" id="econ_fr_date" name="econ_fr_date" type="date" /></div>
+<div class="marg-bot"><label for="econ_en_date" data-i18n="econ.en_date">Date du test d’anglais</label><input class="champs-large" id="econ_en_date" name="econ_en_date" type="date" /></div>
+<div class="marg-bot"><label for="econ_fr_listen" data-i18n="econ.fr_listen">Français — Compréhension orale (NCLC/CLB)</label><input class="champs-large" id="econ_fr_listen" name="econ_fr_listen" type="number" min="0" max="12" step="1" /></div>
+<div class="marg-bot"><label for="econ_fr_read" data-i18n="econ.fr_read">Français — Compréhension écrite (NCLC/CLB)</label><input class="champs-large" id="econ_fr_read" name="econ_fr_read" type="number" min="0" max="12" step="1" /></div>
+<div class="marg-bot"><label for="econ_fr_speak" data-i18n="econ.fr_speak">Français — Expression orale (NCLC/CLB)</label><input class="champs-large" id="econ_fr_speak" name="econ_fr_speak" type="number" min="0" max="12" step="1" /></div>
+<div class="marg-bot"><label for="econ_fr_write" data-i18n="econ.fr_write">Français — Expression écrite (NCLC/CLB)</label><input class="champs-large" id="econ_fr_write" name="econ_fr_write" type="number" min="0" max="12" step="1" /></div>
+<div class="marg-bot"><label for="econ_en_listen" data-i18n="econ.en_listen">Anglais — Compréhension orale (NCLC/CLB)</label><input class="champs-large" id="econ_en_listen" name="econ_en_listen" type="number" min="0" max="12" step="1" /></div>
+<div class="marg-bot"><label for="econ_en_read" data-i18n="econ.en_read">Anglais — Compréhension écrite (NCLC/CLB)</label><input class="champs-large" id="econ_en_read" name="econ_en_read" type="number" min="0" max="12" step="1" /></div>
+<div class="marg-bot"><label for="econ_en_speak" data-i18n="econ.en_speak">Anglais — Expression orale (NCLC/CLB)</label><input class="champs-large" id="econ_en_speak" name="econ_en_speak" type="number" min="0" max="12" step="1" /></div>
+<div class="marg-bot"><label for="econ_en_write" data-i18n="econ.en_write">Anglais — Expression écrite (NCLC/CLB)</label><input class="champs-large" id="econ_en_write" name="econ_en_write" type="number" min="0" max="12" step="1" /></div>
+<div class="marg-bot"><label for="econ_ca_months" data-i18n="econ.ca_months">Mois de travail qualifié au Canada (3 dernières années)</label><input class="champs-large" id="econ_ca_months" name="econ_ca_months" type="number" min="0" step="1" /></div>
+<div class="marg-bot"><label for="econ_foreign_months" data-i18n="econ.foreign_months">Mois de travail qualifié à l’étranger (10 dernières années)</label><input class="champs-large" id="econ_foreign_months" name="econ_foreign_months" type="number" min="0" step="1" /></div>
+<div class="marg-bot"><label for="econ_funds" data-i18n="econ.funds">Fonds disponibles (CAD)</label><input class="champs-large" id="econ_funds" name="econ_funds" type="number" min="0" step="1" /></div>
+<div class="marg-bot"><label for="econ_offer_province" data-i18n="econ.offer_province">Province de l’offre d’emploi</label><input class="champs-large" id="econ_offer_province" name="econ_offer_province" type="text" maxlength="500" /></div>
+<div class="marg-bot"><label for="econ_offer_hours" data-i18n="econ.offer_hours">Heures hebdomadaires de l’offre</label><input class="champs-large" id="econ_offer_hours" name="econ_offer_hours" type="number" min="0" step="1" /></div>
+<div class="marg-bot"><label for="econ_offer_duration" data-i18n="econ.offer_duration">Durée de l’offre et employeur</label><input class="champs-large" id="econ_offer_duration" name="econ_offer_duration" type="text" maxlength="500" /></div>
+<div class="marg-bot"><label for="econ_spouse" data-i18n="econ.spouse">Conjoint accompagnant (oui/non/sans objet)</label><input class="champs-large" id="econ_spouse" name="econ_spouse" type="text" maxlength="500" /></div>
+<div class="marg-bot"><label for="econ_ca_study" data-i18n="econ.ca_study">Études au Canada : diplôme, province, durée</label><input class="champs-large" id="econ_ca_study" name="econ_ca_study" type="text" maxlength="500" /></div>
+<div class="marg-bot"><label for="econ_ties" data-i18n="econ.ties">Liens provinciaux et statut au Canada</label><input class="champs-large" id="econ_ties" name="econ_ties" type="text" maxlength="500" /></div>
+<div class="marg-bot"><label for="econ_nomination" data-i18n="econ.nomination">Désignation provinciale : province et volet</label><input class="champs-large" id="econ_nomination" name="econ_nomination" type="text" maxlength="500" /></div>
+<div class="marg-bot"><label for="econ_trade" data-i18n="econ.trade">Certificat de qualification canadien</label><input class="champs-large" id="econ_trade" name="econ_trade" type="text" maxlength="500" /></div>
+<div class="marg-bot"><label for="econ_business" data-i18n="econ.business">Expérience entrepreneuriale, actifs et investissement</label><input class="champs-large" id="econ_business" name="econ_business" type="text" maxlength="500" /></div>
+</fieldset>
                 <fieldset class="form_info_client">
                   <legend data-i18n="form.travelHistory">
                     Voyage antérieure
