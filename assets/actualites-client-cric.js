@@ -3411,13 +3411,9 @@
     "use strict";
     const target = document.getElementById("madicActualitesItems");
     if (!target) return;
-    const sources = {
-      fr: "https://api.io.canada.ca/io-server/gc/news/fr/v2?dept=departmentofcitizenshipandimmigration&sort=publishedDate&orderBy=desc&pick=20&format=atom",
-      en: "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofcitizenshipandimmigration&sort=publishedDate&orderBy=desc&pick=20&format=atom",
-    };
     const fallback = {
-      fr: "https://www.canada.ca/fr/nouvelles/rechercher/recherche-avancee.html?sort=descending&allq=&dprtmnt=Immigration%2C+R%C3%A9fugi%C3%A9s+et+Citoyennet%C3%A9+Canada&declaredtype=communiqu%C3%A9s+de+presse&startdate=&enddate=",
-      en: "https://www.canada.ca/en/news/advanced-news-search/news-results.html?sort=descending&allq=&dprtmnt=Immigration%2C+Refugees+and+Citizenship+Canada",
+      fr: "https://www.canada.ca/fr/immigration-refugies-citoyennete/nouvelles.html",
+      en: "https://www.canada.ca/en/immigration-refugees-citizenship/news.html",
     };
     const words = {
       fr: {
@@ -3435,6 +3431,7 @@
         source: "Immigration, Refugees and Citizenship Canada",
       },
     };
+    const cache = new Map();
     let lastLang = "",
       requestId = 0;
     const lang = () =>
@@ -3481,7 +3478,10 @@
           };
         })
         .filter(
-          (item) => item.title && item.date && /^https:\/\//i.test(item.href),
+          (item) =>
+            item.title &&
+            item.date &&
+            /^https:\/\/www\.canada\.ca\//i.test(item.href),
         )
         .sort((a, b) => b.date - a.date)
         .slice(0, 3);
@@ -3514,14 +3514,14 @@
         a.href = item.href;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
-        a.textContent = item.title;
+        a.textContent = item.title.replace(/[\u2013\u2014]/g, "-");
         title.append(a);
         const source = document.createElement("small");
         source.textContent = words[language].source;
         article.append(date, title, source);
         if (item.summary) {
           const p = document.createElement("p");
-          p.textContent = item.summary;
+          p.textContent = item.summary.replace(/[\u2013\u2014]/g, "-");
           article.append(p);
         }
         const read = document.createElement("a");
@@ -3539,22 +3539,32 @@
       if (!force && lastLang === language) return;
       lastLang = language;
       const id = ++requestId;
-      target.textContent = words[language].loading;
+      if (cache.has(language)) render(cache.get(language), language);
+      else target.textContent = words[language].loading;
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 12000);
       try {
-        const response = await fetch(sources[language], {
+        const response = await fetch("/api/madic-ircc-news?lang=" + language, {
+          credentials: "omit",
+          cache: "no-cache",
           signal: controller.signal,
           headers: { Accept: "application/atom+xml,application/xml,text/xml" },
         });
         if (!response.ok) throw new Error("HTTP " + response.status);
         const entries = parse(await response.text());
         if (id !== requestId) return;
+        if (!entries.length) throw new Error("Empty feed");
+        cache.set(language, entries);
         render(entries, language);
       } catch (error) {
         if (id === requestId) {
           console.warn("MADIC IRCC feed unavailable:", error);
-          showFallback(language);
+          if (cache.has(language)) {
+            render(cache.get(language), language);
+            const notice = document.createElement("p");
+            notice.textContent = words[language].unavailable;
+            target.append(notice);
+          } else showFallback(language);
         }
       } finally {
         clearTimeout(timeout);
